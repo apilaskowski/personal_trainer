@@ -19,7 +19,15 @@ def parse_iso(dt_str: str) -> datetime:
     if not dt_str:
         return datetime.now(timezone.utc)
     # Python 3.11+ standard library natively supports 'Z' and offset formats
-    return datetime.fromisoformat(dt_str)
+    dt = datetime.fromisoformat(dt_str)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+def clean_val(v: float):
+    """Clean numerical formatting (format whole numbers as ints, fractional as floats)."""
+    r = round(v, 1)
+    return int(r) if r % 1 == 0 else r
 
 def analyze_workouts(
     workouts: list[dict],
@@ -111,17 +119,13 @@ def analyze_workouts(
         if stat["last_trained"]:
             stat["last_trained"] = stat["last_trained"].isoformat()
 
-        # Clean numerical formatting (format whole numbers as ints, half sets as floats)
-        def clean_val(v: float):
-            r = round(v, 1)
-            return int(r) if r % 1 == 0 else r
-
+        # Progress and deficit
         stat["sets_7d"] = clean_val(stat["sets_7d"])
         stat["sets_14d"] = clean_val(stat["sets_14d"])
 
-        # Progress and deficit
-        stat["progress_7d"] = round((stat["sets_7d"] / stat["weekly_target"]) * 100)
-        stat["deficit_7d"] = clean_val(max(0.0, stat["weekly_target"] - stat["sets_7d"]))
+        target = stat["weekly_target"]
+        stat["progress_7d"] = round((stat["sets_7d"] / target) * 100) if target > 0 else 100
+        stat["deficit_7d"] = clean_val(max(0.0, target - stat["sets_7d"]))
 
         # Recovery vs Volume completion state:
         # If weekly target is met (deficit == 0), the muscle is "done" (trained enough).

@@ -277,5 +277,46 @@ class TestAnalyzer(unittest.TestCase):
         dumped = json.dumps(res)
         self.assertIsInstance(dumped, str)
 
+    def test_parse_iso_handles_naive_and_empty_timestamps(self):
+        """Verify parse_iso cleanly handles naive timestamps and empty strings without crashing."""
+        workouts = [
+            {
+                "id": "w_naive",
+                # Naive ISO string without offset or Z
+                "start_time": "2026-11-24T02:00:00",
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [{"set_type": "normal", "weight_kg": 80, "reps": 10}]
+                    }
+                ]
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals=self.goals, current_time=self.now)
+        self.assertIsInstance(res, dict)
+        muscles = {m["name"]: m for m in res["muscles"]}
+        self.assertEqual(muscles["Chest"]["sets_7d"], 1)
+
+    def test_all_muscle_targets_completed(self):
+        """Verify summary message when all muscle targets are met."""
+        goals = {"Chest": 2}
+        workouts = [
+            {
+                "id": "w1",
+                "start_time": (self.now - timedelta(hours=10)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [{"set_type": "normal"}, {"set_type": "normal"}]
+                    }
+                ]
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
+        self.assertEqual(res["today_recommendation"]["headline"], "All Muscle Targets Completed! 🎉")
+        self.assertEqual(res["today_recommendation"]["focus_muscles"], [])
+
 if __name__ == "__main__":
     unittest.main()

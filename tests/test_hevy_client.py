@@ -1,10 +1,15 @@
 import unittest
+from unittest.mock import patch, MagicMock
+import urllib.error
+import json
+import io
 from src.config import DEFAULT_WEEKLY_GOALS, DEFAULT_RECOVERY_THRESHOLDS, RECOVERY_THRESHOLD_HOURS
 from src.hevy_client import (
     get_workouts,
     normalize_hevy_muscle,
     resolve_exercise_muscles,
-    load_templates_cache
+    load_templates_cache,
+    fetch_template_from_hevy
 )
 from tests.mock_data import generate_mock_workouts
 
@@ -72,6 +77,66 @@ class TestHevyClientAndTemplates(unittest.TestCase):
         """get_workouts must fail fast if HEVY_API_KEY is missing, preventing silent mock fallbacks in production."""
         with self.assertRaises(ValueError):
             get_workouts(api_key=None)
+
+    @patch("urllib.request.urlopen")
+    def test_get_workouts_pagination_and_aggregation(self, mock_urlopen):
+        """Verifies get_workouts iterates through pages and aggregates results."""
+        cm1 = MagicMock()
+        cm1.__enter__.return_value.read.return_value = json.dumps({"workouts": [{"id": "w1", "title": "Session 1"}]}).encode("utf-8")
+        cm2 = MagicMock()
+        cm2.__enter__.return_value.read.return_value = json.dumps({"workouts": []}).encode("utf-8")
+
+        mock_urlopen.side_effect = [cm1, cm2]
+
+        results = get_workouts(api_key="fake-key", page_count=3)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["id"], "w1")
+        self.assertEqual(mock_urlopen.call_count, 2)
+
+    @patch("urllib.request.urlopen")
+    def test_get_workouts_handles_http_error(self, mock_urlopen):
+        """Verifies get_workouts gracefully breaks on HTTP errors without crashing."""
+        err_fp = io.BytesIO(b'{"error": "Unauthorized"}')
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            url="https://api.hevyapp.com/v1/workouts",
+            code=401,
+            msg="Unauthorized",
+            hdrs={},
+            fp=err_fp
+        )
+        results = get_workouts(api_key="invalid-key")
+        self.assertEqual(results, [])
+
+    @patch("urllib.request.urlopen")
+    def test_fetch_template_from_hevy_success(self, mock_urlopen):
+        """Verifies fetching and parsing a template from Hevy API."""
+        payload = {
+            "exercise_template": {
+                "title": "Incline Dumbbell Press",
+                "primary_muscle_group": "chest",
+                "secondary_muscle_groups": ["shoulders", "triceps"]
+            }
+        }
+        mock_urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(payload).encode("utf-8")
+
+        template = fetch_template_from_hevy("tmpl-123", api_key="fake-key")
+        self.assertEqual(template["title"], "Incline Dumbbell Press")
+        self.assertEqual(template["primary"], "Chest")
+        self.assertIn("Shoulders", template["secondary"])
+        self.assertIn("Triceps", template["secondary"])
+
+    @patch("urllib.request.urlopen")
+    def test_fetch_template_from_hevy_404_error(self, mock_urlopen):
+        """Verifies fetch_template_from_hevy returns empty dict on HTTP error."""
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            url="https://api.hevyapp.com/v1/exercise_templates/unknown",
+            code=404,
+            msg="Not Found",
+            hdrs={},
+            fp=io.BytesIO(b"Not Found")
+        )
+        template = fetch_template_from_hevy("unknown", api_key="fake-key")
+        self.assertEqual(template, {})
 
 if __name__ == "__main__":
     unittest.main()

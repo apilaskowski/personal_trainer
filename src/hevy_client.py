@@ -98,7 +98,7 @@ def fetch_template_from_hevy(template_id: str, api_key: str) -> dict:
 
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             template = data.get("exercise_template", data)
 
@@ -140,8 +140,8 @@ def resolve_exercise_muscles(exercise_title: str, template_id: str = None, api_k
     # Live pull from Hevy API for exercises
     if template_id and api_key:
         template_data = fetch_template_from_hevy(template_id, api_key)
+        _CACHED_TEMPLATES[template_id] = template_data
         if template_data:
-            _CACHED_TEMPLATES[template_id] = template_data
             return extract_muscle_weights(template_data)
 
     # Match against cached titles as a fallback
@@ -176,7 +176,7 @@ def get_workouts(api_key: str = None, page_count: int = 5) -> list[dict]:
         url = f"{HEVY_API_BASE}/workouts?page={page}&pageSize={page_size}"
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=10) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 workouts = data.get("workouts", [])
                 if not workouts:
