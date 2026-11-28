@@ -1,0 +1,114 @@
+# Personal Trainer (Hevy Smart Guidance) — Agent Guidelines & System Architecture
+
+This document provides system architecture, domain rules, and operating guidelines for AI agents working on the Personal Trainer repository.
+
+---
+
+## 1. System Overview & Core Purpose
+
+* **Repository:** [personal_trainer](https://github.com/apilaskowski/personal_trainer)
+* **Author / Owner:** Artur Laskowski ([@apilaskowski](https://github.com/apilaskowski))
+* **Live Web App:** [https://apilaskowski.github.io/personal_trainer/](https://apilaskowski.github.io/personal_trainer/)
+* **Purpose:** An intelligent, zero-maintenance mobile dashboard connected to Hevy Pro workout logs. It tracks per-muscle recovery clocks and rolling volume deficits to answer one question before every training session: **"What should I train today?"**
+* **Deployment Model:** 100% serverless, read-only static site hosted on GitHub Pages (`gh-pages` branch). No backend server, no persistent database, zero maintenance costs.
+
+---
+
+## 2. Directory Structure & Architecture
+
+```text
+personal_trainer/
+├── .github/workflows/
+│   └── sync-and-deploy.yml    # CI/CD: 6-hour cron sync & deployment to gh-pages
+├── public/                    # Static web app published to GitHub Pages
+│   ├── index.html             # High-contrast light theme dashboard markup
+│   ├── app.js                 # Frontend rendering, view toggles, recovery clocks
+│   ├── style.css              # Apple Health / Linear inspired styles & mobile PWA CSS
+│   ├── manifest.json          # PWA manifest for iOS/Android home screen install
+│   └── data.json              # Pre-computed analytics payload emitted by build_site.py
+├── src/                       # Python analytics engine & API client
+│   ├── __init__.py
+│   ├── config.py              # Muscle recovery hours & weekly volume set targets
+│   ├── hevy_client.py         # Hevy Pro API client with template caching
+│   ├── hevy_templates_cache.json # Offline exercise template cache (primary/secondary muscles)
+│   ├── analyzer.py            # Muscle recovery math, volume deficits, priority ranking
+│   └── build_site.py          # Top-level build script generating public/data.json
+├── tests/                     # Unit test suite
+│   ├── mock_data.py           # Synthetic workout fixtures for reproducible tests
+│   ├── test_analyzer.py       # Recovery hours, volume deficit, priority ranking tests
+│   ├── test_hevy_client.py    # Template cache, normalization, fallback mapping tests
+│   └── test_build_site.py     # Site compiler & schema validation tests
+├── LICENSE                    # MIT License
+├── README.md                  # Project overview & mobile installation guide
+└── AGENTS.md                  # This document
+```
+
+---
+
+## 3. Core Engine & Domain Rules
+
+When modifying or extending the Python engine (`src/`), adhere to these mathematical models:
+
+### A. Independent Muscle Recovery Thresholds
+* Muscles recover on independent physiological timelines:
+  * 🦵 **72 Hours**: Quads, Hamstrings
+  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
+  * 💪 **36 Hours**: Biceps
+  * ⚡ **24 Hours**: Shoulders, Abs / Core
+* **Dynamic Muscle Statuses:**
+  * 🟢 **`ready`**: $\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$. Available to train today.
+  * 🟣 **`done`**: $\text{deficit} = 0$. Weekly set target has been fully achieved.
+  * 🟡 **`recovering`**: $\text{threshold}/2 \le \text{hours} < \text{threshold}$. Mid-recovery phase.
+  * 🔴 **`resting`**: $\text{hours} < \text{threshold}/2$. Recently trained; break in progress.
+
+### B. Exercise Set Weighting
+* **Primary Target Muscle:** Receives **1.0 set** credit.
+* **Secondary / Synergist Muscles:** Receive **0.5 set** credit (e.g. Bench Press gives 1.0 Chest, 0.5 Triceps).
+* Both primary and secondary muscle engagements reset their respective recovery timestamps.
+
+### C. Rolling Volume Windows & Deficit
+* Calculated continuously over a **rolling 7-day window** (with secondary 14-day tracking):
+  $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
+
+### D. Priority Algorithm & Server-Side Sorting
+* Ready muscles with the greatest volume deficit are recommended first as **"Today's Focus"**.
+* The `muscles` array in `public/data.json` is server-side sorted in priority order:
+  $$\text{ready} \longrightarrow \text{recovering} \longrightarrow \text{resting} \longrightarrow \text{done}$$
+  *(Within `ready`, sorted descending by `deficit_sets`)*.
+
+---
+
+## 4. CI/CD & Deployment Pipeline
+
+* **Schedule:** Runs every 6 hours via GitHub Actions (`0 5,11,17,23 * * *` UTC = 06:00, 12:00, 18:00, 00:00 CET).
+* **On Push:** Every commit to `main` executes unit tests and syncs the live site.
+* **Hevy Secret:** Requires `HEVY_API_KEY` stored in GitHub repository secrets. If run locally without `HEVY_API_KEY`, `build_site.py` falls back to `tests/mock_data.py` for testing.
+* **Publishing:** Uses `peaceiris/actions-gh-pages` to publish `./public` to the `gh-pages` branch.
+
+---
+
+## 5. Mandatory Agent Execution Boundaries
+
+Every agent operating in this repository must strictly follow these rules:
+
+1. **Docker Sandbox Runner:**
+   * NEVER run scripts or build tools directly on the host system.
+   * ALWAYS prefix commands with `sandbox-run`:
+     ```bash
+     sandbox-run python -m unittest discover -s tests -v
+     sandbox-run python src/build_site.py
+     ```
+2. **Git Identity:**
+   * Authenticate strictly as `apilaskowski-agent` using `/run/agent-git/id_ed25519`.
+   * SSH command:
+     ```bash
+     export GIT_SSH_COMMAND="ssh -i /run/agent-git/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null"
+     ```
+   * Never push with host personal credentials.
+3. **Branch & PR Conventions:**
+   * Branch naming: `feature/*`, `fix/*`, `docs/*`.
+   * PR target: `main`.
+   * **ALWAYS assign or mention `@apilaskowski`** on all Pull Requests.
+4. **UI Design Standards:**
+   * Maintain the clean, high-contrast light theme (Apple Health / Linear aesthetic).
+   * Ensure mobile responsiveness and keep the zero-login, low-friction PWA experience intact.
