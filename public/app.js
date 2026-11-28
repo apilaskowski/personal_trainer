@@ -69,18 +69,8 @@ function renderMuscles() {
 
   const is7d = currentWindow === "7d";
 
-  // Sort: Ready muscles with largest deficits first, then recovering, then resting, then done
-  const sorted = [...appData.muscles].sort((a, b) => {
-    const statusOrder = { ready: 0, recovering: 1, resting: 2, done: 3 };
-    const orderA = statusOrder[a.recovery_status] !== undefined ? statusOrder[a.recovery_status] : 99;
-    const orderB = statusOrder[b.recovery_status] !== undefined ? statusOrder[b.recovery_status] : 99;
-    if (orderA !== orderB) {
-      return orderA - orderB;
-    }
-    return (b.weekly_target - b.sets_7d) - (a.weekly_target - a.sets_7d);
-  });
-
-  sorted.forEach(m => {
+  // Server delivers muscles pre-sorted by priority: ready (by deficit) -> recovering -> resting -> done
+  appData.muscles.forEach(m => {
     const sets = is7d ? m.sets_7d : m.sets_14d;
     const target = is7d ? m.weekly_target : (m.weekly_target * 2);
     const pct = Math.min(100, Math.round((sets / target) * 100));
