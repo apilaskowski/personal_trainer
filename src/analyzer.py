@@ -1,18 +1,57 @@
 """
 Workout Analysis and Recommendation Engine for Personal Trainer.
 Computes:
-- 48-Hour Independent Muscle Recovery States.
+- Per-muscle recovery states based on physiological recovery thresholds.
 - Rolling 7-day and 14-day working set volumes vs. weekly targets.
 - Prioritized 'What to Train Today' focus recommendations.
 """
 
 from datetime import datetime, timezone
+from typing import TypedDict, Literal
+
 from src.config import (
     DEFAULT_WEEKLY_GOALS,
     DEFAULT_RECOVERY_THRESHOLDS,
     DEFAULT_RECOVERY_HOURS
 )
 from src.hevy_client import resolve_exercise_muscles
+
+# Recovery statuses
+RecoveryStatus = Literal["ready", "recovering", "resting", "done"]
+
+class MuscleStat(TypedDict):
+    name: str
+    weekly_target: int
+    recovery_threshold_hours: float
+    sets_7d: float | int
+    sets_14d: float | int
+    last_trained: str | None
+    hours_since_last: float | None
+    recovery_status: RecoveryStatus
+    recovery_percent: int
+    rest_label: str
+    progress_7d: int
+    deficit_7d: float | int
+
+class WorkoutSummary(TypedDict):
+    id: str | None
+    title: str
+    date: str
+    hours_ago: float
+    total_sets: int
+    muscles: list[str]
+
+class TodayRecommendation(TypedDict):
+    focus_muscles: list[str]
+    headline: str
+    summary: str
+
+class AnalysisResult(TypedDict):
+    generated_at: str
+    today_recommendation: TodayRecommendation
+    muscles: list[MuscleStat]
+    recent_workouts: list[WorkoutSummary]
+
 
 def parse_iso(dt_str: str) -> datetime:
     """Parses an ISO format date string into a timezone-aware UTC datetime."""
@@ -24,27 +63,18 @@ def parse_iso(dt_str: str) -> datetime:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
 
-def clean_val(v: float):
+
+def clean_val(v: float) -> int | float:
     """Clean numerical formatting (format whole numbers as ints, fractional as floats)."""
     r = round(v, 1)
     return int(r) if r % 1 == 0 else r
 
-def analyze_workouts(
-    workouts: list[dict],
-    weekly_goals: dict = None,
-    recovery_thresholds: dict = None,
-    current_time: datetime = None,
-    api_key: str = None
-) -> dict:
-    """
-    Analyzes workout logs to determine recovery states, volume deficits, and recommendations.
-    Accepts an optional current_time for deterministic testing, and api_key for on-demand template resolution.
-    """
-    weekly_goals = weekly_goals or DEFAULT_WEEKLY_GOALS
-    recovery_thresholds = recovery_thresholds or DEFAULT_RECOVERY_THRESHOLDS
-    now = current_time or datetime.now(timezone.utc)
 
-    # Initialize stats per muscle group
+def _init_muscle_stats(
+    weekly_goals: dict[str, int],
+    recovery_thresholds: dict[str, float]
+) -> dict[str, dict]:
+    """Initializes tracking structures for each configured muscle group."""
     muscle_stats = {}
     for muscle, target in weekly_goals.items():
         threshold = recovery_thresholds.get(muscle, DEFAULT_RECOVERY_HOURS)
@@ -52,16 +82,30 @@ def analyze_workouts(
             "name": muscle,
             "weekly_target": target,
             "recovery_threshold_hours": threshold,
-            "sets_7d": 0,
-            "sets_14d": 0,
+            "sets_7d": 0.0,
+            "sets_14d": 0.0,
             "last_trained": None,
             "hours_since_last": None,
             "recovery_status": "ready",
-            "recovery_percent": 100
+            "recovery_percent": 100,
+            "rest_label": "Rested (> 7 days)",
+            "progress_7d": 0,
+            "deficit_7d": target
         }
+    return muscle_stats
 
-    # Process all workouts chronologically descending
-    processed_workouts = []
+
+def _process_workout_history(
+    workouts: list[dict],
+    muscle_stats: dict[str, dict],
+    now: datetime,
+    api_key: str | None = None
+) -> list[WorkoutSummary]:
+    """
+    Processes workout history chronologically descending, accumulating volume
+    into rolling 7d/14d windows and updating the latest recovery timestamp.
+    """
+    processed_workouts: list[WorkoutSummary] = []
     sorted_workouts = sorted(workouts, key=lambda x: parse_iso(x.get("start_time")), reverse=True)
 
     for w in sorted_workouts:
@@ -75,7 +119,6 @@ def analyze_workouts(
         for ex in w.get("exercises", []):
             title = ex.get("title", "")
             template_id = ex.get("exercise_template_id")
-            # Resolves via on-demand Hevy cache
             muscle_weights = resolve_exercise_muscles(title, template_id=template_id, api_key=api_key)
 
             # Count working sets (exclude warmups)
@@ -109,17 +152,27 @@ def analyze_workouts(
             "muscles": sorted(list(workout_muscles_hit))
         })
 
-    # Compute recovery states, volume deficits, and formatting
-    for m, stat in muscle_stats.items():
+    return processed_workouts
+
+
+def _evaluate_recovery_and_deficits(
+    muscle_stats: dict[str, dict],
+    default_recovery_hours: float = DEFAULT_RECOVERY_HOURS
+) -> None:
+    """
+    Evaluates physiological recovery status and volume deficits for all muscle groups.
+    Updates muscle_stats in place.
+    """
+    for stat in muscle_stats.values():
         hrs = stat["hours_since_last"]
-        threshold = stat.get("recovery_threshold_hours", DEFAULT_RECOVERY_HOURS)
+        threshold = stat.get("recovery_threshold_hours", default_recovery_hours)
         half_recovery = threshold / 2.0
 
         # Convert datetime to ISO string for clean JSON serialization
         if stat["last_trained"]:
             stat["last_trained"] = stat["last_trained"].isoformat()
 
-        # Progress and deficit
+        # Format volume numbers
         stat["sets_7d"] = clean_val(stat["sets_7d"])
         stat["sets_14d"] = clean_val(stat["sets_14d"])
 
@@ -161,9 +214,17 @@ def analyze_workouts(
             stat["recovery_percent"] = round((hrs / threshold) * 100)
             stat["rest_label"] = f"{int(hrs)}h ago (Resting)"
 
-    # Determine "What to Train Today"
-    # Rule: Filter for READY muscles (met full required recovery window AND need volume), sort by largest volume deficit
-    ready_muscles = [s for s in muscle_stats.values() if s["recovery_status"] == "ready" and s["deficit_7d"] > 0]
+
+def _generate_recommendation(muscle_stats: dict[str, dict]) -> TodayRecommendation:
+    """
+    Ranks ready muscles by largest remaining volume deficit and generates
+    the actionable focus headline and summary.
+    """
+    ready_muscles = [
+        s for s in muscle_stats.values()
+        if s["recovery_status"] == "ready" and s["deficit_7d"] > 0
+    ]
+    # Priority ranking: largest deficit first, tiebreak with fewest sets done
     ready_muscles.sort(key=lambda x: (x["deficit_7d"], -x["sets_7d"]), reverse=True)
 
     recommended_focus = [m["name"] for m in ready_muscles][:4]
@@ -172,7 +233,6 @@ def analyze_workouts(
         headline = f"Today's Focus: {', '.join(recommended_focus)}"
         summary = "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
     else:
-        # Check if all goals are done vs resting
         all_done = all(s["recovery_status"] == "done" for s in muscle_stats.values())
         if all_done:
             headline = "All Muscle Targets Completed! 🎉"
@@ -181,24 +241,61 @@ def analyze_workouts(
             headline = "All Muscles Resting or Recovering"
             summary = "You have muscles needing volume, but they are currently resting or recovering. Take today for recovery."
 
-    # Pre-sort muscles so data.json is delivered in guaranteed priority order:
-    # 1. Ready (sorted by largest deficit)
-    # 2. Recovering
-    # 3. Resting
-    # 4. Done (completed weekly quota, at the bottom)
+    return {
+        "focus_muscles": recommended_focus,
+        "headline": headline,
+        "summary": summary
+    }
+
+
+def _sort_muscles_by_priority(muscle_stats: dict[str, dict]) -> list[MuscleStat]:
+    """
+    Sorts muscles into guaranteed priority order for frontend delivery:
+    1. Ready (sorted descending by volume deficit)
+    2. Recovering
+    3. Resting
+    4. Done (completed weekly quota, at the bottom)
+    """
     status_priority = {"ready": 0, "recovering": 1, "resting": 2, "done": 3}
-    sorted_muscles = sorted(
+    return sorted(
         muscle_stats.values(),
         key=lambda x: (status_priority.get(x["recovery_status"], 99), -x["deficit_7d"], x["name"])
     )
 
+
+def analyze_workouts(
+    workouts: list[dict],
+    weekly_goals: dict = None,
+    recovery_thresholds: dict = None,
+    current_time: datetime = None,
+    api_key: str = None
+) -> AnalysisResult:
+    """
+    Analyzes workout logs to determine recovery states, volume deficits, and recommendations.
+    Accepts an optional current_time for deterministic testing, and api_key for on-demand template resolution.
+    """
+    weekly_goals = weekly_goals or DEFAULT_WEEKLY_GOALS
+    recovery_thresholds = recovery_thresholds or DEFAULT_RECOVERY_THRESHOLDS
+    now = current_time or datetime.now(timezone.utc)
+
+    # 1. Initialize stats structure
+    muscle_stats = _init_muscle_stats(weekly_goals, recovery_thresholds)
+
+    # 2. Accumulate workout volume and update latest session timestamps
+    processed_workouts = _process_workout_history(workouts, muscle_stats, now, api_key=api_key)
+
+    # 3. Compute recovery status, percentages, and deficits
+    _evaluate_recovery_and_deficits(muscle_stats)
+
+    # 4. Generate focus recommendation headline
+    recommendation = _generate_recommendation(muscle_stats)
+
+    # 5. Order muscles for delivery
+    sorted_muscles = _sort_muscles_by_priority(muscle_stats)
+
     return {
         "generated_at": now.strftime("%Y-%m-%d %H:%M UTC"),
-        "today_recommendation": {
-            "focus_muscles": recommended_focus,
-            "headline": headline,
-            "summary": summary
-        },
+        "today_recommendation": recommendation,
         "muscles": sorted_muscles,
         "recent_workouts": processed_workouts[:6]
     }

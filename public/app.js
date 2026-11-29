@@ -35,7 +35,7 @@ function render() {
       tagsContainer.appendChild(tag);
     });
   } else {
-    tagsContainer.innerHTML = `<span class="tag-focus" style="background:#f1f5f9; color:#475569; border-color:#cbd5e1;">All muscle targets completed! Rest or active recovery.</span>`;
+    tagsContainer.innerHTML = `<span class="tag-focus empty-tag">All muscle targets completed! Rest or active recovery.</span>`;
   }
 
   // 3. Muscle Grid
@@ -59,7 +59,7 @@ function render() {
       workoutList.appendChild(item);
     });
   } else {
-    workoutList.innerHTML = `<p style="font-size:0.8rem; color:#64748b;">No recent workouts logged.</p>`;
+    workoutList.innerHTML = `<p class="empty-log-msg">No recent workouts logged.</p>`;
   }
 }
 
@@ -78,11 +78,6 @@ function renderMuscles() {
     const card = document.createElement("div");
     card.className = "muscle-card";
 
-    let barColor = "#10b981"; // ready: green
-    if (m.recovery_status === "done") barColor = "#8b5cf6"; // done: purple
-    if (m.recovery_status === "recovering") barColor = "#f59e0b"; // yellow
-    if (m.recovery_status === "resting") barColor = "#ef4444"; // red
-
     const badgeLabel = m.recovery_status === "done" ? "✓ Done" : m.recovery_status;
 
     card.innerHTML = `
@@ -97,7 +92,7 @@ function renderMuscles() {
           <span class="sets-target">Goal: ${target} sets (${pct}%)</span>
         </div>
         <div class="progress-bar-bg">
-          <div class="progress-bar-fill" style="width: ${pct}%; background: ${barColor}"></div>
+          <div class="progress-bar-fill ${m.recovery_status}" style="width: ${pct}%"></div>
         </div>
       </div>
     `;
