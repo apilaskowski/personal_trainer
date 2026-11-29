@@ -106,8 +106,9 @@ Every agent operating in this repository must strictly follow these rules:
      ```
    * Never push with host personal credentials.
 3. **Branch & PR Conventions:**
-   * Branch naming: `feature/*`, `fix/*`, `docs/*`.
+   * Branch naming: `feature/*`, `fix/*`, `refactor/*`, `docs/*`.
    * PR target: `main`.
+   * **ALWAYS verify PR status before working or pushing:** Always run `git fetch origin main` and check if any preceding PR or active branch was already merged or closed on GitHub. Never push further commits to an already-merged/closed branch. If merged, pull updated `main`, branch off a fresh branch, and submit a new PR.
    * **ALWAYS assign or mention `@apilaskowski`** on all Pull Requests.
 4. **UI Design Standards:**
    * Maintain the clean, high-contrast light theme (Apple Health / Linear aesthetic).
