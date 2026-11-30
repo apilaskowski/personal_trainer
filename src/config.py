@@ -11,13 +11,13 @@ DEFAULT_WEEKLY_GOALS = {
     "Quads": 8,
     "Hamstrings": 8,
     "Glutes": 6,
-    "Shoulders": 22,
+    "Shoulders": 16,
     "Biceps": 12,
-    "Triceps": 10,
-    "Calves": 5,
+    "Triceps": 12,
+    "Calves": 3,
     "Hip Adductors": 4,
     "Hip Abductors": 4,
-    "Abs / Core": 8
+    "Abs / Core": 15
 }
 
 DEFAULT_RECOVERY_HOURS = 48.0

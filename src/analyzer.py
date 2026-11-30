@@ -70,6 +70,25 @@ def clean_val(v: float) -> int | float:
     return int(r) if r % 1 == 0 else r
 
 
+def is_working_set(s: dict) -> bool:
+    """
+    Determines if a set is a valid working set (excludes warmups).
+    Supports Hevy API v1's 'type' field ('normal', 'failure', 'dropset', 'warmup')
+    as well as legacy / alternative 'set_type' ('drop_set', 'warm_up').
+    """
+    if not isinstance(s, dict):
+        return False
+    if s.get("is_warmup") is True or s.get("warmup") is True:
+        return False
+    raw_type = s.get("set_type")
+    if raw_type is None:
+        raw_type = s.get("type")
+    if raw_type is None:
+        return True  # Default untyped sets count as normal working sets
+    norm_type = str(raw_type).strip().lower()
+    return norm_type in ("normal", "failure", "drop_set", "dropset")
+
+
 def _init_muscle_stats(
     weekly_goals: dict[str, int],
     recovery_thresholds: dict[str, float]
@@ -117,16 +136,16 @@ def _process_workout_history(
         total_working_sets = 0
 
         for ex in w.get("exercises", []):
+            # Count working sets (exclude warmups)
+            working_sets = sum(1 for s in ex.get("sets", []) if is_working_set(s))
+            if working_sets == 0:
+                continue
+
+            total_working_sets += working_sets
+
             title = ex.get("title", "")
             template_id = ex.get("exercise_template_id")
             muscle_weights = resolve_exercise_muscles(title, template_id=template_id, api_key=api_key)
-
-            # Count working sets (exclude warmups)
-            working_sets = sum(
-                1 for s in ex.get("sets", [])
-                if s.get("set_type") in ("normal", "failure", "drop_set", None)
-            )
-            total_working_sets += working_sets
 
             for m, weight in muscle_weights.items():
                 if m in muscle_stats:
