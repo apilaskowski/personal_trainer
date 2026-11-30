@@ -73,7 +73,8 @@ def clean_val(v: float) -> int | float:
 def is_working_set(s: dict) -> bool:
     """
     Determines if a set is a valid working set (excludes warmups).
-    Recognizes Hevy set_type ('normal', 'failure', 'drop_set') and ignores 'warmup'.
+    Supports Hevy API v1's 'type' field ('normal', 'failure', 'dropset', 'warmup')
+    as well as legacy / alternative 'set_type' ('drop_set', 'warm_up').
     """
     if not isinstance(s, dict):
         return False
@@ -85,8 +86,6 @@ def is_working_set(s: dict) -> bool:
     if raw_type is None:
         return True  # Default untyped sets count as normal working sets
     norm_type = str(raw_type).strip().lower()
-    if norm_type in ("warmup", "warm_up", "warm-up"):
-        return False
     return norm_type in ("normal", "failure", "drop_set", "dropset")
 
 
@@ -137,29 +136,31 @@ def _process_workout_history(
         total_working_sets = 0
 
         for ex in w.get("exercises", []):
+            # Count working sets (exclude warmups)
+            working_sets = sum(1 for s in ex.get("sets", []) if is_working_set(s))
+            if working_sets == 0:
+                continue
+
+            total_working_sets += working_sets
+
             title = ex.get("title", "")
             template_id = ex.get("exercise_template_id")
             muscle_weights = resolve_exercise_muscles(title, template_id=template_id, api_key=api_key)
 
-            # Count working sets (exclude warmups)
-            working_sets = sum(1 for s in ex.get("sets", []) if is_working_set(s))
-            total_working_sets += working_sets
+            for m, weight in muscle_weights.items():
+                if m in muscle_stats:
+                    workout_muscles_hit.add(m)
+                    # Update most recent workout timestamp
+                    if muscle_stats[m]["last_trained"] is None or w_time > muscle_stats[m]["last_trained"]:
+                        muscle_stats[m]["last_trained"] = w_time
+                        muscle_stats[m]["hours_since_last"] = round(hours_ago, 1)
 
-            if working_sets > 0:
-                for m, weight in muscle_weights.items():
-                    if m in muscle_stats:
-                        workout_muscles_hit.add(m)
-                        # Update most recent workout timestamp
-                        if muscle_stats[m]["last_trained"] is None or w_time > muscle_stats[m]["last_trained"]:
-                            muscle_stats[m]["last_trained"] = w_time
-                            muscle_stats[m]["hours_since_last"] = round(hours_ago, 1)
-
-                        # Rolling volume windows (1.0 primary, 0.5 secondary)
-                        earned = working_sets * weight
-                        if days_ago <= 7.0:
-                            muscle_stats[m]["sets_7d"] += earned
-                        if days_ago <= 14.0:
-                            muscle_stats[m]["sets_14d"] += earned
+                    # Rolling volume windows (1.0 primary, 0.5 secondary)
+                    earned = working_sets * weight
+                    if days_ago <= 7.0:
+                        muscle_stats[m]["sets_7d"] += earned
+                    if days_ago <= 14.0:
+                        muscle_stats[m]["sets_14d"] += earned
 
         processed_workouts.append({
             "id": w.get("id"),
