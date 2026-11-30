@@ -3,7 +3,7 @@
 import unittest
 import json
 from datetime import datetime, timedelta, timezone
-from src.analyzer import analyze_workouts
+from src.analyzer import analyze_workouts, is_working_set
 
 class TestAnalyzer(unittest.TestCase):
     def setUp(self):
@@ -317,6 +317,82 @@ class TestAnalyzer(unittest.TestCase):
         res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
         self.assertEqual(res["today_recommendation"]["headline"], "All Muscle Targets Completed! 🎉")
         self.assertEqual(res["today_recommendation"]["focus_muscles"], [])
+
+    def test_warmup_sets_excluded_from_volume(self):
+        """Warmup sets should not count towards working set volume."""
+        workouts = [
+            {
+                "id": "w1",
+                "start_time": (self.now - timedelta(hours=10)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [
+                            {"set_type": "warmup", "weight_kg": 40, "reps": 12},
+                            {"set_type": "warm_up", "weight_kg": 60, "reps": 8},
+                            {"set_type": "normal", "weight_kg": 85, "reps": 8},
+                            {"set_type": "normal", "weight_kg": 85, "reps": 8},
+                            {"set_type": "failure", "weight_kg": 90, "reps": 5}
+                        ]
+                    }
+                ]
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals=self.goals, current_time=self.now)
+        muscles = {m["name"]: m for m in res["muscles"]}
+
+        # 3 working sets only (Chest: 3.0, Triceps: 1.5)
+        self.assertEqual(muscles["Chest"]["sets_7d"], 3)
+        self.assertEqual(muscles["Chest"]["deficit_7d"], 7)
+        self.assertEqual(res["recent_workouts"][0]["total_sets"], 3)
+
+    def test_exercise_with_only_warmup_sets_ignored(self):
+        """An exercise with only warmup sets should not award volume or mark muscle as trained."""
+        workouts = [
+            {
+                "id": "w1",
+                "start_time": (self.now - timedelta(hours=10)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [
+                            {"set_type": "warmup", "weight_kg": 20, "reps": 15},
+                            {"set_type": "warmup", "weight_kg": 40, "reps": 10}
+                        ]
+                    }
+                ]
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals=self.goals, current_time=self.now)
+        muscles = {m["name"]: m for m in res["muscles"]}
+
+        self.assertEqual(muscles["Chest"]["sets_7d"], 0)
+        self.assertEqual(muscles["Chest"]["recovery_status"], "ready")
+        self.assertIsNone(muscles["Chest"]["last_trained"])
+        self.assertEqual(res["recent_workouts"][0]["total_sets"], 0)
+        self.assertEqual(res["recent_workouts"][0]["muscles"], [])
+
+    def test_is_working_set_helper(self):
+        """Validates is_working_set identifies warmups and valid working sets across variations."""
+        # Warmup variants
+        self.assertFalse(is_working_set({"set_type": "warmup"}))
+        self.assertFalse(is_working_set({"set_type": "WARMUP"}))
+        self.assertFalse(is_working_set({"set_type": "warm_up"}))
+        self.assertFalse(is_working_set({"set_type": "warm-up"}))
+        self.assertFalse(is_working_set({"is_warmup": True}))
+        self.assertFalse(is_working_set({"warmup": True}))
+        self.assertFalse(is_working_set("not-a-dict"))
+
+        # Working set variants
+        self.assertTrue(is_working_set({"set_type": "normal"}))
+        self.assertTrue(is_working_set({"set_type": "NORMAL"}))
+        self.assertTrue(is_working_set({"set_type": "failure"}))
+        self.assertTrue(is_working_set({"set_type": "drop_set"}))
+        self.assertTrue(is_working_set({"set_type": "dropset"}))
+        self.assertTrue(is_working_set({"type": "normal"}))
+        self.assertTrue(is_working_set({}))  # Default untyped sets count as normal
 
 if __name__ == "__main__":
     unittest.main()
