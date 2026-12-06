@@ -2,7 +2,7 @@
 Workout Analysis and Recommendation Engine for Personal Trainer.
 Computes:
 - Per-muscle recovery states based on physiological recovery thresholds.
-- Rolling 7-day and 14-day working set volumes vs. weekly targets.
+- Configurable day-indexed rolling working set volumes (default: 7d, 6d, 5d) vs. weekly targets.
 - Prioritized 'What to Train Today' focus recommendations.
 """
 
@@ -12,7 +12,9 @@ from typing import TypedDict, Literal
 from src.config import (
     DEFAULT_WEEKLY_GOALS,
     DEFAULT_RECOVERY_THRESHOLDS,
-    DEFAULT_RECOVERY_HOURS
+    DEFAULT_RECOVERY_HOURS,
+    PRIMARY_WINDOW_DAYS,
+    TRACKED_WINDOWS_DAYS,
 )
 from src.hevy_client import resolve_exercise_muscles
 
@@ -23,8 +25,8 @@ class MuscleStat(TypedDict):
     name: str
     weekly_target: int
     recovery_threshold_hours: float
+    sets_by_days: dict[str, float | int]
     sets_7d: float | int
-    sets_14d: float | int
     last_trained: str | None
     hours_since_last: float | None
     recovery_status: RecoveryStatus
@@ -48,6 +50,8 @@ class TodayRecommendation(TypedDict):
 
 class AnalysisResult(TypedDict):
     generated_at: str
+    primary_window_days: int
+    windows_days: list[int]
     today_recommendation: TodayRecommendation
     muscles: list[MuscleStat]
     recent_workouts: list[WorkoutSummary]
@@ -89,9 +93,37 @@ def is_working_set(s: dict) -> bool:
     return norm_type in ("normal", "failure", "drop_set", "dropset")
 
 
+def _normalize_windows(
+    windows_days: list[int] | None,
+    primary_window_days: int | None
+) -> tuple[int, list[int]]:
+    """Normalizes primary and tracked day windows, ensuring primary is always included."""
+    primary = int(primary_window_days) if primary_window_days is not None else int(PRIMARY_WINDOW_DAYS)
+    if primary <= 0:
+        raise ValueError("primary_window_days must be a positive integer.")
+
+    raw_windows = list(windows_days) if windows_days is not None else list(TRACKED_WINDOWS_DAYS)
+    seen: set[int] = set()
+    ordered: list[int] = []
+    for w in raw_windows:
+        day_int = int(w)
+        if day_int <= 0:
+            raise ValueError("All windows_days entries must be positive integers.")
+        if day_int not in seen:
+            seen.add(day_int)
+            ordered.append(day_int)
+
+    if primary not in seen:
+        ordered.insert(0, primary)
+
+    return primary, ordered
+
+
 def _init_muscle_stats(
     weekly_goals: dict[str, int],
-    recovery_thresholds: dict[str, float]
+    recovery_thresholds: dict[str, float],
+    tracked_windows: list[int],
+    primary_window_days: int = PRIMARY_WINDOW_DAYS
 ) -> dict[str, dict]:
     """Initializes tracking structures for each configured muscle group."""
     muscle_stats = {}
@@ -101,13 +133,13 @@ def _init_muscle_stats(
             "name": muscle,
             "weekly_target": target,
             "recovery_threshold_hours": threshold,
+            "sets_by_days": {str(d): 0.0 for d in tracked_windows},
             "sets_7d": 0.0,
-            "sets_14d": 0.0,
             "last_trained": None,
             "hours_since_last": None,
             "recovery_status": "ready",
             "recovery_percent": 100,
-            "rest_label": "Rested (> 7 days)",
+            "rest_label": f"Rested (> {primary_window_days} days)",
             "progress_7d": 0,
             "deficit_7d": target
         }
@@ -118,11 +150,12 @@ def _process_workout_history(
     workouts: list[dict],
     muscle_stats: dict[str, dict],
     now: datetime,
+    tracked_windows: list[int],
     api_key: str | None = None
 ) -> list[WorkoutSummary]:
     """
     Processes workout history chronologically descending, accumulating volume
-    into rolling 7d/14d windows and updating the latest recovery timestamp.
+    into configured day-indexed rolling windows and updating the latest recovery timestamp.
     """
     processed_workouts: list[WorkoutSummary] = []
     sorted_workouts = sorted(workouts, key=lambda x: parse_iso(x.get("start_time")), reverse=True)
@@ -155,12 +188,11 @@ def _process_workout_history(
                         muscle_stats[m]["last_trained"] = w_time
                         muscle_stats[m]["hours_since_last"] = round(hours_ago, 1)
 
-                    # Rolling volume windows (1.0 primary, 0.5 secondary)
+                    # Day-indexed rolling volume windows (1.0 primary, 0.5 secondary)
                     earned = working_sets * weight
-                    if days_ago <= 7.0:
-                        muscle_stats[m]["sets_7d"] += earned
-                    if days_ago <= 14.0:
-                        muscle_stats[m]["sets_14d"] += earned
+                    for window_days in tracked_windows:
+                        if days_ago <= float(window_days):
+                            muscle_stats[m]["sets_by_days"][str(window_days)] += earned
 
         processed_workouts.append({
             "id": w.get("id"),
@@ -176,12 +208,15 @@ def _process_workout_history(
 
 def _evaluate_recovery_and_deficits(
     muscle_stats: dict[str, dict],
+    primary_window_days: int = PRIMARY_WINDOW_DAYS,
     default_recovery_hours: float = DEFAULT_RECOVERY_HOURS
 ) -> None:
     """
     Evaluates physiological recovery status and volume deficits for all muscle groups.
     Updates muscle_stats in place.
     """
+    primary_key = str(primary_window_days)
+
     for stat in muscle_stats.values():
         hrs = stat["hours_since_last"]
         threshold = stat.get("recovery_threshold_hours", default_recovery_hours)
@@ -191,13 +226,17 @@ def _evaluate_recovery_and_deficits(
         if stat["last_trained"]:
             stat["last_trained"] = stat["last_trained"].isoformat()
 
-        # Format volume numbers
-        stat["sets_7d"] = clean_val(stat["sets_7d"])
-        stat["sets_14d"] = clean_val(stat["sets_14d"])
+        # Format day-indexed volume table and primary window alias
+        stat["sets_by_days"] = {
+            day_key: clean_val(val)
+            for day_key, val in stat["sets_by_days"].items()
+        }
+        primary_sets = stat["sets_by_days"].get(primary_key, 0)
+        stat["sets_7d"] = primary_sets
 
         target = stat["weekly_target"]
-        stat["progress_7d"] = round((stat["sets_7d"] / target) * 100) if target > 0 else 100
-        stat["deficit_7d"] = clean_val(max(0.0, target - stat["sets_7d"]))
+        stat["progress_7d"] = round((primary_sets / target) * 100) if target > 0 else 100
+        stat["deficit_7d"] = clean_val(max(0.0, target - primary_sets))
 
         # Recovery vs Volume completion state:
         # If weekly target is met (deficit == 0), the muscle is "done" (trained enough).
@@ -218,7 +257,7 @@ def _evaluate_recovery_and_deficits(
             stat["recovery_status"] = "ready"
             stat["recovery_percent"] = 100
             stat["hours_since_last"] = 999.0
-            stat["rest_label"] = "Rested (> 7 days)"
+            stat["rest_label"] = f"Rested (> {primary_window_days} days)"
         elif hrs >= threshold:
             stat["recovery_status"] = "ready"
             stat["recovery_percent"] = 100
@@ -234,7 +273,10 @@ def _evaluate_recovery_and_deficits(
             stat["rest_label"] = f"{int(hrs)}h ago (Resting)"
 
 
-def _generate_recommendation(muscle_stats: dict[str, dict]) -> TodayRecommendation:
+def _generate_recommendation(
+    muscle_stats: dict[str, dict],
+    primary_window_days: int = PRIMARY_WINDOW_DAYS
+) -> TodayRecommendation:
     """
     Ranks ready muscles by largest remaining volume deficit and generates
     the actionable focus headline and summary.
@@ -250,7 +292,10 @@ def _generate_recommendation(muscle_stats: dict[str, dict]) -> TodayRecommendati
 
     if recommended_focus:
         headline = f"Today's Focus: {', '.join(recommended_focus)}"
-        summary = "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
+        summary = (
+            "These muscles have had full required rest and are currently highest priority "
+            f"for your rolling {primary_window_days}-day volume goals."
+        )
     else:
         all_done = all(s["recovery_status"] == "done" for s in muscle_stats.values())
         if all_done:
@@ -287,33 +332,42 @@ def analyze_workouts(
     weekly_goals: dict = None,
     recovery_thresholds: dict = None,
     current_time: datetime = None,
-    api_key: str = None
+    api_key: str = None,
+    windows_days: list[int] = None,
+    primary_window_days: int = None
 ) -> AnalysisResult:
     """
     Analyzes workout logs to determine recovery states, volume deficits, and recommendations.
-    Accepts an optional current_time for deterministic testing, and api_key for on-demand template resolution.
+    Accepts optional current_time, api_key, and day-window configurations.
     """
     weekly_goals = weekly_goals or DEFAULT_WEEKLY_GOALS
     recovery_thresholds = recovery_thresholds or DEFAULT_RECOVERY_THRESHOLDS
     now = current_time or datetime.now(timezone.utc)
+    primary_window, tracked_windows = _normalize_windows(windows_days, primary_window_days)
 
     # 1. Initialize stats structure
-    muscle_stats = _init_muscle_stats(weekly_goals, recovery_thresholds)
+    muscle_stats = _init_muscle_stats(
+        weekly_goals, recovery_thresholds, tracked_windows, primary_window_days=primary_window
+    )
 
     # 2. Accumulate workout volume and update latest session timestamps
-    processed_workouts = _process_workout_history(workouts, muscle_stats, now, api_key=api_key)
+    processed_workouts = _process_workout_history(
+        workouts, muscle_stats, now, tracked_windows, api_key=api_key
+    )
 
     # 3. Compute recovery status, percentages, and deficits
-    _evaluate_recovery_and_deficits(muscle_stats)
+    _evaluate_recovery_and_deficits(muscle_stats, primary_window_days=primary_window)
 
     # 4. Generate focus recommendation headline
-    recommendation = _generate_recommendation(muscle_stats)
+    recommendation = _generate_recommendation(muscle_stats, primary_window_days=primary_window)
 
     # 5. Order muscles for delivery
     sorted_muscles = _sort_muscles_by_priority(muscle_stats)
 
     return {
         "generated_at": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "primary_window_days": primary_window,
+        "windows_days": tracked_windows,
         "today_recommendation": recommendation,
         "muscles": sorted_muscles,
         "recent_workouts": processed_workouts[:6]
