@@ -522,7 +522,6 @@ class TestAnalyzer(unittest.TestCase):
 
     def test_build_pipeline_emits_day_indexed_schema(self):
         """End-to-end check that build() writes primary_window_days, windows_days, and sets_by_days."""
-        import os
         import tempfile
         from unittest.mock import patch
         from src.build_site import build
