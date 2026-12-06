@@ -33,15 +33,19 @@ async function handleShellFetch(req, url, backgroundTasks) {
   const canonicalUrl = url.origin + url.pathname;
   const cached = await cache.match(canonicalUrl);
 
-  const networkFetch = fetch(req, { cache: "no-cache" }).then(async res => {
-    if (res && res.status === 200 && res.type === "basic") {
+  const networkFetch = (
+    req.mode === "navigate"
+      ? fetch(req)
+      : fetch(req, { cache: "no-cache" })
+  ).then(async res => {
+    if (res && res.status === 200 && res.type === "basic" && !res.redirected) {
       await cache.put(canonicalUrl, res.clone());
     }
     return res;
   });
 
   if (cached) {
-    backgroundTasks.push(networkFetch);
+    backgroundTasks.push(networkFetch.catch(() => {}));
     return cached;
   }
 
