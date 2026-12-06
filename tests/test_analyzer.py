@@ -422,5 +422,102 @@ class TestAnalyzer(unittest.TestCase):
         self.assertTrue(is_working_set({"type": "drop_set"}))
         self.assertTrue(is_working_set({}))  # Default untyped sets count as normal
 
+    def test_day_indexed_rolling_windows_5_6_7(self):
+        """Verifies sets_by_days accumulates accurately across 5d, 6d, and 7d rolling cutoffs."""
+        workouts = [
+            # 4.5 days (108h) ago: 3 sets Bench -> inside 5d, 6d, and 7d
+            {
+                "id": "w_4_5d",
+                "start_time": (self.now - timedelta(hours=108)).isoformat(),
+                "exercises": [{
+                    "exercise_template_id": "mock-bench",
+                    "title": "Flat Bench Press",
+                    "sets": [{"type": "normal"} for _ in range(3)]
+                }]
+            },
+            # 5.5 days (132h) ago: 2 sets Bench -> inside 6d and 7d, outside 5d
+            {
+                "id": "w_5_5d",
+                "start_time": (self.now - timedelta(hours=132)).isoformat(),
+                "exercises": [{
+                    "exercise_template_id": "mock-bench",
+                    "title": "Flat Bench Press",
+                    "sets": [{"type": "normal"} for _ in range(2)]
+                }]
+            },
+            # 6.5 days (156h) ago: 4 sets Bench -> inside 7d only, outside 5d and 6d
+            {
+                "id": "w_6_5d",
+                "start_time": (self.now - timedelta(hours=156)).isoformat(),
+                "exercises": [{
+                    "exercise_template_id": "mock-bench",
+                    "title": "Flat Bench Press",
+                    "sets": [{"type": "normal"} for _ in range(4)]
+                }]
+            },
+            # 7.5 days (180h) ago: 5 sets Bench -> outside all windows
+            {
+                "id": "w_7_5d",
+                "start_time": (self.now - timedelta(hours=180)).isoformat(),
+                "exercises": [{
+                    "exercise_template_id": "mock-bench",
+                    "title": "Flat Bench Press",
+                    "sets": [{"type": "normal"} for _ in range(5)]
+                }]
+            },
+        ]
+
+        goals = {"Chest": 12, "Triceps": 10}
+        res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
+
+        self.assertEqual(res["primary_window_days"], 7)
+        self.assertEqual(res["windows_days"], [7, 6, 5])
+
+        muscles = {m["name"]: m for m in res["muscles"]}
+        chest = muscles["Chest"]
+        triceps = muscles["Triceps"]
+
+        self.assertNotIn("sets_14d", chest)
+        self.assertEqual(chest["sets_by_days"], {"7": 9, "6": 5, "5": 3})
+        self.assertEqual(chest["sets_7d"], 9)
+        self.assertEqual(chest["deficit_7d"], 3)
+
+        # Secondary muscle (0.5x credit): 5d=1.5, 6d=2.5, 7d=4.5
+        self.assertEqual(triceps["sets_by_days"], {"7": 4.5, "6": 2.5, "5": 1.5})
+        self.assertEqual(triceps["sets_7d"], 4.5)
+        self.assertEqual(triceps["deficit_7d"], 5.5)
+
+    def test_custom_configurable_windows(self):
+        """Verifies windows_days and primary_window_days can be reconfigured dynamically."""
+        workouts = [
+            {
+                "id": "w1",
+                "start_time": (self.now - timedelta(days=8)).isoformat(),
+                "exercises": [{
+                    "exercise_template_id": "mock-squat",
+                    "title": "Barbell Squat",
+                    "sets": [{"type": "normal"} for _ in range(4)]
+                }]
+            }
+        ]
+        goals = {"Quads": 10}
+        res = analyze_workouts(
+            workouts,
+            weekly_goals=goals,
+            current_time=self.now,
+            windows_days=[4, 8],
+            primary_window_days=10,
+        )
+        # Primary window (10) auto-prepended if omitted from windows_days
+        self.assertEqual(res["primary_window_days"], 10)
+        self.assertEqual(res["windows_days"], [10, 4, 8])
+
+        quads = res["muscles"][0]
+        self.assertEqual(quads["sets_by_days"], {"10": 4, "4": 0, "8": 4})
+        self.assertEqual(quads["deficit_7d"], 6)
+
+        with self.assertRaises(ValueError):
+            analyze_workouts([], weekly_goals=goals, windows_days=[0, 5])
+
 if __name__ == "__main__":
     unittest.main()

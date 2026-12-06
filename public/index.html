@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,12 +44,13 @@
       </div>
     </section>
 
-    <!-- Controls: 7-Day vs 14-Day View -->
+    <!-- Controls: Configurable Rolling Day Windows -->
     <section class="controls-section">
       <h3 class="section-title">Muscle Readiness & Goals</h3>
-      <div class="toggle-group">
-        <button class="toggle-btn active" id="btn-7d">7-Day Rolling</button>
-        <button class="toggle-btn" id="btn-14d">14-Day View</button>
+      <div class="toggle-group" id="window-toggles">
+        <button type="button" class="toggle-btn active" data-days="7">7d</button>
+        <button type="button" class="toggle-btn" data-days="6">6d</button>
+        <button type="button" class="toggle-btn" data-days="5">5d</button>
       </div>
     </section>
 
@@ -73,6 +74,6 @@
 
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

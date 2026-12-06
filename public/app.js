@@ -63,56 +63,103 @@ function render() {
   }
 }
 
+function getPrimaryWindowDays() {
+  return (appData && appData.primary_window_days) ? Number(appData.primary_window_days) : 7;
+}
+
+function getConfiguredWindows() {
+  if (appData && Array.isArray(appData.windows_days) && appData.windows_days.length > 0) {
+    return appData.windows_days.map(Number);
+  }
+  return [7, 6, 5];
+}
+
+function resolveSelectedDays(windows, primaryDays) {
+  const parsed = typeof currentWindow === "number" ? currentWindow : null;
+  if (parsed !== null && windows.includes(parsed)) {
+    return parsed;
+  }
+  return primaryDays;
+}
+
+function renderWindowToggles(windows, selectedDays) {
+  const container = document.getElementById("window-toggles");
+  if (!container) return;
+  container.innerHTML = "";
+
+  windows.forEach(days => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `toggle-btn${days === selectedDays ? " active" : ""}`;
+    btn.dataset.days = String(days);
+    btn.textContent = `${days}d`;
+    btn.addEventListener("click", () => {
+      currentWindow = days;
+      renderMuscles();
+    });
+    container.appendChild(btn);
+  });
+}
+
 function renderMuscles() {
   const grid = document.getElementById("muscle-grid");
   grid.innerHTML = "";
 
-  const is7d = currentWindow === "7d";
+  const primaryDays = getPrimaryWindowDays();
+  const windows = getConfiguredWindows();
+  const selectedDays = resolveSelectedDays(windows, primaryDays);
+  currentWindow = selectedDays;
+
+  renderWindowToggles(windows, selectedDays);
+
+  const isPrimary = selectedDays === primaryDays;
 
   // Server delivers muscles pre-sorted by priority: ready (by deficit) -> recovering -> resting -> done
   appData.muscles.forEach(m => {
-    const sets = is7d ? m.sets_7d : m.sets_14d;
-    const target = is7d ? m.weekly_target : (m.weekly_target * 2);
-    const pct = Math.min(100, Math.round((sets / target) * 100));
+    const setsMap = m.sets_by_days || {};
+    const sets = Object.prototype.hasOwnProperty.call(setsMap, String(selectedDays))
+      ? setsMap[String(selectedDays)]
+      : (m.sets_7d ?? 0);
+    const target = m.weekly_target;
 
     const card = document.createElement("div");
-    card.className = "muscle-card";
 
-    const badgeLabel = m.recovery_status === "done" ? "✓ Done" : m.recovery_status;
+    if (isPrimary) {
+      const pct = target > 0 ? Math.min(100, Math.round((sets / target) * 100)) : 100;
+      const badgeLabel = m.recovery_status === "done" ? "✓ Done" : m.recovery_status;
 
-    card.innerHTML = `
-      <div class="muscle-card-top">
-        <span class="muscle-name">${m.name}</span>
-        <span class="badge-status ${m.recovery_status}">${badgeLabel}</span>
-      </div>
-      <div class="muscle-rest-info">Last hit: ${m.rest_label}</div>
-      <div class="progress-container">
-        <div class="progress-label-row">
-          <span class="sets-done">${sets} sets</span>
-          <span class="sets-target">Goal: ${target} sets (${pct}%)</span>
+      card.className = "muscle-card";
+      card.innerHTML = `
+        <div class="muscle-card-top">
+          <span class="muscle-name">${m.name}</span>
+          <span class="badge-status ${m.recovery_status}">${badgeLabel}</span>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill ${m.recovery_status}" style="width: ${pct}%"></div>
+        <div class="muscle-rest-info">Last hit: ${m.rest_label}</div>
+        <div class="progress-container">
+          <div class="progress-label-row">
+            <span class="sets-done">${sets} sets</span>
+            <span class="sets-target">Goal: ${target} sets (${pct}%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill ${m.recovery_status}" style="width: ${pct}%"></div>
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    } else {
+      card.className = "muscle-card muscle-card-compact";
+      card.innerHTML = `
+        <div class="muscle-card-compact-row">
+          <span class="muscle-name">${m.name}</span>
+          <span class="muscle-sets-numeric">
+            <strong class="sets-count-val">${sets}</strong>
+            <span class="sets-count-goal">/ ${target} sets</span>
+          </span>
+        </div>
+      `;
+    }
+
     grid.appendChild(card);
   });
 }
-
-// Toggle handlers
-document.getElementById("btn-7d").addEventListener("click", () => {
-  currentWindow = "7d";
-  document.getElementById("btn-7d").classList.add("active");
-  document.getElementById("btn-14d").classList.remove("active");
-  renderMuscles();
-});
-
-document.getElementById("btn-14d").addEventListener("click", () => {
-  currentWindow = "14d";
-  document.getElementById("btn-14d").classList.add("active");
-  document.getElementById("btn-7d").classList.remove("active");
-  renderMuscles();
-});
 
 document.addEventListener("DOMContentLoaded", init);

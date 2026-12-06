@@ -237,6 +237,33 @@ body {
   gap: 8px;
 }
 
+.muscle-card-compact {
+  padding: 12px 16px;
+}
+
+.muscle-card-compact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.muscle-sets-numeric {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.sets-count-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sets-count-goal {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .muscle-card-top {
   display: flex;
   justify-content: space-between;
