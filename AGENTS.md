@@ -19,10 +19,10 @@ This document provides system architecture, domain rules, and operating guidelin
 ```text
 personal_trainer/
 ├── .github/workflows/
-│   └── sync-and-deploy.yml    # CI/CD: 6-hour cron sync & deployment to gh-pages
+│   └── sync-and-deploy.yml    # CI/CD: Hourly cron sync & deployment to gh-pages
 ├── public/                    # Static web app published to GitHub Pages
 │   ├── index.html             # High-contrast light theme dashboard markup
-│   ├── app.js                 # Frontend rendering, view toggles, recovery clocks
+│   ├── app.js                 # Frontend rendering, dynamic window toggles, recovery clocks
 │   ├── style.css              # Apple Health / Linear inspired styles & mobile PWA CSS
 │   ├── manifest.json          # PWA manifest for iOS/Android home screen install
 │   └── data.json              # Pre-computed analytics payload emitted by build_site.py
@@ -67,7 +67,9 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 * Both primary and secondary muscle engagements reset their respective recovery timestamps.
 
 ### C. Rolling Volume Windows & Deficit
-* Calculated continuously over a **rolling 7-day window** (with secondary 14-day tracking):
+* Configured via `PRIMARY_WINDOW_DAYS = 7` and `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`, emitted in `sets_by_days` (`{"7": ..., "6": ..., "5": ...}`):
+  * Primary `7d` window drives statuses, deficits, and priority recommendations.
+  * Secondary windows (`6d`, `5d`) display pure set counts (no status badges) in the UI.
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
 ### D. Priority Algorithm & Server-Side Sorting
@@ -80,7 +82,7 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 
 ## 4. CI/CD & Deployment Pipeline
 
-* **Schedule:** Runs every 6 hours via GitHub Actions (`0 5,11,17,23 * * *` UTC = 06:00, 12:00, 18:00, 00:00 CET).
+* **Schedule:** Runs every hour via GitHub Actions (`17 * * * *` UTC).
 * **On Push:** Every commit to `main` executes unit tests and syncs the live site.
 * **Hevy Secret:** Requires `HEVY_API_KEY` stored in GitHub repository secrets. If run locally without `HEVY_API_KEY`, `build_site.py` falls back to `tests/mock_data.py` for testing.
 * **Publishing:** Uses `peaceiris/actions-gh-pages` to publish `./public` to the `gh-pages` branch.

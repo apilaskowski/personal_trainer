@@ -15,12 +15,12 @@ flowchart TD
     end
 
     subgraph CI["2. GitHub Actions Automation"]
-        B["Scheduled Cron (Every 6h: 06:00, 12:00, 18:00, 00:00 CET)\n& On-Push Trigger"]
+        B["Scheduled Cron (Hourly: 17 * * * * UTC)\n& On-Push Trigger"]
         C["Python Engine\n(HEVY_API_KEY)"]
         B --> C
         A --> C
         C --> D["Muscle-Specific Recovery Math\n(24h / 36h / 48h / 72h)"]
-        C --> E["Rolling 7d/14d Volume Deficit\n(1.0 Primary / 0.5 Secondary Sets)"]
+        C --> E["Configurable Rolling Volume Windows (7d / 6d / 5d)\n(1.0 Primary / 0.5 Secondary Sets)"]
         D & E --> F["Build Static Site (public/data.json)"]
     end
 
@@ -54,8 +54,10 @@ flowchart TD
   * **Secondary / Synergist Muscles**: Receive **0.5 set** credit (e.g. 3 sets of Bench Press gives 3.0 Chest sets and 1.5 Triceps sets).
 * Both primary and secondary muscle engagements update their respective recovery clocks.
 
-### 3. Rolling Volume Windows (7 & 14 Days)
-* Instead of resetting on arbitrary calendar Mondays, volume is evaluated on a continuous **rolling 7-day window** (with a secondary 14-day window for long-term consistency).
+### 3. Configurable Rolling Volume Windows (`7d`, `6d`, `5d`)
+* Instead of resetting on arbitrary calendar Mondays, volume is evaluated in a day-indexed lookup table (`sets_by_days`, configured via `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`):
+  * **Primary `7d` Window**: Drives recovery statuses, progress bars, deficits, and priority recommendations.
+  * **Secondary `6d` & `5d` Windows**: Displayed as clean, number-only views so you can immediately see how many sets will age out of the 7-day window over the next 24–48 hours when deciding set counts mid-session.
 * **Volume Deficit**:
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
@@ -75,7 +77,7 @@ flowchart TD
   * Badges: Vibrant green (`#10b981`), amber (`#f59e0b`), and blue accents.
 * **Key Screen Sections**:
   1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Chest"*).
-  2. **View Toggle**: Quick switch between **7-Day Rolling** and **14-Day View**.
+  2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** number-only views).
   3. **Muscle Readiness & Goal Grid**: Real-time cards displaying last trained time, status badge, and fractional set progress.
   4. **Recent Workouts Log**: Recent Hevy sessions with set totals and targeted muscle badges.
 
