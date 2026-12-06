@@ -1,16 +1,83 @@
 let appData = null;
 let currentWindow = "7d"; // "7d" or "14d"
 
-async function init() {
+const CACHE_DATA_KEY = "pt_data_cache_v1";
+const CACHE_BUILD_ID_KEY = "pt_build_id_v1";
+
+function readLocalCache() {
   try {
-    const res = await fetch(`data.json?t=${Date.now()}`);
+    const raw = localStorage.getItem(CACHE_DATA_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return (parsed && Array.isArray(parsed.muscles)) ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeLocalCache(data, buildId) {
+  try {
+    localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(data));
+    if (buildId) {
+      localStorage.setItem(CACHE_BUILD_ID_KEY, buildId);
+    }
+  } catch (_) {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+function registerServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+
+async function fetchRemoteBuildId() {
+  try {
+    const res = await fetch("meta.json", { cache: "no-store" });
+    if (!res.ok) return null;
+    const meta = await res.json();
+    return (meta && typeof meta.build_id === "string") ? meta.build_id : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function init() {
+  registerServiceWorker();
+
+  const cachedData = readLocalCache();
+  let cachedBuildId = null;
+  try {
+    cachedBuildId = localStorage.getItem(CACHE_BUILD_ID_KEY);
+  } catch (_) {}
+
+  if (cachedData) {
+    appData = cachedData;
+    render();
+  }
+
+  try {
+    const remoteBuildId = await fetchRemoteBuildId();
+    if (cachedData && remoteBuildId && remoteBuildId === cachedBuildId) {
+      return;
+    }
+
+    const dataUrl = remoteBuildId
+      ? `data.json?v=${encodeURIComponent(remoteBuildId)}`
+      : `data.json?t=${Date.now()}`;
+    const res = await fetch(dataUrl, { cache: "no-store" });
     if (!res.ok) throw new Error("Could not load data.json");
-    appData = await res.json();
+    const freshData = await res.json();
+    appData = freshData;
+    writeLocalCache(freshData, remoteBuildId || freshData.generated_at || "");
     render();
   } catch (err) {
     console.error(err);
-    document.getElementById("hero-headline").innerText = "Ready to Sync";
-    document.getElementById("hero-summary").innerText = "Connect your Hevy API key to view your live recommendations.";
+    if (!appData) {
+      document.getElementById("hero-headline").innerText = "Ready to Sync";
+      document.getElementById("hero-summary").innerText = "Connect your Hevy API key to view your live recommendations.";
+    }
   }
 }
 

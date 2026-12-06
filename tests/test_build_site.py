@@ -5,14 +5,14 @@ from unittest.mock import patch
 import os
 import json
 import tempfile
-from src.build_site import build
+from src.build_site import build, compute_build_id
 from src.config import DEFAULT_WEEKLY_GOALS
 from tests.mock_data import generate_mock_workouts
 
 class TestBuildSite(unittest.TestCase):
     @patch("src.build_site.get_workouts")
     def test_build_generates_valid_json(self, mock_get_workouts):
-        """Verifies that build() outputs a valid data.json file with required schema in isolated directory."""
+        """Verifies that build() outputs valid data.json and meta.json files in isolated directory."""
         mock_get_workouts.return_value = generate_mock_workouts()
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -20,7 +20,17 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue(os.path.exists(output_path))
 
             with open(output_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                raw_data = f.read()
+            data = json.loads(raw_data)
+
+            meta_path = os.path.join(tmpdir, "meta.json")
+            self.assertTrue(os.path.exists(meta_path))
+            with open(meta_path, "r", encoding="utf-8") as f:
+                meta = json.load(f)
+
+            self.assertEqual(meta["build_id"], compute_build_id(raw_data))
+            self.assertEqual(len(meta["build_id"]), 16)
+            self.assertEqual(meta["generated_at"], data["generated_at"])
 
             # Validate schema keys
             self.assertIn("generated_at", data)
@@ -42,6 +52,13 @@ class TestBuildSite(unittest.TestCase):
                 self.assertIn("recovery_status", m)
                 self.assertIn("sets_7d", m)
                 self.assertIn("deficit_7d", m)
+
+    def test_compute_build_id_changes_when_payload_changes(self):
+        """Ensures cache build_id deterministically invalidates when rebuilt content changes."""
+        id_a = compute_build_id('{"generated_at": "2026-12-06 00:00 UTC"}')
+        id_b = compute_build_id('{"generated_at": "2026-12-06 01:00 UTC"}')
+        self.assertEqual(id_a, compute_build_id('{"generated_at": "2026-12-06 00:00 UTC"}'))
+        self.assertNotEqual(id_a, id_b)
 
 if __name__ == "__main__":
     unittest.main()
