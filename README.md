@@ -15,13 +15,13 @@ flowchart TD
     end
 
     subgraph CI["2. GitHub Actions Automation"]
-        B["Scheduled Cron (Hourly: 0 * * * * UTC)\n& On-Push Trigger"]
+        B["Scheduled Cron (Hourly: 17 * * * * UTC)\n& On-Push Trigger"]
         C["Python Engine\n(HEVY_API_KEY)"]
         B --> C
         A --> C
         C --> D["Muscle-Specific Recovery Math\n(24h / 36h / 48h / 72h)"]
         C --> E["Configurable Rolling Volume Windows (7d / 6d / 5d)\n(1.0 Primary / 0.5 Secondary Sets)"]
-        D & E --> F["Build Static Site (public/data.json + meta.json)"]
+        D & E --> F["Build Static Site (public/data.json)"]
     end
 
     subgraph Hosting["3. Read-Only Hosting & Mobile UX"]
@@ -80,7 +80,6 @@ flowchart TD
   2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** number-only views).
   3. **Muscle Readiness & Goal Grid**: Real-time cards displaying last trained time, status badge, and fractional set progress.
   4. **Recent Workouts Log**: Recent Hevy sessions with set totals and targeted muscle badges.
-  5. **Instant Local Caching**: Renders immediately from `localStorage` (`0ms` startup, offline-capable via Service Worker) and only re-downloads `data.json` when `meta.json`'s `build_id` changes after an hourly rebuild.
 
 ---
 

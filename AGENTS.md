@@ -22,11 +22,9 @@ personal_trainer/
 │   └── sync-and-deploy.yml    # CI/CD: Hourly cron sync & deployment to gh-pages
 ├── public/                    # Static web app published to GitHub Pages
 │   ├── index.html             # High-contrast light theme dashboard markup
-│   ├── app.js                 # Frontend rendering, localStorage cache, dynamic window toggles
-│   ├── sw.js                  # PWA Service Worker for static app-shell offline caching
+│   ├── app.js                 # Frontend rendering, dynamic window toggles, recovery clocks
 │   ├── style.css              # Apple Health / Linear inspired styles & mobile PWA CSS
 │   ├── manifest.json          # PWA manifest for iOS/Android home screen install
-│   ├── meta.json              # Lightweight SHA-256 build_id stamp for cache invalidation
 │   └── data.json              # Pre-computed analytics payload emitted by build_site.py
 ├── src/                       # Python analytics engine & API client
 │   ├── __init__.py
@@ -84,7 +82,7 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 
 ## 4. CI/CD & Deployment Pipeline
 
-* **Schedule:** Runs every hour via GitHub Actions (`0 * * * *` UTC).
+* **Schedule:** Runs every hour via GitHub Actions (`17 * * * *` UTC).
 * **On Push:** Every commit to `main` executes unit tests and syncs the live site.
 * **Hevy Secret:** Requires `HEVY_API_KEY` stored in GitHub repository secrets. If run locally without `HEVY_API_KEY`, `build_site.py` falls back to `tests/mock_data.py` for testing.
 * **Publishing:** Uses `peaceiris/actions-gh-pages` to publish `./public` to the `gh-pages` branch.

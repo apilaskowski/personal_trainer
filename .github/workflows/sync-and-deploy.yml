@@ -2,8 +2,8 @@ name: Sync Hevy Workouts and Deploy Web App
 
 on:
   schedule:
-    # Hourly on the hour
-    - cron: '0 * * * *'
+    # Hourly at minute 17 (avoids top-of-the-hour GitHub Actions queue spikes)
+    - cron: '17 * * * *'
   push:
     branches: [main]
   pull_request:
