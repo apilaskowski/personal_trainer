@@ -23,6 +23,12 @@ DEFAULT_WEEKLY_GOALS = {
 DEFAULT_RECOVERY_HOURS = 48.0
 RECOVERY_THRESHOLD_HOURS = 48.0  # Alias for backward compatibility
 
+# Rolling volume window configuration (days)
+# PRIMARY_WINDOW_DAYS drives recovery statuses, deficits, and priority recommendations.
+# TRACKED_WINDOWS_DAYS defines all day windows computed in sets_by_days and shown as UI toggles.
+PRIMARY_WINDOW_DAYS = 7
+TRACKED_WINDOWS_DAYS = [7, 6, 5]
+
 # Recovery threshold hours per muscle group
 DEFAULT_RECOVERY_THRESHOLDS = {
     "Chest": 48.0,
