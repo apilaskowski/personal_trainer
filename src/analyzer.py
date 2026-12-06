@@ -273,7 +273,10 @@ def _evaluate_recovery_and_deficits(
             stat["rest_label"] = f"{int(hrs)}h ago (Resting)"
 
 
-def _generate_recommendation(muscle_stats: dict[str, dict]) -> TodayRecommendation:
+def _generate_recommendation(
+    muscle_stats: dict[str, dict],
+    primary_window_days: int = PRIMARY_WINDOW_DAYS
+) -> TodayRecommendation:
     """
     Ranks ready muscles by largest remaining volume deficit and generates
     the actionable focus headline and summary.
@@ -289,7 +292,10 @@ def _generate_recommendation(muscle_stats: dict[str, dict]) -> TodayRecommendati
 
     if recommended_focus:
         headline = f"Today's Focus: {', '.join(recommended_focus)}"
-        summary = "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
+        summary = (
+            "These muscles have had full required rest and are currently highest priority "
+            f"for your rolling {primary_window_days}-day volume goals."
+        )
     else:
         all_done = all(s["recovery_status"] == "done" for s in muscle_stats.values())
         if all_done:
@@ -353,7 +359,7 @@ def analyze_workouts(
     _evaluate_recovery_and_deficits(muscle_stats, primary_window_days=primary_window)
 
     # 4. Generate focus recommendation headline
-    recommendation = _generate_recommendation(muscle_stats)
+    recommendation = _generate_recommendation(muscle_stats, primary_window_days=primary_window)
 
     # 5. Order muscles for delivery
     sorted_muscles = _sort_muscles_by_priority(muscle_stats)

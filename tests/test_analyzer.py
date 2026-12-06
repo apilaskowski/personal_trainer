@@ -511,6 +511,7 @@ class TestAnalyzer(unittest.TestCase):
         # Primary window (10) auto-prepended if omitted from windows_days
         self.assertEqual(res["primary_window_days"], 10)
         self.assertEqual(res["windows_days"], [10, 4, 8])
+        self.assertIn("10-day", res["today_recommendation"]["summary"])
 
         quads = res["muscles"][0]
         self.assertEqual(quads["sets_by_days"], {"10": 4, "4": 0, "8": 4})
@@ -518,6 +519,29 @@ class TestAnalyzer(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             analyze_workouts([], weekly_goals=goals, windows_days=[0, 5])
+
+    def test_build_pipeline_emits_day_indexed_schema(self):
+        """End-to-end check that build() writes primary_window_days, windows_days, and sets_by_days."""
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from src.build_site import build
+        from src.config import PRIMARY_WINDOW_DAYS, TRACKED_WINDOWS_DAYS
+        from tests.mock_data import generate_mock_workouts
+
+        with patch("src.build_site.get_workouts", return_value=generate_mock_workouts()):
+            with tempfile.TemporaryDirectory() as tmpdir:
+                out_path = build(output_dir=tmpdir)
+                with open(out_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+
+        self.assertEqual(data["primary_window_days"], PRIMARY_WINDOW_DAYS)
+        self.assertEqual(data["windows_days"], TRACKED_WINDOWS_DAYS)
+        expected_keys = {str(d) for d in TRACKED_WINDOWS_DAYS}
+        for m in data["muscles"]:
+            self.assertIn("sets_by_days", m)
+            self.assertEqual(set(m["sets_by_days"].keys()), expected_keys)
+            self.assertNotIn("sets_14d", m)
 
 if __name__ == "__main__":
     unittest.main()

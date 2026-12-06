@@ -71,7 +71,7 @@ function getConfiguredWindows() {
   if (appData && Array.isArray(appData.windows_days) && appData.windows_days.length > 0) {
     return appData.windows_days.map(Number);
   }
-  return [7, 6, 5];
+  return [getPrimaryWindowDays()];
 }
 
 function resolveSelectedDays(windows, primaryDays) {
@@ -85,14 +85,30 @@ function resolveSelectedDays(windows, primaryDays) {
 function renderWindowToggles(windows, selectedDays) {
   const container = document.getElementById("window-toggles");
   if (!container) return;
-  container.innerHTML = "";
 
+  const existingBtns = Array.from(container.querySelectorAll("button.toggle-btn"));
+  const sameButtons = existingBtns.length === windows.length &&
+    existingBtns.every((btn, idx) => Number(btn.dataset.days) === windows[idx] && btn._boundWindowToggle);
+
+  if (sameButtons) {
+    existingBtns.forEach(btn => {
+      const isSelected = Number(btn.dataset.days) === selectedDays;
+      btn.classList.toggle("active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+    return;
+  }
+
+  container.innerHTML = "";
   windows.forEach(days => {
+    const isSelected = days === selectedDays;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `toggle-btn${days === selectedDays ? " active" : ""}`;
+    btn.className = `toggle-btn${isSelected ? " active" : ""}`;
     btn.dataset.days = String(days);
+    btn.setAttribute("aria-pressed", String(isSelected));
     btn.textContent = `${days}d`;
+    btn._boundWindowToggle = true;
     btn.addEventListener("click", () => {
       currentWindow = days;
       renderMuscles();
@@ -119,7 +135,7 @@ function renderMuscles() {
     const setsMap = m.sets_by_days || {};
     const sets = Object.prototype.hasOwnProperty.call(setsMap, String(selectedDays))
       ? setsMap[String(selectedDays)]
-      : (m.sets_7d ?? 0);
+      : (isPrimary ? (m.sets_7d ?? 0) : 0);
     const target = m.weekly_target;
 
     const card = document.createElement("div");

@@ -251,6 +251,8 @@ body {
 .muscle-sets-numeric {
   font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sets-count-val {
