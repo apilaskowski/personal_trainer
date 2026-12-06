@@ -26,6 +26,36 @@ self.addEventListener("activate", event => {
   );
 });
 
+async function handleShellFetch(req, url, backgroundTasks) {
+  const cache = await caches.open(SHELL_CACHE);
+  // Canonicalize cache key without query params (?v=2 / ?v=3) so precached
+  // shell entries match immediately and never store duplicate versioned keys.
+  const canonicalUrl = url.origin + url.pathname;
+  const cached = await cache.match(canonicalUrl);
+
+  const networkFetch = fetch(req, { cache: "no-cache" }).then(async res => {
+    if (res && res.status === 200 && res.type === "basic") {
+      await cache.put(canonicalUrl, res.clone());
+    }
+    return res;
+  });
+
+  if (cached) {
+    backgroundTasks.push(networkFetch);
+    return cached;
+  }
+
+  try {
+    return await networkFetch;
+  } catch (err) {
+    if (req.mode === "navigate") {
+      const shell = (await cache.match("./index.html")) || (await cache.match("./"));
+      if (shell) return shell;
+    }
+    throw err;
+  }
+}
+
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -39,21 +69,10 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Stale-while-revalidate for static app shell assets
-  event.respondWith(
-    caches.open(SHELL_CACHE).then(cache =>
-      cache.match(req).then(cached => {
-        const networkFetch = fetch(req)
-          .then(res => {
-            if (res && res.status === 200 && res.type === "basic") {
-              cache.put(req, res.clone());
-            }
-            return res;
-          })
-          .catch(() => cached || cache.match(req, { ignoreSearch: true }));
-
-        return cached || networkFetch;
-      })
-    )
+  const backgroundTasks = [];
+  const responsePromise = handleShellFetch(req, url, backgroundTasks);
+  event.respondWith(responsePromise);
+  event.waitUntil(
+    responsePromise.catch(() => {}).then(() => Promise.allSettled(backgroundTasks))
   );
 });

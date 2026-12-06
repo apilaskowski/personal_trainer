@@ -4,12 +4,31 @@ let currentWindow = "7d"; // "7d" or "14d"
 const CACHE_DATA_KEY = "pt_data_cache_v1";
 const CACHE_BUILD_ID_KEY = "pt_build_id_v1";
 
+function isValidAppData(parsed) {
+  return Boolean(
+    parsed &&
+    typeof parsed === "object" &&
+    Array.isArray(parsed.muscles) &&
+    parsed.today_recommendation &&
+    typeof parsed.today_recommendation === "object" &&
+    typeof parsed.today_recommendation.headline === "string" &&
+    typeof parsed.today_recommendation.summary === "string"
+  );
+}
+
+function clearLocalCache() {
+  try {
+    localStorage.removeItem(CACHE_DATA_KEY);
+    localStorage.removeItem(CACHE_BUILD_ID_KEY);
+  } catch (_) {}
+}
+
 function readLocalCache() {
   try {
     const raw = localStorage.getItem(CACHE_DATA_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return (parsed && Array.isArray(parsed.muscles)) ? parsed : null;
+    return isValidAppData(parsed) ? parsed : null;
   } catch (_) {
     return null;
   }
@@ -20,6 +39,8 @@ function writeLocalCache(data, buildId) {
     localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(data));
     if (buildId) {
       localStorage.setItem(CACHE_BUILD_ID_KEY, buildId);
+    } else {
+      localStorage.removeItem(CACHE_BUILD_ID_KEY);
     }
   } catch (_) {
     // Ignore storage quota or private-mode restrictions
@@ -46,15 +67,23 @@ async function fetchRemoteBuildId() {
 async function init() {
   registerServiceWorker();
 
-  const cachedData = readLocalCache();
+  let cachedData = readLocalCache();
   let cachedBuildId = null;
   try {
     cachedBuildId = localStorage.getItem(CACHE_BUILD_ID_KEY);
   } catch (_) {}
 
   if (cachedData) {
-    appData = cachedData;
-    render();
+    try {
+      appData = cachedData;
+      render();
+    } catch (renderErr) {
+      console.warn("Discarding incompatible cached data:", renderErr);
+      appData = null;
+      cachedData = null;
+      cachedBuildId = null;
+      clearLocalCache();
+    }
   }
 
   try {
