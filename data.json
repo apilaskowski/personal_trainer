@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 14:32 UTC",
+  "generated_at": "2026-12-11 07:39 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -28,10 +28,10 @@
       },
       "sets_7d": 4.5,
       "last_trained": "2026-12-06T21:16:21+00:00",
-      "hours_since_last": 89.3,
+      "hours_since_last": 106.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.7d ago (89h)",
+      "rest_label": "4.4d ago (106h)",
       "progress_7d": 45,
       "deficit_7d": 5.5
     },
@@ -41,15 +41,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 11.5,
-        "6": 11.5,
+        "6": 6.5,
         "5": 6.5
       },
       "sets_7d": 11.5,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "2.3d ago (55h)",
+      "rest_label": "3.0d ago (72h)",
       "progress_7d": 72,
       "deficit_7d": 4.5
     },
@@ -64,10 +64,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-02T18:18:20+00:00",
-      "hours_since_last": 188.2,
+      "hours_since_last": 205.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "7.8d ago (188h)",
+      "rest_label": "8.6d ago (205h)",
       "progress_7d": 0,
       "deficit_7d": 4
     },
@@ -82,10 +82,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-02T18:18:20+00:00",
-      "hours_since_last": 188.2,
+      "hours_since_last": 205.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "7.8d ago (188h)",
+      "rest_label": "8.6d ago (205h)",
       "progress_7d": 0,
       "deficit_7d": 4
     },
@@ -100,10 +100,10 @@
       },
       "sets_7d": 4.5,
       "last_trained": "2026-12-06T21:16:21+00:00",
-      "hours_since_last": 89.3,
+      "hours_since_last": 106.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.7d ago (89h)",
+      "rest_label": "4.4d ago (106h)",
       "progress_7d": 56,
       "deficit_7d": 3.5
     },
@@ -113,15 +113,15 @@
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
         "7": 12,
-        "6": 12,
+        "6": 8,
         "5": 8
       },
       "sets_7d": 12,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "2.3d ago (55h)",
+      "rest_label": "3.0d ago (72h)",
       "progress_7d": 80,
       "deficit_7d": 3
     },
@@ -131,15 +131,15 @@
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
         "7": 13.5,
-        "6": 13.5,
+        "6": 8,
         "5": 8
       },
       "sets_7d": 13.5,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "2.3d ago (55h)",
+      "rest_label": "3.0d ago (72h)",
       "progress_7d": 84,
       "deficit_7d": 2.5
     },
@@ -149,35 +149,17 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 1.5,
-        "6": 1.5,
+        "6": 0,
         "5": 0
       },
       "sets_7d": 1.5,
       "last_trained": "2026-12-04T18:19:45+00:00",
-      "hours_since_last": 140.2,
+      "hours_since_last": 157.3,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "5.8d ago (140h)",
+      "rest_label": "6.6d ago (157h)",
       "progress_7d": 50,
       "deficit_7d": 1.5
-    },
-    {
-      "name": "Triceps",
-      "weekly_target": 12,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 11,
-        "6": 11,
-        "5": 9.5
-      },
-      "sets_7d": 11,
-      "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "2.3d ago (55h)",
-      "progress_7d": 92,
-      "deficit_7d": 1
     },
     {
       "name": "Quads",
@@ -185,16 +167,34 @@
       "recovery_threshold_hours": 72.0,
       "sets_by_days": {
         "7": 7,
-        "6": 7,
+        "6": 4,
         "5": 4
       },
       "sets_7d": 7,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
-      "recovery_status": "recovering",
-      "recovery_percent": 77,
-      "rest_label": "55h ago (Recovering)",
+      "hours_since_last": 72.4,
+      "recovery_status": "ready",
+      "recovery_percent": 100,
+      "rest_label": "3.0d ago (72h)",
       "progress_7d": 88,
+      "deficit_7d": 1
+    },
+    {
+      "name": "Triceps",
+      "weekly_target": 12,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 11,
+        "6": 9.5,
+        "5": 9.5
+      },
+      "sets_7d": 11,
+      "last_trained": "2026-12-08T07:16:37+00:00",
+      "hours_since_last": 72.4,
+      "recovery_status": "ready",
+      "recovery_percent": 100,
+      "rest_label": "3.0d ago (72h)",
+      "progress_7d": 92,
       "deficit_7d": 1
     },
     {
@@ -203,15 +203,15 @@
       "recovery_threshold_hours": 36.0,
       "sets_by_days": {
         "7": 12,
-        "6": 12,
+        "6": 9,
         "5": 9
       },
       "sets_7d": 12,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "done",
       "recovery_percent": 100,
-      "rest_label": "Target Met (2.3d ago)",
+      "rest_label": "Target Met (3.0d ago)",
       "progress_7d": 100,
       "deficit_7d": 0
     },
@@ -221,15 +221,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 6.5,
-        "6": 6.5,
+        "6": 2,
         "5": 2
       },
       "sets_7d": 6.5,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "done",
       "recovery_percent": 100,
-      "rest_label": "Target Met (2.3d ago)",
+      "rest_label": "Target Met (3.0d ago)",
       "progress_7d": 108,
       "deficit_7d": 0
     },
@@ -239,15 +239,15 @@
       "recovery_threshold_hours": 72.0,
       "sets_by_days": {
         "7": 8,
-        "6": 8,
+        "6": 2,
         "5": 2
       },
       "sets_7d": 8,
       "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 55.3,
+      "hours_since_last": 72.4,
       "recovery_status": "done",
-      "recovery_percent": 77,
-      "rest_label": "Target Met (2.3d ago)",
+      "recovery_percent": 100,
+      "rest_label": "Target Met (3.0d ago)",
       "progress_7d": 100,
       "deficit_7d": 0
     }
@@ -257,7 +257,7 @@
       "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-08 07:16",
-      "hours_ago": 55.3,
+      "hours_ago": 72.4,
       "total_sets": 22,
       "muscles": [
         "Abs / Core",
@@ -274,7 +274,7 @@
       "id": "dd7c5187-dd78-454f-ac6c-3fb01161975a",
       "title": "FBW: Home with Dogs",
       "date": "2026-12-06 21:16",
-      "hours_ago": 89.3,
+      "hours_ago": 106.4,
       "total_sets": 14,
       "muscles": [
         "Biceps",
@@ -289,7 +289,7 @@
       "id": "eebb77ef-a67f-455a-b602-7c72ab3c21cb",
       "title": "FBW: 4Ever Alone \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-04 18:19",
-      "hours_ago": 140.2,
+      "hours_ago": 157.3,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -307,7 +307,7 @@
       "id": "9cfc8854-c9e3-42bb-9b48-a3c0e437824c",
       "title": "FBW: Alone \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-02 18:18",
-      "hours_ago": 188.2,
+      "hours_ago": 205.4,
       "total_sets": 27,
       "muscles": [
         "Abs / Core",
@@ -326,7 +326,7 @@
       "id": "a8ca089f-b0bd-44e0-8b12-290f41f30d06",
       "title": "FBW: M&K \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-11-30 19:40",
-      "hours_ago": 234.9,
+      "hours_ago": 252.0,
       "total_sets": 21,
       "muscles": [
         "Biceps",
@@ -345,7 +345,7 @@
       "id": "ba7247f0-cf45-4fc7-b374-b9fe319cb847",
       "title": "FBW: M&K \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-11-27 08:07",
-      "hours_ago": 318.4,
+      "hours_ago": 335.5,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
