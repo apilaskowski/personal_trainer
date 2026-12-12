@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 10:24 UTC",
+  "generated_at": "2026-12-12 01:35 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -8,14 +8,51 @@
   ],
   "today_recommendation": {
     "focus_muscles": [
+      "Hamstrings",
       "Hip Adductors",
       "Hip Abductors",
-      "Calves"
+      "Glutes"
     ],
-    "headline": "Today's Focus: Hip Adductors, Hip Abductors, Calves",
+    "headline": "Today's Focus: Hamstrings, Hip Adductors, Hip Abductors, Glutes",
     "summary": "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
   },
   "muscles": [
+    {
+      "name": "Hamstrings",
+      "weekly_target": 8,
+      "recovery_threshold_hours": 72.0,
+      "sets_by_days": {
+        "7": 2,
+        "6": 2,
+        "5": 2
+      },
+      "sets_7d": 2,
+      "last_trained": "2026-12-08T07:16:37+00:00",
+      "hours_since_last": 90.3,
+      "recovery_status": "ready",
+      "recovery_percent": 100,
+      "rest_label": "3.8d ago (90h)",
+      "progress_7d": 25,
+      "deficit_7d": 6
+    },
+    {
+      "name": "Glutes",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 2,
+        "6": 2,
+        "5": 2
+      },
+      "sets_7d": 2,
+      "last_trained": "2026-12-08T07:16:37+00:00",
+      "hours_since_last": 90.3,
+      "recovery_status": "ready",
+      "recovery_percent": 100,
+      "rest_label": "3.8d ago (90h)",
+      "progress_7d": 33,
+      "deficit_7d": 4
+    },
     {
       "name": "Hip Abductors",
       "weekly_target": 4,
@@ -27,10 +64,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-02T18:18:20+00:00",
-      "hours_since_last": 208.1,
+      "hours_since_last": 223.3,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "8.7d ago (208h)",
+      "rest_label": "9.3d ago (223h)",
       "progress_7d": 0,
       "deficit_7d": 4
     },
@@ -45,10 +82,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-02T18:18:20+00:00",
-      "hours_since_last": 208.1,
+      "hours_since_last": 223.3,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "8.7d ago (208h)",
+      "rest_label": "9.3d ago (223h)",
       "progress_7d": 0,
       "deficit_7d": 4
     },
@@ -57,17 +94,53 @@
       "weekly_target": 3,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 1.5,
+        "7": 0,
         "6": 0,
         "5": 0
       },
-      "sets_7d": 1.5,
+      "sets_7d": 0,
       "last_trained": "2026-12-04T18:19:45+00:00",
-      "hours_since_last": 160.1,
+      "hours_since_last": 175.3,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "6.7d ago (160h)",
-      "progress_7d": 50,
+      "rest_label": "7.3d ago (175h)",
+      "progress_7d": 0,
+      "deficit_7d": 3
+    },
+    {
+      "name": "Abs / Core",
+      "weekly_target": 15,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 11,
+        "6": 11,
+        "5": 11
+      },
+      "sets_7d": 11,
+      "last_trained": "2026-12-11T09:10:43+00:00",
+      "hours_since_last": 16.4,
+      "recovery_status": "recovering",
+      "recovery_percent": 68,
+      "rest_label": "16h ago (Recovering)",
+      "progress_7d": 73,
+      "deficit_7d": 4
+    },
+    {
+      "name": "Shoulders",
+      "weekly_target": 16,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 14.5,
+        "6": 14.5,
+        "5": 12
+      },
+      "sets_7d": 14.5,
+      "last_trained": "2026-12-11T09:10:43+00:00",
+      "hours_since_last": 16.4,
+      "recovery_status": "recovering",
+      "recovery_percent": 68,
+      "rest_label": "16h ago (Recovering)",
+      "progress_7d": 91,
       "deficit_7d": 1.5
     },
     {
@@ -77,16 +150,52 @@
       "sets_by_days": {
         "7": 6,
         "6": 6,
-        "5": 6
+        "5": 1.5
       },
       "sets_7d": 6,
       "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
+      "hours_since_last": 16.4,
       "recovery_status": "resting",
-      "recovery_percent": 2,
-      "rest_label": "1h ago (Resting)",
+      "recovery_percent": 34,
+      "rest_label": "16h ago (Resting)",
       "progress_7d": 60,
       "deficit_7d": 4
+    },
+    {
+      "name": "Chest",
+      "weekly_target": 16,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 13.5,
+        "6": 13.5,
+        "5": 10
+      },
+      "sets_7d": 13.5,
+      "last_trained": "2026-12-11T09:10:43+00:00",
+      "hours_since_last": 16.4,
+      "recovery_status": "resting",
+      "recovery_percent": 34,
+      "rest_label": "16h ago (Resting)",
+      "progress_7d": 84,
+      "deficit_7d": 2.5
+    },
+    {
+      "name": "Quads",
+      "weekly_target": 8,
+      "recovery_threshold_hours": 72.0,
+      "sets_by_days": {
+        "7": 7,
+        "6": 7,
+        "5": 7
+      },
+      "sets_7d": 7,
+      "last_trained": "2026-12-11T09:10:43+00:00",
+      "hours_since_last": 16.4,
+      "recovery_status": "resting",
+      "recovery_percent": 23,
+      "rest_label": "16h ago (Resting)",
+      "progress_7d": 88,
+      "deficit_7d": 1
     },
     {
       "name": "Upper / Mid Back",
@@ -95,141 +204,33 @@
       "sets_by_days": {
         "7": 7.5,
         "6": 7.5,
-        "5": 7.5
+        "5": 3
       },
       "sets_7d": 7.5,
       "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
+      "hours_since_last": 16.4,
       "recovery_status": "resting",
-      "recovery_percent": 2,
-      "rest_label": "1h ago (Resting)",
+      "recovery_percent": 34,
+      "rest_label": "16h ago (Resting)",
       "progress_7d": 94,
       "deficit_7d": 0.5
-    },
-    {
-      "name": "Abs / Core",
-      "weekly_target": 15,
-      "recovery_threshold_hours": 24.0,
-      "sets_by_days": {
-        "7": 15,
-        "6": 11,
-        "5": 11
-      },
-      "sets_7d": 15,
-      "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
-      "recovery_status": "done",
-      "recovery_percent": 5,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 100,
-      "deficit_7d": 0
     },
     {
       "name": "Biceps",
       "weekly_target": 12,
       "recovery_threshold_hours": 36.0,
       "sets_by_days": {
-        "7": 16.5,
+        "7": 13.5,
         "6": 13.5,
-        "5": 13.5
+        "5": 7.5
       },
-      "sets_7d": 16.5,
+      "sets_7d": 13.5,
       "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
+      "hours_since_last": 16.4,
       "recovery_status": "done",
-      "recovery_percent": 3,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 138,
-      "deficit_7d": 0
-    },
-    {
-      "name": "Chest",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 18.5,
-        "6": 13.5,
-        "5": 13.5
-      },
-      "sets_7d": 18.5,
-      "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
-      "recovery_status": "done",
-      "recovery_percent": 2,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 116,
-      "deficit_7d": 0
-    },
-    {
-      "name": "Glutes",
-      "weekly_target": 6,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 6.5,
-        "6": 2,
-        "5": 2
-      },
-      "sets_7d": 6.5,
-      "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 75.1,
-      "recovery_status": "done",
-      "recovery_percent": 100,
-      "rest_label": "Target Met (3.1d ago)",
-      "progress_7d": 108,
-      "deficit_7d": 0
-    },
-    {
-      "name": "Hamstrings",
-      "weekly_target": 8,
-      "recovery_threshold_hours": 72.0,
-      "sets_by_days": {
-        "7": 8,
-        "6": 2,
-        "5": 2
-      },
-      "sets_7d": 8,
-      "last_trained": "2026-12-08T07:16:37+00:00",
-      "hours_since_last": 75.1,
-      "recovery_status": "done",
-      "recovery_percent": 100,
-      "rest_label": "Target Met (3.1d ago)",
-      "progress_7d": 100,
-      "deficit_7d": 0
-    },
-    {
-      "name": "Quads",
-      "weekly_target": 8,
-      "recovery_threshold_hours": 72.0,
-      "sets_by_days": {
-        "7": 10,
-        "6": 7,
-        "5": 7
-      },
-      "sets_7d": 10,
-      "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
-      "recovery_status": "done",
-      "recovery_percent": 2,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 125,
-      "deficit_7d": 0
-    },
-    {
-      "name": "Shoulders",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 24.0,
-      "sets_by_days": {
-        "7": 20,
-        "6": 14.5,
-        "5": 14.5
-      },
-      "sets_7d": 20,
-      "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
-      "recovery_status": "done",
-      "recovery_percent": 5,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 125,
+      "recovery_percent": 46,
+      "rest_label": "Target Met (16h ago)",
+      "progress_7d": 112,
       "deficit_7d": 0
     },
     {
@@ -237,17 +238,17 @@
       "weekly_target": 12,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 17.5,
+        "7": 16,
         "6": 16,
-        "5": 16
+        "5": 12
       },
-      "sets_7d": 17.5,
+      "sets_7d": 16,
       "last_trained": "2026-12-11T09:10:43+00:00",
-      "hours_since_last": 1.2,
+      "hours_since_last": 16.4,
       "recovery_status": "done",
-      "recovery_percent": 2,
-      "rest_label": "Target Met (1h ago)",
-      "progress_7d": 146,
+      "recovery_percent": 34,
+      "rest_label": "Target Met (16h ago)",
+      "progress_7d": 133,
       "deficit_7d": 0
     }
   ],
@@ -256,7 +257,7 @@
       "id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-11 09:10",
-      "hours_ago": 1.2,
+      "hours_ago": 16.4,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -273,7 +274,7 @@
       "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-08 07:16",
-      "hours_ago": 75.1,
+      "hours_ago": 90.3,
       "total_sets": 22,
       "muscles": [
         "Abs / Core",
@@ -290,7 +291,7 @@
       "id": "dd7c5187-dd78-454f-ac6c-3fb01161975a",
       "title": "FBW: Home with Dogs",
       "date": "2026-12-06 21:16",
-      "hours_ago": 109.1,
+      "hours_ago": 124.3,
       "total_sets": 14,
       "muscles": [
         "Biceps",
@@ -305,7 +306,7 @@
       "id": "eebb77ef-a67f-455a-b602-7c72ab3c21cb",
       "title": "FBW: 4Ever Alone \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-04 18:19",
-      "hours_ago": 160.1,
+      "hours_ago": 175.3,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -323,7 +324,7 @@
       "id": "9cfc8854-c9e3-42bb-9b48-a3c0e437824c",
       "title": "FBW: Alone \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-02 18:18",
-      "hours_ago": 208.1,
+      "hours_ago": 223.3,
       "total_sets": 27,
       "muscles": [
         "Abs / Core",
@@ -342,7 +343,7 @@
       "id": "a8ca089f-b0bd-44e0-8b12-290f41f30d06",
       "title": "FBW: M&K \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-11-30 19:40",
-      "hours_ago": 254.7,
+      "hours_ago": 269.9,
       "total_sets": 21,
       "muscles": [
         "Biceps",
