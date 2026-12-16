@@ -377,7 +377,7 @@
     const svg = createSvgEl("svg", {
       viewBox: VIEWBOX,
       class: "body-map-svg",
-      role: "img",
+      role: "group",
       "aria-label": `${view.label} muscle readiness map`
     });
 

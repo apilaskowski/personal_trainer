@@ -628,12 +628,35 @@ class TestAnalyzer(unittest.TestCase):
         self.assertEqual(tri_ex[1]["working_sets"], 4)
         self.assertEqual(tri_ex[1]["credited_sets"], 4)
 
-        # Filtering recent_exercises by hours_ago <= window * 24 matches sets_by_days exactly
+        # Filtering recent_exercises by windows_days matches sets_by_days exactly
         for window_days in (7, 6, 5):
             summed = sum(
-                e["credited_sets"] for e in tri_ex if e["hours_ago"] <= window_days * 24
+                e["credited_sets"] for e in tri_ex if window_days in e["windows_days"]
             )
             self.assertEqual(summed, muscles["Triceps"]["sets_by_days"][str(window_days)])
+
+    def test_recent_exercises_boundary_precision_matches_sets_by_days(self):
+        """Verifies a session at 120.04h (rounds to 120.0h) is excluded from 5d in both sets_by_days and windows_days."""
+        workouts = [
+            {
+                "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
+                "title": "Boundary Session",
+                "start_time": (self.now - timedelta(hours=120.04)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [{"type": "normal"} for _ in range(3)],
+                    }
+                ],
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals={"Chest": 10}, current_time=self.now)
+        chest = res["muscles"][0]
+        self.assertEqual(chest["sets_by_days"], {"7": 3, "6": 3, "5": 0})
+        self.assertEqual(len(chest["recent_exercises"]), 1)
+        self.assertEqual(chest["recent_exercises"][0]["hours_ago"], 120.0)
+        self.assertEqual(chest["recent_exercises"][0]["windows_days"], [7, 6])
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@ let appData = null;
 let currentWindow = null;
 let currentBodyView = "front";
 let activeModalMuscle = null;
+let lastModalTriggerEl = null;
 let latestEvaluatedMap = new Map();
 
 const DEFAULT_RECOVERY_THRESHOLD_HOURS = 48;
@@ -144,8 +145,28 @@ function bindModalEvents() {
   });
 
   document.addEventListener("keydown", evt => {
-    if (evt.key === "Escape" && activeModalMuscle) {
+    if (!activeModalMuscle) return;
+    if (evt.key === "Escape") {
+      evt.preventDefault();
       closeMuscleModal();
+      return;
+    }
+    if (evt.key === "Tab") {
+      const sheet = overlay.querySelector(".modal-sheet");
+      if (!sheet) return;
+      const focusable = Array.from(
+        sheet.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (evt.shiftKey && document.activeElement === first) {
+        evt.preventDefault();
+        last.focus();
+      } else if (!evt.shiftKey && document.activeElement === last) {
+        evt.preventDefault();
+        first.focus();
+      }
     }
   });
 }
@@ -412,16 +433,54 @@ function renderBodyMapSection() {
 
 function getExercisesForWindow(muscle, selectedDays) {
   if (!muscle || !Array.isArray(muscle.recent_exercises)) return [];
-  const cutoffHours = Number(selectedDays) * 24;
+  const targetDay = Number(selectedDays);
+  const cutoffHours = targetDay * 24;
   return muscle.recent_exercises.filter(ex => {
     if (!ex || typeof ex !== "object") return false;
+    if (Array.isArray(ex.windows_days)) {
+      return ex.windows_days.map(Number).includes(targetDay);
+    }
     const hrs = Number(ex.hours_ago);
     return !Number.isFinite(hrs) || hrs <= cutoffHours;
   });
 }
 
+function formatRestLabelForWindow(muscle, status, selectedDays, isPrimary) {
+  if (isPrimary && muscle && typeof muscle.rest_label === "string" && muscle.rest_label) {
+    return muscle.rest_label;
+  }
+
+  const rawHrs = muscle ? muscle.hours_since_last : null;
+  const hrs = typeof rawHrs === "number" && Number.isFinite(rawHrs) ? rawHrs : null;
+  const neverTrained = !muscle || muscle.last_trained === null || hrs === null || hrs >= 999;
+
+  if (status === "done") {
+    if (neverTrained) return "Target Met (Rested)";
+    const days = Math.round((hrs / 24) * 10) / 10;
+    const timeStr = days >= 1 ? `${days}d ago` : `${Math.trunc(hrs)}h ago`;
+    return `Target Met (${timeStr})`;
+  }
+
+  if (neverTrained) {
+    return `Rested (> ${selectedDays} days)`;
+  }
+
+  if (status === "ready") {
+    const days = Math.round((hrs / 24) * 10) / 10;
+    return `${days}d ago (${Math.trunc(hrs)}h)`;
+  }
+  if (status === "recovering") {
+    return `${Math.trunc(hrs)}h ago (Recovering)`;
+  }
+  return `${Math.trunc(hrs)}h ago (Resting)`;
+}
+
 function openMuscleModal(muscleName) {
   if (!muscleName || !latestEvaluatedMap.has(muscleName)) return;
+  const wasOpen = Boolean(activeModalMuscle);
+  if (!wasOpen) {
+    lastModalTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   activeModalMuscle = muscleName;
   renderMuscleModal();
 
@@ -430,6 +489,13 @@ function openMuscleModal(muscleName) {
     overlay.hidden = false;
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+  }
+
+  if (!wasOpen) {
+    const closeBtn = document.getElementById("modal-close-btn");
+    if (closeBtn) {
+      closeBtn.focus();
+    }
   }
 }
 
@@ -441,13 +507,20 @@ function closeMuscleModal() {
     overlay.setAttribute("aria-hidden", "true");
   }
   document.body.classList.remove("modal-open");
+
+  if (lastModalTriggerEl && document.contains(lastModalTriggerEl)) {
+    lastModalTriggerEl.focus();
+  }
+  lastModalTriggerEl = null;
 }
 
 function renderMuscleModal() {
   if (!activeModalMuscle || !latestEvaluatedMap.has(activeModalMuscle)) return;
   const entry = latestEvaluatedMap.get(activeModalMuscle);
   const { muscle: m, sets, target, pct, status } = entry;
-  const selectedDays = currentWindow || getPrimaryWindowDays();
+  const primaryDays = getPrimaryWindowDays();
+  const selectedDays = currentWindow || primaryDays;
+  const isPrimary = selectedDays === primaryDays;
 
   const nameEl = document.getElementById("modal-muscle-name");
   const badgeEl = document.getElementById("modal-muscle-badge");
@@ -463,7 +536,8 @@ function renderMuscleModal() {
   badgeEl.textContent = status === "done" ? "✓ Done" : status;
 
   const threshold = Number(m.recovery_threshold_hours) || DEFAULT_RECOVERY_THRESHOLD_HOURS;
-  metaEl.textContent = `Last hit: ${m.rest_label || "Rested"} • ${threshold}h recovery window`;
+  const restLabel = formatRestLabelForWindow(m, status, selectedDays, isPrimary);
+  metaEl.textContent = `Last hit: ${restLabel} • ${threshold}h recovery window`;
 
   progressEl.className = `modal-progress status-${status}`;
   progressEl.innerHTML = `

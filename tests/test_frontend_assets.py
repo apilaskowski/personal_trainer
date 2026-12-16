@@ -134,12 +134,22 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             self.assertIn(selector, css)
             self.assertIn(f"var(--{status}-fill)", css)
 
-        # Modal & clickable Hevy links exist in app.js
+        # SVG uses role="group" (not role="img") so interactive muscle buttons remain exposed to ARIA
+        self.assertIn('role: "group"', body_map_js)
+        self.assertNotIn('role: "img"', body_map_js)
+
+        # Modal, window-aware rest labels, focus restore & clickable Hevy links exist in app.js
         self.assertIn("function openMuscleModal(", app_js)
+        self.assertIn("function formatRestLabelForWindow(", app_js)
+        self.assertIn("lastModalTriggerEl", app_js)
+        self.assertIn("ex.windows_days", app_js)
         self.assertIn("function getHevyWorkoutUrl(", app_js)
         self.assertIn("https://hevy.com/workout/", app_js)
         self.assertIn("workout-item-link", app_js)
         self.assertIn("modal-exercise-link", app_js)
+
+        # Visible focus rings on interactive elements
+        self.assertIn("outline: 2px solid var(--primary);", css)
 
     def test_analyzer_preserves_recovery_fields_when_7d_is_done_for_5d_6d_reevaluation(self):
         """

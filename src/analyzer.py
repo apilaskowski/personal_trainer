@@ -27,6 +27,7 @@ class MuscleExerciseLog(TypedDict):
     workout_title: str
     date: str
     hours_ago: float
+    windows_days: list[int]
     role: Literal["primary", "secondary"]
     working_sets: int
     credited_sets: float | int
@@ -171,7 +172,6 @@ def _process_workout_history(
     """
     processed_workouts: list[WorkoutSummary] = []
     sorted_workouts = sorted(workouts, key=lambda x: parse_iso(x.get("start_time")), reverse=True)
-    max_window_days = float(max(tracked_windows)) if tracked_windows else float(PRIMARY_WINDOW_DAYS)
 
     for w in sorted_workouts:
         w_time = parse_iso(w.get("start_time"))
@@ -206,17 +206,20 @@ def _process_workout_history(
 
                     # Day-indexed rolling volume windows (1.0 primary, 0.5 secondary)
                     earned = working_sets * weight
+                    eligible_windows: list[int] = []
                     for window_days in tracked_windows:
                         if days_ago <= float(window_days):
                             muscle_stats[m]["sets_by_days"][str(window_days)] += earned
+                            eligible_windows.append(window_days)
 
-                    if days_ago <= max_window_days:
+                    if eligible_windows:
                         muscle_stats[m]["recent_exercises"].append({
                             "exercise_title": title or "Exercise",
                             "workout_id": w_id,
                             "workout_title": w_title,
                             "date": w_date,
                             "hours_ago": round(hours_ago, 1),
+                            "windows_days": eligible_windows,
                             "role": "primary" if weight >= 1.0 else "secondary",
                             "working_sets": working_sets,
                             "credited_sets": clean_val(earned),
