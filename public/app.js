@@ -1,5 +1,13 @@
 let appData = null;
-let currentWindow = "7d"; // "7d" or "14d"
+let currentWindow = null;
+
+const DEFAULT_RECOVERY_THRESHOLD_HOURS = 48;
+const STATUS_PRIORITY = {
+  ready: 0,
+  recovering: 1,
+  resting: 2,
+  done: 3
+};
 
 const CACHE_DATA_KEY = "pt_data_cache_v1";
 const CACHE_BUILD_ID_KEY = "pt_build_id_v1";
@@ -213,6 +221,84 @@ function renderWindowToggles(windows, selectedDays) {
   });
 }
 
+function getSetsForWindow(muscle, selectedDays, isPrimary) {
+  const setsMap = (muscle && muscle.sets_by_days && typeof muscle.sets_by_days === "object")
+    ? muscle.sets_by_days
+    : null;
+  const key = String(selectedDays);
+  if (setsMap && Object.prototype.hasOwnProperty.call(setsMap, key)) {
+    const val = Number(setsMap[key]);
+    return Number.isFinite(val) ? val : 0;
+  }
+  if (isPrimary) {
+    const fallback = Number(muscle && muscle.sets_7d);
+    return Number.isFinite(fallback) ? fallback : 0;
+  }
+  return 0;
+}
+
+function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
+  const sets = getSetsForWindow(muscle, selectedDays, isPrimary);
+  const rawTarget = Number(muscle && muscle.weekly_target);
+  const target = Number.isFinite(rawTarget) && rawTarget >= 0 ? rawTarget : 0;
+  const deficit = sets >= target ? 0 : Math.max(0, Math.round((target - sets) * 10) / 10);
+  const rawPct = target > 0 ? Math.round((sets / target) * 100) : 100;
+  const pct = Math.max(0, Math.min(100, rawPct));
+
+  let status;
+  if (deficit === 0) {
+    status = "done";
+  } else if (muscle && muscle.hours_since_last === null) {
+    status = "ready";
+  } else if (muscle && typeof muscle.hours_since_last === "number" && Number.isFinite(muscle.hours_since_last)) {
+    const rawThreshold = Number(muscle.recovery_threshold_hours);
+    const threshold = (Number.isFinite(rawThreshold) && rawThreshold > 0)
+      ? rawThreshold
+      : DEFAULT_RECOVERY_THRESHOLD_HOURS;
+    if (muscle.hours_since_last >= threshold) {
+      status = "ready";
+    } else if (muscle.hours_since_last >= threshold / 2) {
+      status = "recovering";
+    } else {
+      status = "resting";
+    }
+  } else if (
+    muscle &&
+    typeof muscle.recovery_status === "string" &&
+    muscle.recovery_status !== "done" &&
+    Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, muscle.recovery_status)
+  ) {
+    status = muscle.recovery_status;
+  } else {
+    status = "ready";
+  }
+
+  return {
+    muscle,
+    sets,
+    target,
+    deficit,
+    pct,
+    status
+  };
+}
+
+function sortEvaluatedMuscles(evaluatedList) {
+  return evaluatedList.slice().sort((a, b) => {
+    const prioA = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, a.status)
+      ? STATUS_PRIORITY[a.status]
+      : 99;
+    const prioB = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, b.status)
+      ? STATUS_PRIORITY[b.status]
+      : 99;
+    if (prioA !== prioB) return prioA - prioB;
+    if (b.deficit !== a.deficit) return b.deficit - a.deficit;
+    const nameA = String((a.muscle && a.muscle.name) || "");
+    const nameB = String((b.muscle && b.muscle.name) || "");
+    return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+  });
+}
+
 function renderMuscles() {
   const grid = document.getElementById("muscle-grid");
   grid.innerHTML = "";
@@ -226,25 +312,22 @@ function renderMuscles() {
 
   const isPrimary = selectedDays === primaryDays;
 
-  // Server delivers muscles pre-sorted by priority: ready (by deficit) -> recovering -> resting -> done
-  appData.muscles.forEach(m => {
-    const setsMap = m.sets_by_days || {};
-    const sets = Object.prototype.hasOwnProperty.call(setsMap, String(selectedDays))
-      ? setsMap[String(selectedDays)]
-      : (isPrimary ? (m.sets_7d ?? 0) : 0);
-    const target = m.weekly_target;
+  // Evaluate and sort muscles dynamically for the active day window:
+  // ready (by window deficit) -> recovering -> resting -> done
+  const evaluatedMuscles = sortEvaluatedMuscles(
+    appData.muscles.map(m => evaluateMuscleForWindow(m, selectedDays, isPrimary))
+  );
 
+  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, status }) => {
+    const badgeLabel = status === "done" ? "✓ Done" : status;
     const card = document.createElement("div");
 
     if (isPrimary) {
-      const pct = target > 0 ? Math.min(100, Math.round((sets / target) * 100)) : 100;
-      const badgeLabel = m.recovery_status === "done" ? "✓ Done" : m.recovery_status;
-
-      card.className = "muscle-card";
+      card.className = `muscle-card status-${status}`;
       card.innerHTML = `
         <div class="muscle-card-top">
           <span class="muscle-name">${m.name}</span>
-          <span class="badge-status ${m.recovery_status}">${badgeLabel}</span>
+          <span class="badge-status ${status}">${badgeLabel}</span>
         </div>
         <div class="muscle-rest-info">Last hit: ${m.rest_label}</div>
         <div class="progress-container">
@@ -253,15 +336,21 @@ function renderMuscles() {
             <span class="sets-target">Goal: ${target} sets (${pct}%)</span>
           </div>
           <div class="progress-bar-bg">
-            <div class="progress-bar-fill ${m.recovery_status}" style="width: ${pct}%"></div>
+            <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
           </div>
         </div>
       `;
     } else {
-      card.className = "muscle-card muscle-card-compact";
+      card.className = `muscle-card muscle-card-compact status-${status}`;
       card.innerHTML = `
-        <div class="muscle-card-compact-row">
+        <div class="muscle-card-top">
           <span class="muscle-name">${m.name}</span>
+          <span class="badge-status ${status}">${badgeLabel}</span>
+        </div>
+        <div class="muscle-card-compact-progress">
+          <div class="progress-bar-bg progress-bar-compact">
+            <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
+          </div>
           <span class="muscle-sets-numeric">
             <strong class="sets-count-val">${sets}</strong>
             <span class="sets-count-goal">/ ${target} sets</span>

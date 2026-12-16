@@ -42,11 +42,11 @@ flowchart TD
   * 💪 **36 Hours**: Biceps
   * ⚡ **24 Hours**: Shoulders, Abs / Core
 * **Dynamic Readiness & Completion States**:
-  * 🟢 **Ready** ($\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$): Muscle has rested and has volume left to train. Actionable for today.
-  * 🟣 **Done** ($\text{deficit} = 0$): Weekly volume goal achieved. Muscle has been trained enough.
+  * 🔵 **Ready** ($\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$): Muscle has rested and has volume left to train. Actionable for today.
+  * 🟢 **Done** ($\text{deficit} = 0$): Weekly volume goal achieved. Muscle has been trained enough.
   * 🟡 **Recovering** ($\text{threshold}/2 \le \text{hours} < \text{threshold}$): Intermediate break in progress.
   * 🔴 **Resting** ($\text{hours} < \text{threshold}/2$): Recently trained; break in progress.
-* *Example scenario*: A hard leg session puts Quads and Hamstrings into resting for 72 hours, while Upper Body muscles remain 🟢 **Ready**.
+* *Example scenario*: A hard leg session puts Quads and Hamstrings into resting for 72 hours, while Upper Body muscles remain 🔵 **Ready**.
 
 ### 2. Primary & Secondary Muscle Set Weighting
 * Exercises fetched from Hevy's official database are anatomically weighted:
@@ -56,13 +56,13 @@ flowchart TD
 
 ### 3. Configurable Rolling Volume Windows (`7d`, `6d`, `5d`)
 * Instead of resetting on arbitrary calendar Mondays, volume is evaluated in a day-indexed lookup table (`sets_by_days`, configured via `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`):
-  * **Primary `7d` Window**: Drives recovery statuses, progress bars, deficits, and priority recommendations.
-  * **Secondary `6d` & `5d` Windows**: Displayed as clean, number-only views so you can immediately see how many sets will age out of the 7-day window over the next 24–48 hours when deciding set counts mid-session.
+  * **Primary `7d` Window**: Drives hero priority recommendations, primary deficits, and full recovery cards.
+  * **Secondary `6d` & `5d` Windows**: Displayed as compact cards with per-window 4-state status badges (`Ready`, `Recovering`, `Resting`, `✓ Done`), slim progress bars, and dynamic priority re-sorting so you can immediately spot which muscles stay completed (`Done`) vs. drop into deficit over the next 24–48 hours.
 * **Volume Deficit**:
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
 ### 4. "What to Train Today" Priority Algorithm
-1. **Filter**: Identify all muscles currently in the 🟢 **Ready** state (met full individual recovery threshold).
+1. **Filter**: Identify all muscles currently in the 🔵 **Ready** state (met full individual recovery threshold).
 2. **Sort**: Rank ready muscles by their **Volume Deficit** (highest deficit = highest training priority).
 3. **Recommend**: Output the top 2–4 priority muscles as **"Today's Focus"**.
 
@@ -77,7 +77,7 @@ flowchart TD
   * Badges: Vibrant green (`#10b981`), amber (`#f59e0b`), and blue accents.
 * **Key Screen Sections**:
   1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Chest"*).
-  2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** number-only views).
+  2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** compact status & progress cards re-sorted per window).
   3. **Muscle Readiness & Goal Grid**: Real-time cards displaying last trained time, status badge, and fractional set progress.
   4. **Recent Workouts Log**: Recent Hevy sessions with set totals and targeted muscle badges.
 
