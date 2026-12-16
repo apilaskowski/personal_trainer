@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,6 +54,31 @@
       </div>
     </section>
 
+    <!-- Interactive Body Readiness Map (Front / Back Toggle) -->
+    <section class="card body-map-card" aria-label="Interactive Muscle Readiness Body Map">
+      <div class="body-map-header">
+        <div>
+          <h4 class="body-map-title">Muscle Map</h4>
+          <p class="body-map-hint">Tap any muscle to see exercises done</p>
+        </div>
+        <div class="toggle-group" id="body-view-toggles" role="group" aria-label="Body view">
+          <button type="button" class="toggle-btn active" data-view="front" aria-pressed="true">Front</button>
+          <button type="button" class="toggle-btn" data-view="back" aria-pressed="false">Back</button>
+        </div>
+      </div>
+
+      <div class="body-map-stage" id="body-map-stage">
+        <!-- Rendered dynamically via body_map.js -->
+      </div>
+
+      <div class="body-map-legend" aria-label="Readiness color legend">
+        <span class="legend-item"><span class="legend-swatch ready"></span>Ready</span>
+        <span class="legend-item"><span class="legend-swatch recovering"></span>Recovering</span>
+        <span class="legend-item"><span class="legend-swatch resting"></span>Resting</span>
+        <span class="legend-item"><span class="legend-swatch done"></span>Done</span>
+      </div>
+    </section>
+
     <!-- Muscle Grid -->
     <section class="muscle-grid" id="muscle-grid">
       <!-- Rendered dynamically via app.js -->
@@ -74,6 +99,27 @@
 
   </div>
 
-  <script src="app.js?v=4"></script>
+  <!-- Muscle Exercise Detail Modal / Bottom Sheet -->
+  <div class="modal-overlay" id="muscle-modal-overlay" hidden aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-muscle-name">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title" id="modal-muscle-name">Muscle</h3>
+          <span class="badge-status ready" id="modal-muscle-badge">Ready</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close muscle details">✕</button>
+      </div>
+      <div class="modal-meta" id="modal-muscle-meta"></div>
+      <div class="modal-progress" id="modal-muscle-progress"></div>
+      <div class="modal-exercises-section">
+        <h4 class="modal-section-heading" id="modal-exercises-heading">Exercises (Last 7d)</h4>
+        <div class="modal-exercise-list" id="modal-exercise-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="body_map.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
