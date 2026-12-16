@@ -1,8 +1,9 @@
-const SHELL_CACHE = "pt-shell-v2";
+const SHELL_CACHE = "pt-shell-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
+  "./body_map.js",
   "./app.js",
   "./manifest.json",
   "./icon.svg"

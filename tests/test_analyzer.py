@@ -541,6 +541,99 @@ class TestAnalyzer(unittest.TestCase):
             self.assertIn("sets_by_days", m)
             self.assertEqual(set(m["sets_by_days"].keys()), expected_keys)
             self.assertNotIn("sets_14d", m)
+            self.assertIn("recent_exercises", m)
+            self.assertIsInstance(m["recent_exercises"], list)
+
+    def test_recent_exercises_per_muscle_attribution_and_window_filtering(self):
+        """Verifies recent_exercises records primary/secondary sets, excludes warmups & expired sessions."""
+        workouts = [
+            # 12h ago: Flat Bench Press (3 working + 1 warmup) -> Chest (3.0 primary), Triceps (1.5 secondary)
+            {
+                "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
+                "title": "Push Session",
+                "start_time": (self.now - timedelta(hours=12)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [
+                            {"type": "warmup", "weight_kg": 40, "reps": 12},
+                            {"type": "normal", "weight_kg": 85, "reps": 8},
+                            {"type": "normal", "weight_kg": 85, "reps": 8},
+                            {"type": "normal", "weight_kg": 90, "reps": 6},
+                        ],
+                    },
+                    {
+                        "exercise_template_id": "mock-pushdown",
+                        "title": "Warmup Only Pushdown",
+                        "sets": [{"type": "warmup", "weight_kg": 15, "reps": 15}],
+                    },
+                ],
+            },
+            # 150h (6.25d) ago: Tricep Pushdown (4 sets) -> inside 7d, outside 6d/5d
+            {
+                "id": "dd7c5187-dd78-454f-ac6c-3fb01161975a",
+                "title": "Upper Session",
+                "start_time": (self.now - timedelta(hours=150)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-pushdown",
+                        "title": "Tricep Pushdown",
+                        "sets": [{"type": "normal"} for _ in range(4)],
+                    }
+                ],
+            },
+            # 190h (~7.9d) ago: Flat Bench Press (5 sets) -> outside max 7d window, excluded from recent_exercises
+            {
+                "id": "eebb77ef-a67f-455a-b602-7c72ab3c21cb",
+                "title": "Old Session",
+                "start_time": (self.now - timedelta(hours=190)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [{"type": "normal"} for _ in range(5)],
+                    }
+                ],
+            },
+        ]
+
+        goals = {"Chest": 12, "Triceps": 12, "Quads": 8}
+        res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
+        muscles = {m["name"]: m for m in res["muscles"]}
+
+        # Quads was never trained -> empty list
+        self.assertEqual(muscles["Quads"]["recent_exercises"], [])
+
+        # Chest has 1 recent exercise (190h session excluded)
+        chest_ex = muscles["Chest"]["recent_exercises"]
+        self.assertEqual(len(chest_ex), 1)
+        self.assertEqual(chest_ex[0]["exercise_title"], "Flat Bench Press")
+        self.assertEqual(chest_ex[0]["workout_id"], "0ba2a7ed-16e9-41e5-970d-4779423465a2")
+        self.assertEqual(chest_ex[0]["workout_title"], "Push Session")
+        self.assertEqual(chest_ex[0]["hours_ago"], 12.0)
+        self.assertEqual(chest_ex[0]["role"], "primary")
+        self.assertEqual(chest_ex[0]["working_sets"], 3)
+        self.assertEqual(chest_ex[0]["credited_sets"], 3)
+
+        # Triceps has 2 recent exercises ordered newest first (12h secondary Bench, 150h primary Pushdown)
+        tri_ex = muscles["Triceps"]["recent_exercises"]
+        self.assertEqual(len(tri_ex), 2)
+        self.assertEqual(tri_ex[0]["exercise_title"], "Flat Bench Press")
+        self.assertEqual(tri_ex[0]["role"], "secondary")
+        self.assertEqual(tri_ex[0]["working_sets"], 3)
+        self.assertEqual(tri_ex[0]["credited_sets"], 1.5)
+        self.assertEqual(tri_ex[1]["exercise_title"], "Tricep Pushdown")
+        self.assertEqual(tri_ex[1]["role"], "primary")
+        self.assertEqual(tri_ex[1]["working_sets"], 4)
+        self.assertEqual(tri_ex[1]["credited_sets"], 4)
+
+        # Filtering recent_exercises by hours_ago <= window * 24 matches sets_by_days exactly
+        for window_days in (7, 6, 5):
+            summed = sum(
+                e["credited_sets"] for e in tri_ex if e["hours_ago"] <= window_days * 24
+            )
+            self.assertEqual(summed, muscles["Triceps"]["sets_by_days"][str(window_days)])
 
 if __name__ == "__main__":
     unittest.main()

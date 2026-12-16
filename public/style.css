@@ -177,6 +177,18 @@ body {
   gap: 6px;
 }
 
+.tag-focus-clickable {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tag-focus-clickable:hover,
+.tag-focus-clickable:focus-visible {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+  outline: none;
+}
+
 /* Controls */
 .controls-section {
   display: flex;
@@ -239,6 +251,19 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.muscle-card:hover,
+.muscle-card:focus-visible {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.muscle-card:active {
+  transform: scale(0.99);
 }
 
 .muscle-card.status-done {
@@ -344,7 +369,8 @@ body {
 }
 
 .muscle-card.status-done .sets-count-val,
-.muscle-card.status-done .sets-done {
+.muscle-card.status-done .sets-done,
+.modal-progress.status-done .sets-done {
   color: var(--done-text);
 }
 
@@ -414,12 +440,36 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+}
+
+.workout-item-link {
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.workout-item-link:hover,
+.workout-item-link:focus-visible {
+  background: #f1f5f9;
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-sm);
+  outline: none;
 }
 
 .workout-item-title {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workout-ext-arrow {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 700;
 }
 
 .workout-item-date {
@@ -431,8 +481,343 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   background: #e2e8f0;
+  color: var(--text-main);
   padding: 2px 8px;
   border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Interactive Body Readiness Map */
+.body-map-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.body-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.body-map-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.body-map-hint {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.body-map-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 8px 6px 8px;
+}
+
+.body-map-svg {
+  width: 100%;
+  max-width: 224px;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.body-silhouette-path {
+  fill: #e2e8f0;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.body-muscle-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.body-muscle-path {
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  fill-opacity: 0.84;
+  transition: fill-opacity 0.15s ease, filter 0.15s ease, stroke-width 0.15s ease;
+}
+
+.body-muscle-accent {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.58);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.body-muscle-group.status-ready .body-muscle-path {
+  fill: var(--ready-fill);
+}
+
+.body-muscle-group.status-recovering .body-muscle-path {
+  fill: var(--recovering-fill);
+}
+
+.body-muscle-group.status-resting .body-muscle-path {
+  fill: var(--resting-fill);
+}
+
+.body-muscle-group.status-done .body-muscle-path {
+  fill: var(--done-fill);
+}
+
+.body-muscle-group:hover .body-muscle-path,
+.body-muscle-group:focus-visible .body-muscle-path {
+  fill-opacity: 1;
+  filter: brightness(0.95);
+  stroke-width: 2;
+}
+
+.body-muscle-group:active .body-muscle-path {
+  fill-opacity: 1;
+  filter: brightness(0.9);
+}
+
+.body-map-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-swatch.ready {
+  background: var(--ready-fill);
+}
+
+.legend-swatch.recovering {
+  background: var(--recovering-fill);
+}
+
+.legend-swatch.resting {
+  background: var(--resting-fill);
+}
+
+.legend-swatch.done {
+  background: var(--done-fill);
+}
+
+/* Muscle Exercise Detail Modal / Bottom Sheet */
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 0;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 520px;
+  max-height: 82vh;
+  border-radius: 20px 20px 0 0;
+  padding: 12px 18px 22px 18px;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+@media (min-width: 540px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal-sheet {
+    border-radius: 18px;
+    padding: 18px 20px 20px 20px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  }
+
+  .modal-handle {
+    display: none;
+  }
+}
+
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  margin: 0 auto 2px auto;
+  flex-shrink: 0;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.modal-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-light);
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus-visible {
+  background: #e2e8f0;
+  color: var(--text-main);
+  outline: none;
+}
+
+.modal-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.modal-exercises-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.modal-section-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.modal-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-exercise-item {
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-exercise-link {
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal-exercise-link:hover,
+.modal-exercise-link:focus-visible {
+  background: #f1f5f9;
+  border-color: var(--border-light);
+  outline: none;
+}
+
+.modal-exercise-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.modal-exercise-date {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.modal-exercise-sets-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.modal-exercise-sets {
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: var(--text-main);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.modal-exercise-role {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
 }
 
 /* Footer */

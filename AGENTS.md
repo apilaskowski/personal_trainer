@@ -22,8 +22,10 @@ personal_trainer/
 │   └── sync-and-deploy.yml    # CI/CD: Hourly cron sync & deployment to gh-pages
 ├── public/                    # Static web app published to GitHub Pages
 │   ├── index.html             # High-contrast light theme dashboard markup
-│   ├── app.js                 # Frontend rendering, dynamic window toggles, recovery clocks
+│   ├── body_map.js            # Interactive Front & Back anatomical SVG muscle readiness map
+│   ├── app.js                 # Frontend rendering, window toggles, exercise modal, Hevy links
 │   ├── style.css              # Apple Health / Linear inspired styles & mobile PWA CSS
+│   ├── sw.js                  # Service worker shell caching for offline PWA start
 │   ├── manifest.json          # PWA manifest for iOS/Android home screen install
 │   └── data.json              # Pre-computed analytics payload emitted by build_site.py
 ├── src/                       # Python analytics engine & API client
@@ -37,7 +39,8 @@ personal_trainer/
 │   ├── mock_data.py           # Synthetic workout fixtures for reproducible tests
 │   ├── test_analyzer.py       # Recovery hours, volume deficit, priority ranking tests
 │   ├── test_hevy_client.py    # Template cache, normalization, fallback mapping tests
-│   └── test_build_site.py     # Site compiler & schema validation tests
+│   ├── test_build_site.py     # Site compiler & schema validation tests
+│   └── test_frontend_assets.py # Palette, SVG muscle map, and multi-window contract tests
 ├── LICENSE                    # MIT License
 ├── README.md                  # Project overview & mobile installation guide
 └── AGENTS.md                  # This document

@@ -1,5 +1,8 @@
 let appData = null;
 let currentWindow = null;
+let currentBodyView = "front";
+let activeModalMuscle = null;
+let latestEvaluatedMap = new Map();
 
 const DEFAULT_RECOVERY_THRESHOLD_HOURS = 48;
 const STATUS_PRIORITY = {
@@ -11,6 +14,30 @@ const STATUS_PRIORITY = {
 
 const CACHE_DATA_KEY = "pt_data_cache_v1";
 const CACHE_BUILD_ID_KEY = "pt_build_id_v1";
+const HEVY_WORKOUT_BASE_URL = "https://hevy.com/workout/";
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getHevyWorkoutUrl(workoutId) {
+  if (!workoutId || typeof workoutId !== "string") return null;
+  const trimmed = workoutId.trim();
+  if (!trimmed || trimmed.startsWith("mock_")) return null;
+  if (!/^[A-Za-z0-9_-]+$/.test(trimmed)) return null;
+  return `${HEVY_WORKOUT_BASE_URL}${encodeURIComponent(trimmed)}`;
+}
+
+function formatRelativeHours(hoursAgo) {
+  const hrs = Number(hoursAgo);
+  if (!Number.isFinite(hrs) || hrs < 0) return "";
+  return hrs < 24 ? `${Math.round(hrs)}h ago` : `${Math.round(hrs / 24)}d ago`;
+}
 
 function isValidAppData(parsed) {
   return Boolean(
@@ -72,8 +99,61 @@ async function fetchRemoteBuildId() {
   }
 }
 
+function bindBodyViewToggles() {
+  const container = document.getElementById("body-view-toggles");
+  if (!container || container._boundBodyToggles) return;
+  container._boundBodyToggles = true;
+
+  const buttons = Array.from(container.querySelectorAll("button.toggle-btn[data-view]"));
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const nextView = btn.dataset.view === "back" ? "back" : "front";
+      if (currentBodyView === nextView) return;
+      currentBodyView = nextView;
+      updateBodyViewButtons();
+      renderBodyMapSection();
+    });
+  });
+}
+
+function updateBodyViewButtons() {
+  const container = document.getElementById("body-view-toggles");
+  if (!container) return;
+  const buttons = Array.from(container.querySelectorAll("button.toggle-btn[data-view]"));
+  buttons.forEach(btn => {
+    const isActive = btn.dataset.view === currentBodyView;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+function bindModalEvents() {
+  const overlay = document.getElementById("muscle-modal-overlay");
+  const closeBtn = document.getElementById("modal-close-btn");
+  if (!overlay || overlay._boundModal) return;
+  overlay._boundModal = true;
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeMuscleModal);
+  }
+
+  overlay.addEventListener("click", evt => {
+    if (evt.target === overlay) {
+      closeMuscleModal();
+    }
+  });
+
+  document.addEventListener("keydown", evt => {
+    if (evt.key === "Escape" && activeModalMuscle) {
+      closeMuscleModal();
+    }
+  });
+}
+
 async function init() {
   registerServiceWorker();
+  bindBodyViewToggles();
+  bindModalEvents();
 
   let cachedData = readLocalCache();
   let cachedBuildId = null;
@@ -118,6 +198,16 @@ async function init() {
   }
 }
 
+function bindInteractiveActivation(el, handler) {
+  el.addEventListener("click", handler);
+  el.addEventListener("keydown", evt => {
+    if (evt.key === "Enter" || evt.key === " ") {
+      evt.preventDefault();
+      handler();
+    }
+  });
+}
+
 function render() {
   if (!appData) return;
 
@@ -134,31 +224,45 @@ function render() {
   if (rec.focus_muscles && rec.focus_muscles.length > 0) {
     rec.focus_muscles.forEach(muscle => {
       const tag = document.createElement("span");
-      tag.className = "tag-focus";
-      tag.innerHTML = `✓ <strong>${muscle}</strong> (Ready & Priority)`;
+      tag.className = "tag-focus tag-focus-clickable";
+      tag.setAttribute("role", "button");
+      tag.setAttribute("tabindex", "0");
+      tag.innerHTML = `✓ <strong>${escapeHtml(muscle)}</strong> (Ready & Priority)`;
+      bindInteractiveActivation(tag, () => openMuscleModal(muscle));
       tagsContainer.appendChild(tag);
     });
   } else {
     tagsContainer.innerHTML = `<span class="tag-focus empty-tag">All muscle targets completed! Rest or active recovery.</span>`;
   }
 
-  // 3. Muscle Grid
+  // 3. Muscle Map & Muscle Grid
   renderMuscles();
 
-  // 4. Recent Workouts
+  // 4. Recent Workouts (clickable Hevy links when workout ID is present)
   const workoutList = document.getElementById("workout-list");
   workoutList.innerHTML = "";
   if (appData.recent_workouts && appData.recent_workouts.length > 0) {
     appData.recent_workouts.forEach(w => {
-      const item = document.createElement("div");
-      item.className = "workout-item";
-      const timeLabel = w.hours_ago < 24 ? `${Math.round(w.hours_ago)}h ago` : `${Math.round(w.hours_ago / 24)}d ago`;
+      const hevyUrl = getHevyWorkoutUrl(w.id);
+      const item = document.createElement(hevyUrl ? "a" : "div");
+      item.className = hevyUrl ? "workout-item workout-item-link" : "workout-item";
+      if (hevyUrl) {
+        item.href = hevyUrl;
+        item.target = "_blank";
+        item.rel = "noopener noreferrer";
+        item.setAttribute("aria-label", `Open ${w.title || "workout"} in Hevy`);
+      }
+
+      const timeLabel = formatRelativeHours(w.hours_ago);
+      const dateDisplay = timeLabel ? `${escapeHtml(w.date)} (${escapeHtml(timeLabel)})` : escapeHtml(w.date);
+      const arrowMarkup = hevyUrl ? `<span class="workout-ext-arrow" aria-hidden="true">↗</span>` : "";
+
       item.innerHTML = `
         <div>
-          <div class="workout-item-title">${w.title}</div>
-          <div class="workout-item-date">${w.date} (${timeLabel})</div>
+          <div class="workout-item-title">${escapeHtml(w.title)}${arrowMarkup}</div>
+          <div class="workout-item-date">${dateDisplay}</div>
         </div>
-        <div class="workout-item-sets">${w.total_sets} sets</div>
+        <div class="workout-item-sets">${escapeHtml(w.total_sets)} sets</div>
       `;
       workoutList.appendChild(item);
     });
@@ -299,6 +403,127 @@ function sortEvaluatedMuscles(evaluatedList) {
   });
 }
 
+function renderBodyMapSection() {
+  const stage = document.getElementById("body-map-stage");
+  if (!stage || !window.BodyMap || typeof window.BodyMap.renderBodyMap !== "function") return;
+  updateBodyViewButtons();
+  window.BodyMap.renderBodyMap(stage, currentBodyView, latestEvaluatedMap, openMuscleModal);
+}
+
+function getExercisesForWindow(muscle, selectedDays) {
+  if (!muscle || !Array.isArray(muscle.recent_exercises)) return [];
+  const cutoffHours = Number(selectedDays) * 24;
+  return muscle.recent_exercises.filter(ex => {
+    if (!ex || typeof ex !== "object") return false;
+    const hrs = Number(ex.hours_ago);
+    return !Number.isFinite(hrs) || hrs <= cutoffHours;
+  });
+}
+
+function openMuscleModal(muscleName) {
+  if (!muscleName || !latestEvaluatedMap.has(muscleName)) return;
+  activeModalMuscle = muscleName;
+  renderMuscleModal();
+
+  const overlay = document.getElementById("muscle-modal-overlay");
+  if (overlay) {
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+  }
+}
+
+function closeMuscleModal() {
+  activeModalMuscle = null;
+  const overlay = document.getElementById("muscle-modal-overlay");
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+  }
+  document.body.classList.remove("modal-open");
+}
+
+function renderMuscleModal() {
+  if (!activeModalMuscle || !latestEvaluatedMap.has(activeModalMuscle)) return;
+  const entry = latestEvaluatedMap.get(activeModalMuscle);
+  const { muscle: m, sets, target, pct, status } = entry;
+  const selectedDays = currentWindow || getPrimaryWindowDays();
+
+  const nameEl = document.getElementById("modal-muscle-name");
+  const badgeEl = document.getElementById("modal-muscle-badge");
+  const metaEl = document.getElementById("modal-muscle-meta");
+  const progressEl = document.getElementById("modal-muscle-progress");
+  const headingEl = document.getElementById("modal-exercises-heading");
+  const listEl = document.getElementById("modal-exercise-list");
+
+  if (!nameEl || !badgeEl || !metaEl || !progressEl || !headingEl || !listEl) return;
+
+  nameEl.textContent = m.name;
+  badgeEl.className = `badge-status ${status}`;
+  badgeEl.textContent = status === "done" ? "✓ Done" : status;
+
+  const threshold = Number(m.recovery_threshold_hours) || DEFAULT_RECOVERY_THRESHOLD_HOURS;
+  metaEl.textContent = `Last hit: ${m.rest_label || "Rested"} • ${threshold}h recovery window`;
+
+  progressEl.className = `modal-progress status-${status}`;
+  progressEl.innerHTML = `
+    <div class="progress-container">
+      <div class="progress-label-row">
+        <span class="sets-done">${escapeHtml(sets)} sets</span>
+        <span class="sets-target">Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
+      </div>
+    </div>
+  `;
+
+  headingEl.textContent = `Exercises Done (Last ${selectedDays}d)`;
+  listEl.innerHTML = "";
+
+  const exercises = getExercisesForWindow(m, selectedDays);
+  if (exercises.length === 0) {
+    listEl.innerHTML = `<p class="empty-log-msg">No exercises logged for ${escapeHtml(m.name)} in the last ${escapeHtml(selectedDays)} days.</p>`;
+    return;
+  }
+
+  exercises.forEach(ex => {
+    const hevyUrl = getHevyWorkoutUrl(ex.workout_id);
+    const row = document.createElement(hevyUrl ? "a" : "div");
+    row.className = hevyUrl ? "modal-exercise-item modal-exercise-link" : "modal-exercise-item";
+    if (hevyUrl) {
+      row.href = hevyUrl;
+      row.target = "_blank";
+      row.rel = "noopener noreferrer";
+      row.setAttribute("aria-label", `Open ${ex.exercise_title || "exercise"} workout in Hevy`);
+    }
+
+    const relTime = formatRelativeHours(ex.hours_ago);
+    const dateText = relTime ? `${escapeHtml(ex.date)} (${escapeHtml(relTime)})` : escapeHtml(ex.date);
+    const arrowMarkup = hevyUrl ? `<span class="workout-ext-arrow" aria-hidden="true">↗</span>` : "";
+
+    const credited = ex.credited_sets ?? ex.working_sets ?? 0;
+    const rawSets = ex.working_sets ?? credited;
+    const isSecondary = ex.role === "secondary";
+    const setsLabel = `${credited} ${Number(credited) === 1 ? "set" : "sets"}`;
+    const roleSubLabel = isSecondary
+      ? `<span class="modal-exercise-role">${escapeHtml(rawSets)} secondary (0.5×)</span>`
+      : "";
+
+    row.innerHTML = `
+      <div>
+        <div class="modal-exercise-name">${escapeHtml(ex.exercise_title)}${arrowMarkup}</div>
+        <div class="modal-exercise-date">${dateText}</div>
+      </div>
+      <div class="modal-exercise-sets-col">
+        <span class="modal-exercise-sets">${escapeHtml(setsLabel)}</span>
+        ${roleSubLabel}
+      </div>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
 function renderMuscles() {
   const grid = document.getElementById("muscle-grid");
   grid.innerHTML = "";
@@ -318,22 +543,34 @@ function renderMuscles() {
     appData.muscles.map(m => evaluateMuscleForWindow(m, selectedDays, isPrimary))
   );
 
+  latestEvaluatedMap = new Map(
+    evaluatedMuscles.map(item => [item.muscle.name, item])
+  );
+
+  renderBodyMapSection();
+  if (activeModalMuscle) {
+    renderMuscleModal();
+  }
+
   evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, status }) => {
     const badgeLabel = status === "done" ? "✓ Done" : status;
     const card = document.createElement("div");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `View exercises for ${m.name}`);
 
     if (isPrimary) {
       card.className = `muscle-card status-${status}`;
       card.innerHTML = `
         <div class="muscle-card-top">
-          <span class="muscle-name">${m.name}</span>
+          <span class="muscle-name">${escapeHtml(m.name)}</span>
           <span class="badge-status ${status}">${badgeLabel}</span>
         </div>
-        <div class="muscle-rest-info">Last hit: ${m.rest_label}</div>
+        <div class="muscle-rest-info">Last hit: ${escapeHtml(m.rest_label)}</div>
         <div class="progress-container">
           <div class="progress-label-row">
-            <span class="sets-done">${sets} sets</span>
-            <span class="sets-target">Goal: ${target} sets (${pct}%)</span>
+            <span class="sets-done">${escapeHtml(sets)} sets</span>
+            <span class="sets-target">Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)</span>
           </div>
           <div class="progress-bar-bg">
             <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
@@ -344,7 +581,7 @@ function renderMuscles() {
       card.className = `muscle-card muscle-card-compact status-${status}`;
       card.innerHTML = `
         <div class="muscle-card-top">
-          <span class="muscle-name">${m.name}</span>
+          <span class="muscle-name">${escapeHtml(m.name)}</span>
           <span class="badge-status ${status}">${badgeLabel}</span>
         </div>
         <div class="muscle-card-compact-progress">
@@ -352,13 +589,14 @@ function renderMuscles() {
             <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
           </div>
           <span class="muscle-sets-numeric">
-            <strong class="sets-count-val">${sets}</strong>
-            <span class="sets-count-goal">/ ${target} sets</span>
+            <strong class="sets-count-val">${escapeHtml(sets)}</strong>
+            <span class="sets-count-goal">/ ${escapeHtml(target)} sets</span>
           </span>
         </div>
       `;
     }
 
+    bindInteractiveActivation(card, () => openMuscleModal(m.name));
     grid.appendChild(card);
   });
 }
