@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 00:23 UTC",
+  "generated_at": "2026-12-16 22:40 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -33,7 +33,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 15
+      "deficit_7d": 15,
+      "recent_exercises": []
     },
     {
       "name": "Chest",
@@ -45,13 +46,30 @@
         "5": 3
       },
       "sets_7d": 3,
-      "last_trained": "2026-12-03T20:23:27.906757+00:00",
+      "last_trained": "2026-12-14T18:40:53.391935+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "ready",
       "recovery_percent": 100,
       "rest_label": "2.2d ago (52h)",
       "progress_7d": 19,
-      "deficit_7d": 13
+      "deficit_7d": 13,
+      "recent_exercises": [
+        {
+          "exercise_title": "Flat Bench Press",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
     },
     {
       "name": "Hamstrings",
@@ -69,7 +87,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 8
+      "deficit_7d": 8,
+      "recent_exercises": []
     },
     {
       "name": "Upper / Mid Back",
@@ -87,7 +106,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 8
+      "deficit_7d": 8,
+      "recent_exercises": []
     },
     {
       "name": "Lats",
@@ -99,13 +119,30 @@
         "5": 3
       },
       "sets_7d": 3,
-      "last_trained": "2026-12-03T20:23:27.906757+00:00",
+      "last_trained": "2026-12-14T18:40:53.391935+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "ready",
       "recovery_percent": 100,
       "rest_label": "2.2d ago (52h)",
       "progress_7d": 30,
-      "deficit_7d": 7
+      "deficit_7d": 7,
+      "recent_exercises": [
+        {
+          "exercise_title": "Lat Pulldown",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
     },
     {
       "name": "Glutes",
@@ -117,13 +154,30 @@
         "5": 1.5
       },
       "sets_7d": 1.5,
-      "last_trained": "2026-12-03T20:23:27.906757+00:00",
+      "last_trained": "2026-12-14T18:40:53.391935+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "ready",
       "recovery_percent": 100,
       "rest_label": "2.2d ago (52h)",
       "progress_7d": 25,
-      "deficit_7d": 4.5
+      "deficit_7d": 4.5,
+      "recent_exercises": [
+        {
+          "exercise_title": "Barbell Squat",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
     },
     {
       "name": "Hip Abductors",
@@ -141,7 +195,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 4
+      "deficit_7d": 4,
+      "recent_exercises": []
     },
     {
       "name": "Hip Adductors",
@@ -159,7 +214,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 4
+      "deficit_7d": 4,
+      "recent_exercises": []
     },
     {
       "name": "Calves",
@@ -177,7 +233,8 @@
       "recovery_percent": 100,
       "rest_label": "Rested (> 7 days)",
       "progress_7d": 0,
-      "deficit_7d": 3
+      "deficit_7d": 3,
+      "recent_exercises": []
     },
     {
       "name": "Shoulders",
@@ -189,13 +246,30 @@
         "5": 3
       },
       "sets_7d": 3,
-      "last_trained": "2026-12-05T02:23:27.906757+00:00",
+      "last_trained": "2026-12-16T00:40:53.391935+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "recovering",
       "recovery_percent": 92,
       "rest_label": "22h ago (Recovering)",
       "progress_7d": 19,
-      "deficit_7d": 13
+      "deficit_7d": 13,
+      "recent_exercises": [
+        {
+          "exercise_title": "Overhead Press",
+          "workout_id": "mock_w2",
+          "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
+          "date": "2026-12-16 00:40",
+          "hours_ago": 22.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
     },
     {
       "name": "Biceps",
@@ -207,13 +281,45 @@
         "5": 4.5
       },
       "sets_7d": 4.5,
-      "last_trained": "2026-12-05T02:23:27.906757+00:00",
+      "last_trained": "2026-12-16T00:40:53.391935+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "recovering",
       "recovery_percent": 61,
       "rest_label": "22h ago (Recovering)",
       "progress_7d": 38,
-      "deficit_7d": 7.5
+      "deficit_7d": 7.5,
+      "recent_exercises": [
+        {
+          "exercise_title": "Dumbbell Bicep Curl",
+          "workout_id": "mock_w2",
+          "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
+          "date": "2026-12-16 00:40",
+          "hours_ago": 22.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Lat Pulldown",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
     },
     {
       "name": "Quads",
@@ -225,13 +331,45 @@
         "5": 5
       },
       "sets_7d": 5,
-      "last_trained": "2026-12-03T20:23:27.906757+00:00",
+      "last_trained": "2026-12-14T18:40:53.391935+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "recovering",
       "recovery_percent": 72,
       "rest_label": "52h ago (Recovering)",
       "progress_7d": 62,
-      "deficit_7d": 3
+      "deficit_7d": 3,
+      "recent_exercises": [
+        {
+          "exercise_title": "Barbell Squat",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Wall Sit",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
+        }
+      ]
     },
     {
       "name": "Triceps",
@@ -243,20 +381,67 @@
         "5": 6
       },
       "sets_7d": 6,
-      "last_trained": "2026-12-05T02:23:27.906757+00:00",
+      "last_trained": "2026-12-16T00:40:53.391935+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "resting",
       "recovery_percent": 46,
       "rest_label": "22h ago (Resting)",
       "progress_7d": 50,
-      "deficit_7d": 6
+      "deficit_7d": 6,
+      "recent_exercises": [
+        {
+          "exercise_title": "Overhead Press",
+          "workout_id": "mock_w2",
+          "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
+          "date": "2026-12-16 00:40",
+          "hours_ago": 22.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Tricep Pushdown",
+          "workout_id": "mock_w2",
+          "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
+          "date": "2026-12-16 00:40",
+          "hours_ago": 22.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Flat Bench Press",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "date": "2026-12-14 18:40",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
     }
   ],
   "recent_workouts": [
     {
       "id": "mock_w2",
       "title": "Full Body B (Upper Focus - Skipped Legs)",
-      "date": "2026-12-05 02:23",
+      "date": "2026-12-16 00:40",
       "hours_ago": 22.0,
       "total_sets": 9,
       "muscles": [
@@ -268,7 +453,7 @@
     {
       "id": "mock_w1",
       "title": "Full Body A (Chest, Back, Quads)",
-      "date": "2026-12-03 20:23",
+      "date": "2026-12-14 18:40",
       "hours_ago": 52.0,
       "total_sets": 11,
       "muscles": [

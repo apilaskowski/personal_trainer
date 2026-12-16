@@ -78,8 +78,9 @@ flowchart TD
 * **Key Screen Sections**:
   1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Chest"*).
   2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** compact status & progress cards re-sorted per window).
-  3. **Muscle Readiness & Goal Grid**: Real-time cards displaying last trained time, status badge, and fractional set progress.
-  4. **Recent Workouts Log**: Recent Hevy sessions with set totals and targeted muscle badges.
+  3. **Interactive Muscle Readiness Body Map (`Front | Back`)**: Symmetrical Front and Back SVG anatomy diagrams color-coded with the 4-state readiness palette; tapping any muscle opens a popup sheet showing exercises performed (name, date, and set count) with direct links to Hevy.
+  4. **Muscle Readiness & Goal Grid**: Real-time clickable cards displaying last trained time, status badge, and fractional set progress.
+  5. **Recent Workouts Log**: Clickable recent Hevy sessions (`https://hevy.com/workout/<id>`) that deep-link straight into the native Hevy app on iOS/Android (or Hevy web on desktop).
 
 ---
 

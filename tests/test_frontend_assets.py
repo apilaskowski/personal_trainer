@@ -6,6 +6,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from src.analyzer import analyze_workouts
+from src.config import DEFAULT_WEEKLY_GOALS
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(REPO_ROOT, "public")
@@ -76,15 +77,79 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         sw = self._read_public_file("sw.js")
 
         css_ver = re.search(r'href="style\.css\?v=(\d+)"', html)
+        body_map_ver = re.search(r'src="body_map\.js\?v=(\d+)"', html)
         js_ver = re.search(r'src="app\.js\?v=(\d+)"', html)
         self.assertIsNotNone(css_ver, "style.css version query missing in index.html")
+        self.assertIsNotNone(body_map_ver, "body_map.js version query missing in index.html")
         self.assertIsNotNone(js_ver, "app.js version query missing in index.html")
         self.assertEqual(css_ver.group(1), js_ver.group(1))
-        self.assertGreaterEqual(int(css_ver.group(1)), 4)
+        self.assertEqual(css_ver.group(1), body_map_ver.group(1))
+        self.assertGreaterEqual(int(css_ver.group(1)), 5)
 
         sw_cache = re.search(r'const SHELL_CACHE = "pt-shell-v(\d+)";', sw)
         self.assertIsNotNone(sw_cache, "SHELL_CACHE version missing in sw.js")
-        self.assertGreaterEqual(int(sw_cache.group(1)), 2)
+        self.assertGreaterEqual(int(sw_cache.group(1)), 3)
+        self.assertIn('"./body_map.js"', sw)
+
+    def test_body_map_covers_all_configured_muscles_front_and_back(self):
+        """Verifies body_map.js defines Front & Back views covering 100% of DEFAULT_WEEKLY_GOALS."""
+        body_map_js = self._read_public_file("body_map.js")
+        html = self._read_public_file("index.html")
+        css = self._read_public_file("style.css")
+        app_js = self._read_public_file("app.js")
+
+        # Extract front and back sections in BODY_VIEWS
+        front_idx = body_map_js.index("front: {")
+        back_idx = body_map_js.index("back: {")
+        render_idx = body_map_js.index("function renderBodyMap(")
+
+        front_block = body_map_js[front_idx:back_idx]
+        back_block = body_map_js[back_idx:render_idx]
+
+        front_muscles = set(re.findall(r'name:\s*"([^"]+)"', front_block))
+        back_muscles = set(re.findall(r'name:\s*"([^"]+)"', back_block))
+
+        self.assertGreaterEqual(len(front_muscles), 6)
+        self.assertGreaterEqual(len(back_muscles), 6)
+
+        all_mapped = front_muscles | back_muscles
+        configured = set(DEFAULT_WEEKLY_GOALS.keys())
+        self.assertEqual(
+            all_mapped,
+            configured,
+            f"Mismatch between SVG body map muscles {all_mapped} and config {configured}",
+        )
+
+        # Front/Back toggle and modal elements exist in index.html
+        self.assertIn('id="body-view-toggles"', html)
+        self.assertIn('data-view="front"', html)
+        self.assertIn('data-view="back"', html)
+        self.assertIn('id="body-map-stage"', html)
+        self.assertIn('id="muscle-modal-overlay"', html)
+        self.assertIn('id="modal-exercise-list"', html)
+
+        # Readiness palette classes exist for SVG muscle fills in style.css
+        for status in ("ready", "recovering", "resting", "done"):
+            selector = f".body-muscle-group.status-{status} .body-muscle-path"
+            self.assertIn(selector, css)
+            self.assertIn(f"var(--{status}-fill)", css)
+
+        # SVG uses role="group" (not role="img") so interactive muscle buttons remain exposed to ARIA
+        self.assertIn('role: "group"', body_map_js)
+        self.assertNotIn('role: "img"', body_map_js)
+
+        # Modal, window-aware rest labels, focus restore & clickable Hevy links exist in app.js
+        self.assertIn("function openMuscleModal(", app_js)
+        self.assertIn("function formatRestLabelForWindow(", app_js)
+        self.assertIn("lastModalTriggerEl", app_js)
+        self.assertIn("ex.windows_days", app_js)
+        self.assertIn("function getHevyWorkoutUrl(", app_js)
+        self.assertIn("https://hevy.com/workout/", app_js)
+        self.assertIn("workout-item-link", app_js)
+        self.assertIn("modal-exercise-link", app_js)
+
+        # Visible focus rings on interactive elements
+        self.assertIn("outline: 2px solid var(--primary);", css)
 
     def test_analyzer_preserves_recovery_fields_when_7d_is_done_for_5d_6d_reevaluation(self):
         """

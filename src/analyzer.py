@@ -21,6 +21,17 @@ from src.hevy_client import resolve_exercise_muscles
 # Recovery statuses
 RecoveryStatus = Literal["ready", "recovering", "resting", "done"]
 
+class MuscleExerciseLog(TypedDict):
+    exercise_title: str
+    workout_id: str | None
+    workout_title: str
+    date: str
+    hours_ago: float
+    windows_days: list[int]
+    role: Literal["primary", "secondary"]
+    working_sets: int
+    credited_sets: float | int
+
 class MuscleStat(TypedDict):
     name: str
     weekly_target: int
@@ -34,6 +45,7 @@ class MuscleStat(TypedDict):
     rest_label: str
     progress_7d: int
     deficit_7d: float | int
+    recent_exercises: list[MuscleExerciseLog]
 
 class WorkoutSummary(TypedDict):
     id: str | None
@@ -141,7 +153,8 @@ def _init_muscle_stats(
             "recovery_percent": 100,
             "rest_label": f"Rested (> {primary_window_days} days)",
             "progress_7d": 0,
-            "deficit_7d": target
+            "deficit_7d": target,
+            "recent_exercises": []
         }
     return muscle_stats
 
@@ -164,6 +177,9 @@ def _process_workout_history(
         w_time = parse_iso(w.get("start_time"))
         hours_ago = max(0.0, (now - w_time).total_seconds() / 3600.0)
         days_ago = hours_ago / 24.0
+        w_id = w.get("id")
+        w_title = w.get("title") or "Workout Session"
+        w_date = w_time.strftime("%Y-%m-%d %H:%M")
 
         workout_muscles_hit = set()
         total_working_sets = 0
@@ -190,14 +206,29 @@ def _process_workout_history(
 
                     # Day-indexed rolling volume windows (1.0 primary, 0.5 secondary)
                     earned = working_sets * weight
+                    eligible_windows: list[int] = []
                     for window_days in tracked_windows:
                         if days_ago <= float(window_days):
                             muscle_stats[m]["sets_by_days"][str(window_days)] += earned
+                            eligible_windows.append(window_days)
+
+                    if eligible_windows:
+                        muscle_stats[m]["recent_exercises"].append({
+                            "exercise_title": title or "Exercise",
+                            "workout_id": w_id,
+                            "workout_title": w_title,
+                            "date": w_date,
+                            "hours_ago": round(hours_ago, 1),
+                            "windows_days": eligible_windows,
+                            "role": "primary" if weight >= 1.0 else "secondary",
+                            "working_sets": working_sets,
+                            "credited_sets": clean_val(earned),
+                        })
 
         processed_workouts.append({
-            "id": w.get("id"),
-            "title": w.get("title") or "Workout Session",
-            "date": w_time.strftime("%Y-%m-%d %H:%M"),
+            "id": w_id,
+            "title": w_title,
+            "date": w_date,
             "hours_ago": round(hours_ago, 1),
             "total_sets": total_working_sets,
             "muscles": sorted(list(workout_muscles_hit))
