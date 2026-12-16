@@ -257,12 +257,6 @@ body {
   gap: 10px;
 }
 
-.progress-bar-compact {
-  flex: 1;
-  min-width: 48px;
-  height: 5px;
-}
-
 .muscle-sets-numeric {
   font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
@@ -274,10 +268,6 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-main);
-}
-
-.muscle-card.status-done .sets-count-val {
-  color: var(--done-text);
 }
 
 .sets-count-goal {
@@ -353,6 +343,11 @@ body {
   color: var(--text-main);
 }
 
+.muscle-card.status-done .sets-count-val,
+.muscle-card.status-done .sets-done {
+  color: var(--done-text);
+}
+
 .sets-target {
   color: var(--text-muted);
 }
@@ -362,6 +357,12 @@ body {
   background: #f1f5f9;
   border-radius: 9999px;
   overflow: hidden;
+}
+
+.progress-bar-bg.progress-bar-compact {
+  flex: 1;
+  min-width: 48px;
+  height: 5px;
 }
 
 .progress-bar-fill {

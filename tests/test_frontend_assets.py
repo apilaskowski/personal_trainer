@@ -42,14 +42,22 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         # Required compact & status rules exist
         for selector in (
             ".muscle-card.status-done",
+            ".muscle-card.status-done .sets-count-val",
+            ".muscle-card.status-done .sets-done",
             ".muscle-card-compact-progress",
-            ".progress-bar-compact",
+            ".progress-bar-bg.progress-bar-compact",
             ".badge-status.done",
             ".badge-status.ready",
             ".progress-bar-fill.done",
             ".progress-bar-fill.ready",
         ):
             self.assertIn(selector, css)
+
+        # Ensure compact bar rule cannot be overridden by base .progress-bar-bg source order
+        self.assertGreater(
+            css.index(".progress-bar-bg.progress-bar-compact"),
+            css.index(".progress-bar-bg {"),
+        )
 
     def test_app_js_per_window_evaluation_and_compact_cues(self):
         """Verifies app.js implements per-window 4-state status evaluation, sorting, and compact progress cues."""
