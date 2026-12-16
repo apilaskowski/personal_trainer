@@ -56,8 +56,8 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
   * 💪 **36 Hours**: Biceps
   * ⚡ **24 Hours**: Shoulders, Abs / Core
 * **Dynamic Muscle Statuses:**
-  * 🟢 **`ready`**: $\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$. Available to train today.
-  * 🟣 **`done`**: $\text{deficit} = 0$. Weekly set target has been fully achieved.
+  * 🔵 **`ready`**: $\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$. Available to train today.
+  * 🟢 **`done`**: $\text{deficit} = 0$. Weekly set target has been fully achieved.
   * 🟡 **`recovering`**: $\text{threshold}/2 \le \text{hours} < \text{threshold}$. Mid-recovery phase.
   * 🔴 **`resting`**: $\text{hours} < \text{threshold}/2$. Recently trained; break in progress.
 
@@ -68,8 +68,8 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 
 ### C. Rolling Volume Windows & Deficit
 * Configured via `PRIMARY_WINDOW_DAYS = 7` and `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`, emitted in `sets_by_days` (`{"7": ..., "6": ..., "5": ...}`):
-  * Primary `7d` window drives statuses, deficits, and priority recommendations.
-  * Secondary windows (`6d`, `5d`) display pure set counts (no status badges) in the UI.
+  * Primary `7d` window drives hero recommendations, primary deficits, and full muscle cards.
+  * Secondary windows (`6d`, `5d`) render compact cards with per-window 4-state status badges, slim progress bars, and dynamic priority re-sorting based on each window's remaining volume deficit.
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
 ### D. Priority Algorithm & Server-Side Sorting

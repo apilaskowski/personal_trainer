@@ -1,4 +1,4 @@
-const SHELL_CACHE = "pt-shell-v1";
+const SHELL_CACHE = "pt-shell-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -28,7 +28,7 @@ self.addEventListener("activate", event => {
 
 async function handleShellFetch(req, url, backgroundTasks) {
   const cache = await caches.open(SHELL_CACHE);
-  // Canonicalize cache key without query params (?v=2 / ?v=3) so precached
+  // Canonicalize cache key without version query params (e.g. ?v=4) so precached
   // shell entries match immediately and never store duplicate versioned keys.
   const canonicalUrl = url.origin + url.pathname;
   const cached = await cache.match(canonicalUrl);

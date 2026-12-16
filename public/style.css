@@ -10,21 +10,25 @@
   --primary: #2563eb;
   --primary-light: #eff6ff;
 
-  --ready-bg: #ecfdf5;
-  --ready-text: #059669;
-  --ready-border: #a7f3d0;
+  --ready-bg: #eff6ff;
+  --ready-text: #1d4ed8;
+  --ready-border: #bfdbfe;
+  --ready-fill: #2563eb;
 
   --recovering-bg: #fffbeb;
   --recovering-text: #d97706;
   --recovering-border: #fde68a;
+  --recovering-fill: #f59e0b;
 
   --resting-bg: #fef2f2;
   --resting-text: #dc2626;
   --resting-border: #fecaca;
+  --resting-fill: #ef4444;
 
-  --done-bg: #f5f3ff;
-  --done-text: #7c3aed;
-  --done-border: #ddd6fe;
+  --done-bg: #ecfdf5;
+  --done-text: #059669;
+  --done-border: #a7f3d0;
+  --done-fill: #10b981;
 
   --radius-card: 16px;
   --radius-sm: 8px;
@@ -237,26 +241,31 @@ body {
   gap: 8px;
 }
 
-.muscle-card-compact {
-  padding: 12px 16px;
+.muscle-card.status-done {
+  border-color: var(--done-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f4fdf8 100%);
 }
 
-.muscle-card-compact-row {
+.muscle-card-compact {
+  padding: 12px 14px;
+  gap: 8px;
+}
+
+.muscle-card-compact-progress {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
 .muscle-sets-numeric {
   font-variant-numeric: tabular-nums;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .sets-count-val {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -270,6 +279,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .muscle-name {
@@ -283,6 +293,8 @@ body {
   padding: 3px 8px;
   border-radius: 9999px;
   text-transform: capitalize;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-status.ready {
@@ -331,6 +343,11 @@ body {
   color: var(--text-main);
 }
 
+.muscle-card.status-done .sets-count-val,
+.muscle-card.status-done .sets-done {
+  color: var(--done-text);
+}
+
 .sets-target {
   color: var(--text-muted);
 }
@@ -342,6 +359,12 @@ body {
   overflow: hidden;
 }
 
+.progress-bar-bg.progress-bar-compact {
+  flex: 1;
+  min-width: 48px;
+  height: 5px;
+}
+
 .progress-bar-fill {
   height: 100%;
   border-radius: 9999px;
@@ -350,19 +373,19 @@ body {
 }
 
 .progress-bar-fill.ready {
-  background: #10b981;
+  background: var(--ready-fill);
 }
 
 .progress-bar-fill.done {
-  background: #8b5cf6;
+  background: var(--done-fill);
 }
 
 .progress-bar-fill.recovering {
-  background: #f59e0b;
+  background: var(--recovering-fill);
 }
 
 .progress-bar-fill.resting {
-  background: #ef4444;
+  background: var(--resting-fill);
 }
 
 .tag-focus.empty-tag {
