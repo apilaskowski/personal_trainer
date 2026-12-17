@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 03:17 UTC",
+  "generated_at": "2026-12-17 11:00 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -23,15 +23,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 7.5,
-        "6": 7.5,
+        "6": 6,
         "5": 6
       },
       "sets_7d": 7.5,
       "last_trained": "2026-12-14T19:04:09+00:00",
-      "hours_since_last": 56.2,
+      "hours_since_last": 63.9,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "2.3d ago (56h)",
+      "rest_label": "2.7d ago (63h)",
       "progress_7d": 75,
       "deficit_7d": 2.5,
       "recent_exercises": [
@@ -40,7 +40,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -55,7 +55,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -70,10 +70,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -92,10 +91,10 @@
       },
       "sets_7d": 4,
       "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 104.2,
+      "hours_since_last": 111.9,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "4.3d ago (104h)",
+      "rest_label": "4.7d ago (111h)",
       "progress_7d": 67,
       "deficit_7d": 2,
       "recent_exercises": [
@@ -104,7 +103,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -127,10 +126,10 @@
       },
       "sets_7d": 2,
       "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 104.2,
+      "hours_since_last": 111.9,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "4.3d ago (104h)",
+      "rest_label": "4.7d ago (111h)",
       "progress_7d": 50,
       "deficit_7d": 2,
       "recent_exercises": [
@@ -139,7 +138,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -157,15 +156,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 6,
-        "6": 6,
+        "6": 3,
         "5": 3
       },
       "sets_7d": 6,
       "last_trained": "2026-12-14T19:04:09+00:00",
-      "hours_since_last": 56.2,
+      "hours_since_last": 63.9,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "2.3d ago (56h)",
+      "rest_label": "2.7d ago (63h)",
       "progress_7d": 75,
       "deficit_7d": 2,
       "recent_exercises": [
@@ -174,7 +173,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -189,7 +188,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -204,10 +203,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -221,15 +219,15 @@
       "recovery_threshold_hours": 36.0,
       "sets_by_days": {
         "7": 11.5,
-        "6": 11.5,
+        "6": 7,
         "5": 7
       },
       "sets_7d": 11.5,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "resting",
-      "recovery_percent": 21,
-      "rest_label": "7h ago (Resting)",
+      "recovery_percent": 42,
+      "rest_label": "15h ago (Resting)",
       "progress_7d": 96,
       "deficit_7d": 0.5,
       "recent_exercises": [
@@ -238,7 +236,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -253,7 +251,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -268,7 +266,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -283,7 +281,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -298,10 +296,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -312,10 +309,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -329,15 +325,15 @@
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
         "7": 19.5,
-        "6": 19.5,
+        "6": 16.5,
         "5": 16.5
       },
       "sets_7d": 19.5,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 31,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 63,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 130,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -346,7 +342,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -361,7 +357,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -376,7 +372,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -391,7 +387,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -406,7 +402,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -421,7 +417,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -436,10 +432,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -458,10 +453,10 @@
       },
       "sets_7d": 3.5,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 16,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 32,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 117,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -470,7 +465,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -485,7 +480,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -503,15 +498,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 16,
-        "6": 16,
+        "6": 9,
         "5": 9
       },
       "sets_7d": 16,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 16,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 32,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 100,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -520,7 +515,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -535,7 +530,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -550,7 +545,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -565,10 +560,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 4,
@@ -579,10 +573,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -601,10 +594,10 @@
       },
       "sets_7d": 9,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 10,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 21,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 112,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -613,7 +606,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -628,7 +621,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -643,7 +636,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -666,10 +659,10 @@
       },
       "sets_7d": 4,
       "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 104.2,
+      "hours_since_last": 111.9,
       "recovery_status": "done",
       "recovery_percent": 100,
-      "rest_label": "Target Met (4.3d ago)",
+      "rest_label": "Target Met (4.7d ago)",
       "progress_7d": 100,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -678,7 +671,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -696,15 +689,15 @@
       "recovery_threshold_hours": 72.0,
       "sets_by_days": {
         "7": 8,
-        "6": 8,
+        "6": 5,
         "5": 5
       },
       "sets_7d": 8,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 10,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 21,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 100,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -713,7 +706,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -728,7 +721,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -743,10 +736,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -760,15 +752,15 @@
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
         "7": 21.5,
-        "6": 21.5,
+        "6": 15,
         "5": 15
       },
       "sets_7d": 21.5,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 31,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 63,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 134,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -777,7 +769,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -792,7 +784,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -807,7 +799,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -822,7 +814,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -837,7 +829,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -852,7 +844,7 @@
           "workout_id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-12 19:05",
-          "hours_ago": 104.2,
+          "hours_ago": 111.9,
           "windows_days": [
             7,
             6,
@@ -867,10 +859,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 4,
@@ -881,10 +872,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -895,10 +885,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -912,15 +901,15 @@
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
         "7": 13,
-        "6": 13,
+        "6": 6.5,
         "5": 6.5
       },
       "sets_7d": 13,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 7.5,
+      "hours_since_last": 15.2,
       "recovery_status": "done",
-      "recovery_percent": 16,
-      "rest_label": "Target Met (7h ago)",
+      "recovery_percent": 32,
+      "rest_label": "Target Met (15h ago)",
       "progress_7d": 108,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -929,7 +918,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -944,7 +933,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 7.5,
+          "hours_ago": 15.2,
           "windows_days": [
             7,
             6,
@@ -959,7 +948,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -974,7 +963,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 56.2,
+          "hours_ago": 63.9,
           "windows_days": [
             7,
             6,
@@ -989,10 +978,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 4,
@@ -1003,10 +991,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -1017,10 +1004,9 @@
           "workout_id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
           "workout_title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-11 09:10",
-          "hours_ago": 138.1,
+          "hours_ago": 145.8,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -1034,7 +1020,7 @@
       "id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
       "title": "~Legs: Mini Alone Posnania",
       "date": "2026-12-16 19:49",
-      "hours_ago": 7.5,
+      "hours_ago": 15.2,
       "total_sets": 19,
       "muscles": [
         "Abs / Core",
@@ -1051,7 +1037,7 @@
       "id": "c7d94bb3-844f-4093-912d-0131169fac6a",
       "title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-14 19:04",
-      "hours_ago": 56.2,
+      "hours_ago": 63.9,
       "total_sets": 26,
       "muscles": [
         "Abs / Core",
@@ -1067,7 +1053,7 @@
       "id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
       "title": "FBW: Alone Posnania",
       "date": "2026-12-12 19:05",
-      "hours_ago": 104.2,
+      "hours_ago": 111.9,
       "total_sets": 21,
       "muscles": [
         "Abs / Core",
@@ -1087,7 +1073,7 @@
       "id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-11 09:10",
-      "hours_ago": 138.1,
+      "hours_ago": 145.8,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -1104,7 +1090,7 @@
       "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-08 07:16",
-      "hours_ago": 212.0,
+      "hours_ago": 219.7,
       "total_sets": 22,
       "muscles": [
         "Abs / Core",
@@ -1121,7 +1107,7 @@
       "id": "dd7c5187-dd78-454f-ac6c-3fb01161975a",
       "title": "FBW: Home with Dogs",
       "date": "2026-12-06 21:16",
-      "hours_ago": 246.0,
+      "hours_ago": 253.7,
       "total_sets": 14,
       "muscles": [
         "Biceps",
