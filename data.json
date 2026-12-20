@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 06:27 UTC",
+  "generated_at": "2026-12-20 11:48 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -8,75 +8,113 @@
   ],
   "today_recommendation": {
     "focus_muscles": [
-      "Lats",
-      "Chest",
-      "Upper / Mid Back",
-      "Biceps"
+      "Hip Abductors",
+      "Calves"
     ],
-    "headline": "Today's Focus: Lats, Chest, Upper / Mid Back, Biceps",
+    "headline": "Today's Focus: Hip Abductors, Calves",
     "summary": "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
   },
   "muscles": [
     {
-      "name": "Chest",
-      "weekly_target": 16,
+      "name": "Hip Abductors",
+      "weekly_target": 4,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 9,
-        "6": 9,
-        "5": 2
+        "7": 0,
+        "6": 0,
+        "5": 0
       },
-      "sets_7d": 9,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
+      "sets_7d": 0,
+      "last_trained": "2026-12-12T19:05:26+00:00",
+      "hours_since_last": 184.7,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 56,
-      "deficit_7d": 7,
+      "rest_label": "7.7d ago (184h)",
+      "progress_7d": 0,
+      "deficit_7d": 4,
+      "recent_exercises": []
+    },
+    {
+      "name": "Calves",
+      "weekly_target": 3,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 1.5,
+        "6": 1.5,
+        "5": 1.5
+      },
+      "sets_7d": 1.5,
+      "last_trained": "2026-12-16T19:49:01+00:00",
+      "hours_since_last": 88.0,
+      "recovery_status": "ready",
+      "recovery_percent": 100,
+      "rest_label": "3.7d ago (88h)",
+      "progress_7d": 50,
+      "deficit_7d": 1.5,
       "recent_exercises": [
         {
-          "exercise_title": "Push Up",
+          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
           "windows_days": [
             7,
             6,
             5
           ],
-          "role": "primary",
-          "working_sets": 2,
-          "credited_sets": 2
-        },
-        {
-          "exercise_title": "Incline Bench Press (Barbell)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 4,
-          "credited_sets": 4
-        },
-        {
-          "exercise_title": "Single-Arm Chest Fly (Machine)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
+          "role": "secondary",
           "working_sets": 3,
-          "credited_sets": 3
+          "credited_sets": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Upper / Mid Back",
+      "weekly_target": 8,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 2.5,
+        "6": 2.5,
+        "5": 1
+      },
+      "sets_7d": 2.5,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 31,
+      "deficit_7d": 5.5,
+      "recent_exercises": [
+        {
+          "exercise_title": "Rear Delt Reverse Fly (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 2,
+          "credited_sets": 1
+        },
+        {
+          "exercise_title": "Pull Up",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
         }
       ]
     },
@@ -85,25 +123,40 @@
       "weekly_target": 10,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 0
+        "7": 6,
+        "6": 6,
+        "5": 3
       },
-      "sets_7d": 3,
-      "last_trained": "2026-12-14T19:04:09+00:00",
-      "hours_since_last": 131.4,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "5.5d ago (131h)",
-      "progress_7d": 30,
-      "deficit_7d": 7,
+      "sets_7d": 6,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 60,
+      "deficit_7d": 4,
       "recent_exercises": [
+        {
+          "exercise_title": "Narciarz Cable (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
         {
           "exercise_title": "Pull Up",
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "hours_ago": 136.7,
           "windows_days": [
             7,
             6
@@ -119,25 +172,40 @@
       "weekly_target": 12,
       "recovery_threshold_hours": 36.0,
       "sets_by_days": {
-        "7": 5.5,
-        "6": 5.5,
-        "5": 2
+        "7": 8.5,
+        "6": 8.5,
+        "5": 5
       },
-      "sets_7d": 5.5,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 46,
-      "deficit_7d": 6.5,
+      "sets_7d": 8.5,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 6,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 71,
+      "deficit_7d": 3.5,
       "recent_exercises": [
+        {
+          "exercise_title": "Bicep Curl (Cable) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
         {
           "exercise_title": "Bicep Curl (Barbell)",
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
           "windows_days": [
             7,
             6,
@@ -152,7 +220,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "hours_ago": 136.7,
           "windows_days": [
             7,
             6
@@ -166,138 +234,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 2,
-          "credited_sets": 2
-        }
-      ]
-    },
-    {
-      "name": "Upper / Mid Back",
-      "weekly_target": 8,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 1.5,
-        "6": 1.5,
-        "5": 0
-      },
-      "sets_7d": 1.5,
-      "last_trained": "2026-12-14T19:04:09+00:00",
-      "hours_since_last": 131.4,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "5.5d ago (131h)",
-      "progress_7d": 19,
-      "deficit_7d": 6.5,
-      "recent_exercises": [
-        {
-          "exercise_title": "Pull Up",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        }
-      ]
-    },
-    {
-      "name": "Glutes",
-      "weekly_target": 6,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 0,
-        "6": 0,
-        "5": 0
-      },
-      "sets_7d": 0,
-      "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 179.4,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "7.5d ago (179h)",
-      "progress_7d": 0,
-      "deficit_7d": 6,
-      "recent_exercises": []
-    },
-    {
-      "name": "Triceps",
-      "weekly_target": 12,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 6.5,
-        "6": 6.5,
-        "5": 2.5
-      },
-      "sets_7d": 6.5,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 54,
-      "deficit_7d": 5.5,
-      "recent_exercises": [
-        {
-          "exercise_title": "Seated Shoulder Press (Machine) (Posnania)",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Push Up",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 2,
-          "credited_sets": 1
-        },
-        {
-          "exercise_title": "Incline Bench Press (Barbell)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 4,
-          "credited_sets": 2
-        },
-        {
-          "exercise_title": "Single Arm Triceps Pushdown (Cable) (Malta Middle)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "hours_ago": 136.7,
           "windows_days": [
             7,
             6
@@ -313,198 +250,118 @@
       "weekly_target": 8,
       "recovery_threshold_hours": 72.0,
       "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 3
+        "7": 5,
+        "6": 5,
+        "5": 5
       },
-      "sets_7d": 3,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 38,
-      "deficit_7d": 5,
+      "sets_7d": 5,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 3,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 62,
+      "deficit_7d": 3,
       "recent_exercises": [
         {
-          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "exercise_title": "Hip Thrust (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
           "windows_days": [
             7,
             6,
             5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Quads",
-      "weekly_target": 8,
-      "recovery_threshold_hours": 72.0,
-      "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 3
-      },
-      "sets_7d": 3,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 38,
-      "deficit_7d": 5,
-      "recent_exercises": [
-        {
-          "exercise_title": "Wall Sit",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Hip Abductors",
-      "weekly_target": 4,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 0,
-        "6": 0,
-        "5": 0
-      },
-      "sets_7d": 0,
-      "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 179.4,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "7.5d ago (179h)",
-      "progress_7d": 0,
-      "deficit_7d": 4,
-      "recent_exercises": []
-    },
-    {
-      "name": "Hip Adductors",
-      "weekly_target": 4,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 0,
-        "6": 0,
-        "5": 0
-      },
-      "sets_7d": 0,
-      "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 179.4,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "7.5d ago (179h)",
-      "progress_7d": 0,
-      "deficit_7d": 4,
-      "recent_exercises": []
-    },
-    {
-      "name": "Shoulders",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 24.0,
-      "sets_by_days": {
-        "7": 12,
-        "6": 12,
-        "5": 4
-      },
-      "sets_7d": 12,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 75,
-      "deficit_7d": 4,
-      "recent_exercises": [
-        {
-          "exercise_title": "Seated Shoulder Press (Machine) (Posnania)",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Push Up",
-          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-          "workout_title": "~Legs: Mini Alone Posnania",
-          "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 2,
-          "credited_sets": 1
-        },
-        {
-          "exercise_title": "Incline Bench Press (Barbell)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
-          "windows_days": [
-            7,
-            6
           ],
           "role": "secondary",
           "working_sets": 4,
           "credited_sets": 2
         },
         {
-          "exercise_title": "Seated Lateral Raise (Dumbbell)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
           "windows_days": [
             7,
-            6
+            6,
+            5
           ],
           "role": "primary",
           "working_sets": 3,
           "credited_sets": 3
-        },
+        }
+      ]
+    },
+    {
+      "name": "Glutes",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 4,
+        "6": 4,
+        "5": 4
+      },
+      "sets_7d": 4,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 67,
+      "deficit_7d": 2,
+      "recent_exercises": [
         {
-          "exercise_title": "Seated Front Raise (Dumbbell)",
-          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
-          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "exercise_title": "Hip Thrust (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
           "windows_days": [
             7,
-            6
+            6,
+            5
           ],
           "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
+          "working_sets": 4,
+          "credited_sets": 4
+        }
+      ]
+    },
+    {
+      "name": "Hip Adductors",
+      "weekly_target": 4,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 2,
+        "6": 2,
+        "5": 2
+      },
+      "sets_7d": 2,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "2h ago (Resting)",
+      "progress_7d": 50,
+      "deficit_7d": 2,
+      "recent_exercises": [
+        {
+          "exercise_title": "Hip Thrust (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 4,
+          "credited_sets": 2
         }
       ]
     },
@@ -513,25 +370,55 @@
       "weekly_target": 15,
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
-        "7": 13.5,
-        "6": 13.5,
-        "5": 7.5
+        "7": 18,
+        "6": 18,
+        "5": 12
       },
-      "sets_7d": 13.5,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 90,
-      "deficit_7d": 1.5,
+      "sets_7d": 18,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "done",
+      "recovery_percent": 8,
+      "rest_label": "Target Met (2h ago)",
+      "progress_7d": 120,
+      "deficit_7d": 0,
       "recent_exercises": [
+        {
+          "exercise_title": "Swissball Crunch Body",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Wall Sit",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
         {
           "exercise_title": "Wall Sit",
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
           "windows_days": [
             7,
             6,
@@ -546,7 +433,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
           "windows_days": [
             7,
             6,
@@ -561,7 +448,7 @@
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
           "windows_days": [
             7,
             6,
@@ -576,7 +463,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "hours_ago": 136.7,
           "windows_days": [
             7,
             6
@@ -590,7 +477,7 @@
           "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
           "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-14 19:04",
-          "hours_ago": 131.4,
+          "hours_ago": 136.7,
           "windows_days": [
             7,
             6
@@ -602,29 +489,369 @@
       ]
     },
     {
-      "name": "Calves",
-      "weekly_target": 3,
+      "name": "Chest",
+      "weekly_target": 16,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 1.5,
-        "6": 1.5,
-        "5": 1.5
+        "7": 17,
+        "6": 17,
+        "5": 10
       },
-      "sets_7d": 1.5,
-      "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 82.6,
-      "recovery_status": "ready",
-      "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
-      "progress_7d": 50,
-      "deficit_7d": 1.5,
+      "sets_7d": 17,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "done",
+      "recovery_percent": 4,
+      "rest_label": "Target Met (2h ago)",
+      "progress_7d": 106,
+      "deficit_7d": 0,
       "recent_exercises": [
         {
-          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
+          "exercise_title": "Bench Press (Barbell)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 5,
+          "credited_sets": 5
+        },
+        {
+          "exercise_title": "Single-Arm Chest Fly (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Push Up",
           "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
           "workout_title": "~Legs: Mini Alone Posnania",
           "date": "2026-12-16 19:49",
-          "hours_ago": 82.6,
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "primary",
+          "working_sets": 4,
+          "credited_sets": 4
+        },
+        {
+          "exercise_title": "Single-Arm Chest Fly (Machine)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Quads",
+      "weekly_target": 8,
+      "recovery_threshold_hours": 72.0,
+      "sets_by_days": {
+        "7": 8,
+        "6": 8,
+        "5": 8
+      },
+      "sets_7d": 8,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "done",
+      "recovery_percent": 3,
+      "rest_label": "Target Met (2h ago)",
+      "progress_7d": 100,
+      "deficit_7d": 0,
+      "recent_exercises": [
+        {
+          "exercise_title": "Hip Thrust (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 4,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Wall Sit",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Wall Sit",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Shoulders",
+      "weekly_target": 16,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 22.5,
+        "6": 22.5,
+        "5": 14.5
+      },
+      "sets_7d": 22.5,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "done",
+      "recovery_percent": 8,
+      "rest_label": "Target Met (2h ago)",
+      "progress_7d": 141,
+      "deficit_7d": 0,
+      "recent_exercises": [
+        {
+          "exercise_title": "Bench Press (Barbell)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 5,
+          "credited_sets": 2.5
+        },
+        {
+          "exercise_title": "Delts Machine",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 4,
+          "credited_sets": 4
+        },
+        {
+          "exercise_title": "Rear Delt Reverse Fly (Machine) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Overhead Press (Smith Machine)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Seated Shoulder Press (Machine) (Posnania)",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Push Up",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 2,
+          "credited_sets": 1
+        },
+        {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "secondary",
+          "working_sets": 4,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Seated Lateral Raise (Dumbbell)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Front Raise (Dumbbell)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Triceps",
+      "weekly_target": 12,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 14.5,
+        "6": 14.5,
+        "5": 10.5
+      },
+      "sets_7d": 14.5,
+      "last_trained": "2026-12-20T09:46:26+00:00",
+      "hours_since_last": 2.0,
+      "recovery_status": "done",
+      "recovery_percent": 4,
+      "rest_label": "Target Met (2h ago)",
+      "progress_7d": 121,
+      "deficit_7d": 0,
+      "recent_exercises": [
+        {
+          "exercise_title": "Bench Press (Barbell)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 5,
+          "credited_sets": 2.5
+        },
+        {
+          "exercise_title": "Overhead Press (Smith Machine)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 2,
+          "credited_sets": 1
+        },
+        {
+          "exercise_title": "Narciarz Cable (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
           "windows_days": [
             7,
             6,
@@ -633,16 +860,109 @@
           "role": "secondary",
           "working_sets": 3,
           "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Overhead Triceps Extension (Cable) (Posnania)",
+          "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+          "workout_title": "FBW: Alone Posnania",
+          "date": "2026-12-20 09:46",
+          "hours_ago": 2.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Shoulder Press (Machine) (Posnania)",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Push Up",
+          "workout_id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
+          "workout_title": "~Legs: Mini Alone Posnania",
+          "date": "2026-12-16 19:49",
+          "hours_ago": 88.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 2,
+          "credited_sets": 1
+        },
+        {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "secondary",
+          "working_sets": 4,
+          "credited_sets": 2
+        },
+        {
+          "exercise_title": "Single Arm Triceps Pushdown (Cable) (Malta Middle)",
+          "workout_id": "c7d94bb3-844f-4093-912d-0131169fac6a",
+          "workout_title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-14 19:04",
+          "hours_ago": 136.7,
+          "windows_days": [
+            7,
+            6
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
         }
       ]
     }
   ],
   "recent_workouts": [
     {
+      "id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
+      "title": "FBW: Alone Posnania",
+      "date": "2026-12-20 09:46",
+      "hours_ago": 2.0,
+      "total_sets": 35,
+      "muscles": [
+        "Abs / Core",
+        "Biceps",
+        "Chest",
+        "Glutes",
+        "Hamstrings",
+        "Hip Adductors",
+        "Lats",
+        "Quads",
+        "Shoulders",
+        "Triceps",
+        "Upper / Mid Back"
+      ]
+    },
+    {
       "id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
       "title": "~Legs: Mini Alone Posnania",
       "date": "2026-12-16 19:49",
-      "hours_ago": 82.6,
+      "hours_ago": 88.0,
       "total_sets": 19,
       "muscles": [
         "Abs / Core",
@@ -659,7 +979,7 @@
       "id": "c7d94bb3-844f-4093-912d-0131169fac6a",
       "title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-14 19:04",
-      "hours_ago": 131.4,
+      "hours_ago": 136.7,
       "total_sets": 26,
       "muscles": [
         "Abs / Core",
@@ -675,7 +995,7 @@
       "id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
       "title": "FBW: Alone Posnania",
       "date": "2026-12-12 19:05",
-      "hours_ago": 179.4,
+      "hours_ago": 184.7,
       "total_sets": 21,
       "muscles": [
         "Abs / Core",
@@ -695,7 +1015,7 @@
       "id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-11 09:10",
-      "hours_ago": 213.3,
+      "hours_ago": 218.6,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -712,7 +1032,7 @@
       "id": "0ba2a7ed-16e9-41e5-970d-4779423465a2",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-08 07:16",
-      "hours_ago": 287.2,
+      "hours_ago": 292.5,
       "total_sets": 22,
       "muscles": [
         "Abs / Core",
@@ -723,21 +1043,6 @@
         "Quads",
         "Shoulders",
         "Triceps"
-      ]
-    },
-    {
-      "id": "dd7c5187-dd78-454f-ac6c-3fb01161975a",
-      "title": "FBW: Home with Dogs",
-      "date": "2026-12-06 21:16",
-      "hours_ago": 321.2,
-      "total_sets": 14,
-      "muscles": [
-        "Biceps",
-        "Chest",
-        "Lats",
-        "Shoulders",
-        "Triceps",
-        "Upper / Mid Back"
       ]
     }
   ]
