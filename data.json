@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 06:12 UTC",
+  "generated_at": "2026-12-25 13:57 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -24,14 +24,14 @@
       "sets_by_days": {
         "7": 4.5,
         "6": 4.5,
-        "5": 4.5
+        "5": 0
       },
       "sets_7d": 4.5,
       "last_trained": "2026-12-20T09:46:26+00:00",
-      "hours_since_last": 116.4,
+      "hours_since_last": 124.2,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "4.9d ago (116h)",
+      "rest_label": "5.2d ago (124h)",
       "progress_7d": 30,
       "deficit_7d": 10.5,
       "recent_exercises": [
@@ -40,11 +40,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -55,11 +54,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -74,14 +72,14 @@
       "sets_by_days": {
         "7": 11,
         "6": 11,
-        "5": 11
+        "5": 3
       },
       "sets_7d": 11,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 69,
       "deficit_7d": 5,
       "recent_exercises": [
@@ -90,7 +88,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -105,11 +103,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 5,
@@ -120,11 +117,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -143,10 +139,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-12T19:05:26+00:00",
-      "hours_since_last": 299.1,
+      "hours_since_last": 306.9,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "12.5d ago (299h)",
+      "rest_label": "12.8d ago (306h)",
       "progress_7d": 0,
       "deficit_7d": 4,
       "recent_exercises": []
@@ -158,14 +154,14 @@
       "sets_by_days": {
         "7": 9,
         "6": 9,
-        "5": 9
+        "5": 6
       },
       "sets_7d": 9,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 75,
       "deficit_7d": 3,
       "recent_exercises": [
@@ -174,7 +170,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -189,7 +185,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -204,7 +200,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -219,11 +215,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -242,10 +237,10 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-16T19:49:01+00:00",
-      "hours_since_last": 202.4,
+      "hours_since_last": 210.1,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "8.4d ago (202h)",
+      "rest_label": "8.8d ago (210h)",
       "progress_7d": 0,
       "deficit_7d": 3,
       "recent_exercises": []
@@ -257,14 +252,14 @@
       "sets_by_days": {
         "7": 5,
         "6": 5,
-        "5": 5
+        "5": 3
       },
       "sets_7d": 5,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 62,
       "deficit_7d": 3,
       "recent_exercises": [
@@ -273,7 +268,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -288,11 +283,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 4,
@@ -307,14 +301,14 @@
       "sets_by_days": {
         "7": 5,
         "6": 5,
-        "5": 5
+        "5": 0
       },
       "sets_7d": 5,
       "last_trained": "2026-12-20T09:46:26+00:00",
-      "hours_since_last": 116.4,
+      "hours_since_last": 124.2,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "4.9d ago (116h)",
+      "rest_label": "5.2d ago (124h)",
       "progress_7d": 62,
       "deficit_7d": 3,
       "recent_exercises": [
@@ -323,11 +317,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 4,
@@ -338,11 +331,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -357,14 +349,14 @@
       "sets_by_days": {
         "7": 9,
         "6": 9,
-        "5": 9
+        "5": 6
       },
       "sets_7d": 9,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 90,
       "deficit_7d": 1,
       "recent_exercises": [
@@ -373,7 +365,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -388,7 +380,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -403,7 +395,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -418,11 +410,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -437,14 +428,14 @@
       "sets_by_days": {
         "7": 15,
         "6": 15,
-        "5": 15
+        "5": 4.5
       },
       "sets_7d": 15,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 94,
       "deficit_7d": 1,
       "recent_exercises": [
@@ -453,7 +444,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -468,7 +459,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -483,11 +474,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 5,
@@ -498,11 +488,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 4,
@@ -513,11 +502,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 2,
@@ -528,11 +516,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 2,
@@ -547,14 +534,14 @@
       "sets_by_days": {
         "7": 7,
         "6": 7,
-        "5": 7
+        "5": 6
       },
       "sets_7d": 7,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 88,
       "deficit_7d": 1,
       "recent_exercises": [
@@ -563,7 +550,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -578,7 +565,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -593,7 +580,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -608,11 +595,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 2,
@@ -627,14 +613,14 @@
       "sets_by_days": {
         "7": 5.5,
         "6": 5.5,
-        "5": 5.5
+        "5": 1.5
       },
       "sets_7d": 5.5,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "ready",
       "recovery_percent": 100,
-      "rest_label": "3.4d ago (82h)",
+      "rest_label": "3.8d ago (90h)",
       "progress_7d": 92,
       "deficit_7d": 0.5,
       "recent_exercises": [
@@ -643,7 +629,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -658,11 +644,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 4,
@@ -677,14 +662,14 @@
       "sets_by_days": {
         "7": 5,
         "6": 5,
-        "5": 5
+        "5": 3
       },
       "sets_7d": 5,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "done",
       "recovery_percent": 100,
-      "rest_label": "Target Met (3.4d ago)",
+      "rest_label": "Target Met (3.8d ago)",
       "progress_7d": 125,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -693,7 +678,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -708,11 +693,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 4,
@@ -727,14 +711,14 @@
       "sets_by_days": {
         "7": 12.5,
         "6": 12.5,
-        "5": 12.5
+        "5": 4.5
       },
       "sets_7d": 12.5,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 82.7,
+      "hours_since_last": 90.4,
       "recovery_status": "done",
       "recovery_percent": 100,
-      "rest_label": "Target Met (3.4d ago)",
+      "rest_label": "Target Met (3.8d ago)",
       "progress_7d": 104,
       "deficit_7d": 0,
       "recent_exercises": [
@@ -743,7 +727,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -758,7 +742,7 @@
           "workout_id": "ddd4400f-792c-4135-8a22-905246c2af3f",
           "workout_title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-21 19:31",
-          "hours_ago": 82.7,
+          "hours_ago": 90.4,
           "windows_days": [
             7,
             6,
@@ -773,11 +757,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 5,
@@ -788,11 +771,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 2,
@@ -803,11 +785,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -818,11 +799,10 @@
           "workout_id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
           "workout_title": "FBW: Alone Posnania",
           "date": "2026-12-20 09:46",
-          "hours_ago": 116.4,
+          "hours_ago": 124.2,
           "windows_days": [
             7,
-            6,
-            5
+            6
           ],
           "role": "primary",
           "working_sets": 3,
@@ -836,7 +816,7 @@
       "id": "ddd4400f-792c-4135-8a22-905246c2af3f",
       "title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-21 19:31",
-      "hours_ago": 82.7,
+      "hours_ago": 90.4,
       "total_sets": 24,
       "muscles": [
         "Biceps",
@@ -854,7 +834,7 @@
       "id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
       "title": "FBW: Alone Posnania",
       "date": "2026-12-20 09:46",
-      "hours_ago": 116.4,
+      "hours_ago": 124.2,
       "total_sets": 35,
       "muscles": [
         "Abs / Core",
@@ -874,7 +854,7 @@
       "id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
       "title": "~Legs: Mini Alone Posnania",
       "date": "2026-12-16 19:49",
-      "hours_ago": 202.4,
+      "hours_ago": 210.1,
       "total_sets": 19,
       "muscles": [
         "Abs / Core",
@@ -891,7 +871,7 @@
       "id": "c7d94bb3-844f-4093-912d-0131169fac6a",
       "title": "UB: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-14 19:04",
-      "hours_ago": 251.1,
+      "hours_ago": 258.9,
       "total_sets": 26,
       "muscles": [
         "Abs / Core",
@@ -907,7 +887,7 @@
       "id": "32efd4f9-8f5c-4f58-8ea4-72c7548b970f",
       "title": "FBW: Alone Posnania",
       "date": "2026-12-12 19:05",
-      "hours_ago": 299.1,
+      "hours_ago": 306.9,
       "total_sets": 21,
       "muscles": [
         "Abs / Core",
@@ -927,7 +907,7 @@
       "id": "f15a2439-b9fd-443e-bc93-b86a72f7507d",
       "title": "FBW: Micha\u0142 \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-11 09:10",
-      "hours_ago": 333.0,
+      "hours_ago": 340.8,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
