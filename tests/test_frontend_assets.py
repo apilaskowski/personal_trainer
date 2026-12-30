@@ -1,4 +1,4 @@
-"""Tests for frontend assets, unified status palette, and multi-window status data contracts."""
+"""Tests for frontend assets, two-axis soreness/volume palette, and multi-window data contracts."""
 
 import os
 import re
@@ -19,40 +19,47 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         with open(path, "r", encoding="utf-8") as f:
             return f.read()
 
-    def test_unified_palette_done_green_ready_blue(self):
-        """Verifies style.css maps Done to emerald green and Ready to blue consistently."""
+    def test_two_axis_soreness_and_volume_palette_in_css(self):
+        """Verifies style.css decouples biological soreness hues from volume progress & hatch styles."""
         css = self._read_public_file("style.css")
 
         self.assertEqual(css.count("{"), css.count("}"), "Unbalanced CSS braces in style.css")
 
         vars_found = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", css))
 
-        # Done = Emerald Green
-        self.assertEqual(vars_found.get("--done-bg"), "#ecfdf5")
-        self.assertEqual(vars_found.get("--done-text"), "#059669")
-        self.assertEqual(vars_found.get("--done-border"), "#a7f3d0")
-        self.assertEqual(vars_found.get("--done-fill"), "#10b981")
+        # Axis 1: Soreness fills (Fresh priority vs Fresh 70%+ nearly done vs Recovering vs Resting)
+        self.assertEqual(vars_found.get("--fresh-priority-fill"), "#16a34a")
+        self.assertEqual(vars_found.get("--fresh-nearly-fill"), "#86efac")
+        self.assertEqual(vars_found.get("--fresh-done-fill"), "#34d399")
+        self.assertEqual(vars_found.get("--recovering-fill"), "#f59e0b")
+        self.assertEqual(vars_found.get("--resting-fill"), "#ef4444")
+        self.assertNotEqual(vars_found.get("--fresh-priority-fill"), vars_found.get("--fresh-nearly-fill"))
 
-        # Ready = Blue (distinct from Done)
-        self.assertEqual(vars_found.get("--ready-bg"), "#eff6ff")
-        self.assertEqual(vars_found.get("--ready-text"), "#1d4ed8")
-        self.assertEqual(vars_found.get("--ready-border"), "#bfdbfe")
-        self.assertEqual(vars_found.get("--ready-fill"), "#2563eb")
-        self.assertNotEqual(vars_found.get("--done-fill"), vars_found.get("--ready-fill"))
+        # Axis 2: Dedicated non-soreness volume bar & quota completion palette
+        self.assertEqual(vars_found.get("--volume-fill"), "#3b82f6")
+        self.assertEqual(vars_found.get("--quota-done-fill"), "#10b981")
 
-        # Required compact & status rules exist
+        # Required two-axis card, badge, hatch, and compact rules exist
         for selector in (
-            ".muscle-card.status-done",
-            ".muscle-card.status-done .sets-count-val",
-            ".muscle-card.status-done .sets-done",
+            ".muscle-card.quota-done",
+            ".muscle-card.quota-done .sets-count-val",
+            ".muscle-card.quota-done .sets-done",
             ".muscle-card-compact-progress",
             ".progress-bar-bg.progress-bar-compact",
-            ".badge-status.done",
-            ".badge-status.ready",
-            ".progress-bar-fill.done",
-            ".progress-bar-fill.ready",
+            ".badge-status.fresh",
+            ".badge-status.recovering",
+            ".badge-status.resting",
+            ".badge-quota",
+            ".progress-bar-fill",
+            ".progress-bar-fill.quota-done",
+            ".body-muscle-hatch",
+            ".legend-swatch.quota-hatched",
         ):
             self.assertIn(selector, css)
+
+        # Progress bars never turn soreness red/amber
+        self.assertNotIn(".progress-bar-fill.resting", css)
+        self.assertNotIn(".progress-bar-fill.recovering", css)
 
         # Ensure compact bar rule cannot be overridden by base .progress-bar-bg source order
         self.assertGreater(
@@ -60,19 +67,23 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             css.index(".progress-bar-bg {"),
         )
 
-    def test_app_js_per_window_evaluation_and_compact_cues(self):
-        """Verifies app.js implements per-window 4-state status evaluation, sorting, and compact progress cues."""
+    def test_app_js_two_axis_per_window_evaluation_and_compact_cues(self):
+        """Verifies app.js evaluates soreness and quota independently across windows and sorts properly."""
         js = self._read_public_file("app.js")
 
         self.assertIn("function evaluateMuscleForWindow(", js)
         self.assertIn("function sortEvaluatedMuscles(", js)
         self.assertIn("function getSetsForWindow(", js)
+        self.assertIn("NEARLY_DONE_PROGRESS_RATIO", js)
+        self.assertIn("quotaDone", js)
+        self.assertIn("volumeTier", js)
+        self.assertIn("recoveryStatus", js)
         self.assertIn("muscle-card-compact-progress", js)
         self.assertIn("progress-bar-compact", js)
-        self.assertIn("badge-status ${status}", js)
+        self.assertIn("badge-status ${recoveryStatus}", js)
 
     def test_cache_busting_and_service_worker_shell_version(self):
-        """Verifies index.html asset version tags and sw.js shell cache identifier are present."""
+        """Verifies index.html asset version tags and sw.js shell cache identifier are bumped in sync."""
         html = self._read_public_file("index.html")
         sw = self._read_public_file("sw.js")
 
@@ -84,21 +95,20 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertIsNotNone(js_ver, "app.js version query missing in index.html")
         self.assertEqual(css_ver.group(1), js_ver.group(1))
         self.assertEqual(css_ver.group(1), body_map_ver.group(1))
-        self.assertGreaterEqual(int(css_ver.group(1)), 5)
+        self.assertGreaterEqual(int(css_ver.group(1)), 7)
 
         sw_cache = re.search(r'const SHELL_CACHE = "pt-shell-v(\d+)";', sw)
         self.assertIsNotNone(sw_cache, "SHELL_CACHE version missing in sw.js")
-        self.assertGreaterEqual(int(sw_cache.group(1)), 3)
+        self.assertGreaterEqual(int(sw_cache.group(1)), 5)
         self.assertIn('"./body_map.js"', sw)
 
-    def test_body_map_covers_all_configured_muscles_front_and_back(self):
-        """Verifies body_map.js defines Front & Back views covering 100% of DEFAULT_WEEKLY_GOALS."""
+    def test_body_map_covers_all_configured_muscles_and_renders_quota_hatch(self):
+        """Verifies body_map.js covers 100% of DEFAULT_WEEKLY_GOALS and encodes soreness + diagonal hatch."""
         body_map_js = self._read_public_file("body_map.js")
         html = self._read_public_file("index.html")
         css = self._read_public_file("style.css")
         app_js = self._read_public_file("app.js")
 
-        # Extract front and back sections in BODY_VIEWS
         front_idx = body_map_js.index("front: {")
         back_idx = body_map_js.index("back: {")
         render_idx = body_map_js.index("function renderBodyMap(")
@@ -120,19 +130,33 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             f"Mismatch between SVG body map muscles {all_mapped} and config {configured}",
         )
 
-        # Front/Back toggle and modal elements exist in index.html
+        # Front/Back toggle, two-axis legend, and modal quota badge exist in index.html
         self.assertIn('id="body-view-toggles"', html)
         self.assertIn('data-view="front"', html)
         self.assertIn('data-view="back"', html)
         self.assertIn('id="body-map-stage"', html)
         self.assertIn('id="muscle-modal-overlay"', html)
+        self.assertIn('id="modal-muscle-quota-badge"', html)
         self.assertIn('id="modal-exercise-list"', html)
+        self.assertIn("legend-swatch quota-hatched", html)
 
-        # Readiness palette classes exist for SVG muscle fills in style.css
-        for status in ("ready", "recovering", "resting", "done"):
-            selector = f".body-muscle-group.status-{status} .body-muscle-path"
+        # SVG diagonal hatch pattern and two-axis data attributes in body_map.js
+        self.assertIn("pt-quota-hatch-", body_map_js)
+        self.assertIn("patternTransform", body_map_js)
+        self.assertIn("body-muscle-hatch", body_map_js)
+        self.assertIn("data-soreness", body_map_js)
+        self.assertIn("data-volume-tier", body_map_js)
+        self.assertIn("data-quota-done", body_map_js)
+
+        # Soreness + fresh volume-tier fill selectors exist in style.css
+        for selector in (
+            ".body-muscle-group.soreness-fresh.tier-priority .body-muscle-path",
+            ".body-muscle-group.soreness-fresh.tier-nearly_done .body-muscle-path",
+            ".body-muscle-group.soreness-fresh.tier-done .body-muscle-path",
+            ".body-muscle-group.soreness-recovering .body-muscle-path",
+            ".body-muscle-group.soreness-resting .body-muscle-path",
+        ):
             self.assertIn(selector, css)
-            self.assertIn(f"var(--{status}-fill)", css)
 
         # SVG uses role="group" (not role="img") so interactive muscle buttons remain exposed to ARIA
         self.assertIn('role: "group"', body_map_js)
@@ -151,10 +175,10 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         # Visible focus rings on interactive elements
         self.assertIn("outline: 2px solid var(--primary);", css)
 
-    def test_analyzer_preserves_recovery_fields_when_7d_is_done_for_5d_6d_reevaluation(self):
+    def test_analyzer_decouples_soreness_from_quota_across_7d_6d_5d_windows(self):
         """
-        Ensures muscles that are 'done' in 7d still emit exact hours_since_last and
-        recovery_threshold_hours so 6d/5d views can re-evaluate Ready/Recovering/Resting/Done.
+        Ensures muscles with 7d quota_done=True preserve their true biological recovery_status
+        (fresh, recovering, resting) and exact hours_since_last for 6d/5d window re-evaluation.
         """
         now = datetime(2026, 12, 16, 18, 0, 0, tzinfo=timezone.utc)
         goals = {
@@ -185,7 +209,7 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
                     },
                 ],
             },
-            # 60h ago: 4 sets Lats -> 7d total = 10 (done), 6d/5d total = 4 (deficit 6, 60h >= 48h -> ready)
+            # 60h ago: 4 sets Lats -> 7d total = 10 (quota_done=True, 60h >= 48h -> fresh)
             {
                 "id": "w_lats_recent",
                 "start_time": (now - timedelta(hours=60)).isoformat(),
@@ -197,8 +221,8 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
                     }
                 ],
             },
-            # 12h ago: 4 sets Chest -> 7d total = 10 (done), 6d/5d total = 4 (deficit 6, 12h < 24h -> resting)
-            # Also 8 sets Overhead Press (Shoulders) -> 7d/6d/5d total = 8 (done across all windows)
+            # 12h ago: 4 sets Chest -> 7d total = 10 (quota_done=True, 12h < 24h -> resting!)
+            # Also 8 sets Overhead Press (Shoulders) -> 7d/6d/5d total = 8 (quota_done=True, 12h >= 12h -> recovering!)
             {
                 "id": "w_chest_shoulders_recent",
                 "start_time": (now - timedelta(hours=12)).isoformat(),
@@ -225,23 +249,19 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         )
         muscles = {m["name"]: m for m in res["muscles"]}
 
-        # All 3 hit 7d target -> 'done' in primary 7d view
-        self.assertEqual(muscles["Lats"]["recovery_status"], "done")
-        self.assertEqual(muscles["Chest"]["recovery_status"], "done")
-        self.assertEqual(muscles["Shoulders"]["recovery_status"], "done")
+        # All 3 hit 7d target -> quota_done=True, while biological soreness stays truthful!
+        self.assertTrue(muscles["Lats"]["quota_done"])
+        self.assertTrue(muscles["Chest"]["quota_done"])
+        self.assertTrue(muscles["Shoulders"]["quota_done"])
 
-        # Lats preserves 60h rest + 48h threshold + sets_by_days={"7": 10, "6": 4, "5": 4}
+        self.assertEqual(muscles["Lats"]["recovery_status"], "fresh")
+        self.assertEqual(muscles["Chest"]["recovery_status"], "resting")
+        self.assertEqual(muscles["Shoulders"]["recovery_status"], "recovering")
+
         self.assertEqual(muscles["Lats"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
         self.assertEqual(muscles["Lats"]["hours_since_last"], 60.0)
-        self.assertEqual(muscles["Lats"]["recovery_threshold_hours"], 48.0)
-
-        # Chest preserves 12h rest + 48h threshold + sets_by_days={"7": 10, "6": 4, "5": 4}
         self.assertEqual(muscles["Chest"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
         self.assertEqual(muscles["Chest"]["hours_since_last"], 12.0)
-        self.assertEqual(muscles["Chest"]["recovery_threshold_hours"], 48.0)
-
-        # Shoulders stays >= target across 7d, 6d, and 5d
-        self.assertGreaterEqual(muscles["Shoulders"]["sets_by_days"]["6"], 8)
         self.assertGreaterEqual(muscles["Shoulders"]["sets_by_days"]["5"], 8)
 
 

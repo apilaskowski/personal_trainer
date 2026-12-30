@@ -29,6 +29,10 @@ RECOVERY_THRESHOLD_HOURS = 48.0  # Alias for backward compatibility
 PRIMARY_WINDOW_DAYS = 7
 TRACKED_WINDOWS_DAYS = [7, 6, 5]
 
+# Progress ratio (sets / weekly_target) at which an incomplete muscle transitions
+# from high-deficit priority fill to softer "nearly done" fill on the Body Map.
+NEARLY_DONE_PROGRESS_RATIO = 0.70
+
 # Recovery threshold hours per muscle group
 DEFAULT_RECOVERY_THRESHOLDS = {
     "Chest": 48.0,

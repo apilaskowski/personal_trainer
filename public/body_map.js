@@ -1,7 +1,9 @@
 /**
  * Anatomical Front & Back SVG Body Map for Personal Trainer.
  * Maps all 13 tracked muscle groups to symmetrical clickable vector regions
- * color-coded dynamically by readiness status (ready, recovering, resting, done).
+ * using a two-axis visual encoding:
+ *   1. Color Hue = Pure biological soreness/recovery (fresh, recovering, resting)
+ *   2. Diagonal Hatch (///) + Fresh Shade = Weekly set volume tier (priority, nearly_done, done)
  */
 (function () {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -355,10 +357,22 @@
     return el;
   }
 
-  function formatStatusLabel(status) {
-    if (status === "done") return "Done";
-    if (!status) return "Ready";
-    return status.charAt(0).toUpperCase() + status.slice(1);
+  function formatSorenessLabel(soreness) {
+    if (!soreness) return "Fresh";
+    return soreness.charAt(0).toUpperCase() + soreness.slice(1);
+  }
+
+  function buildMuscleAriaLabel(regionName, entry) {
+    if (!entry) return regionName;
+    const sorenessLabel = formatSorenessLabel(entry.recoveryStatus);
+    const setsText = `${entry.sets} / ${entry.target} sets`;
+    if (entry.quotaDone) {
+      return `${regionName}: ${sorenessLabel}, Goal Met (${setsText})`;
+    }
+    if (entry.recoveryStatus === "fresh" && entry.volumeTier === "nearly_done") {
+      return `${regionName}: Fresh, 70%+ goal (${setsText})`;
+    }
+    return `${regionName}: ${sorenessLabel} (${setsText})`;
   }
 
   /**
@@ -371,7 +385,9 @@
    */
   function renderBodyMap(containerEl, viewKey, evaluatedByName, onSelectMuscle) {
     if (!containerEl) return;
-    const view = BODY_VIEWS[viewKey] || BODY_VIEWS.front;
+    const resolvedKey = BODY_VIEWS[viewKey] ? viewKey : "front";
+    const view = BODY_VIEWS[resolvedKey];
+    const hatchPatternId = `pt-quota-hatch-${resolvedKey}`;
     containerEl.innerHTML = "";
 
     const svg = createSvgEl("svg", {
@@ -381,6 +397,26 @@
       "aria-label": `${view.label} muscle readiness map`
     });
 
+    // 0. Diagonal hatch pattern (///) overlaid on any muscle that reached 100% weekly quota
+    const defs = createSvgEl("defs", {});
+    const hatchPattern = createSvgEl("pattern", {
+      id: hatchPatternId,
+      width: "6.5",
+      height: "6.5",
+      patternUnits: "userSpaceOnUse",
+      patternTransform: "rotate(45)"
+    });
+    hatchPattern.appendChild(createSvgEl("line", {
+      x1: "0",
+      y1: "0",
+      x2: "0",
+      y2: "6.5",
+      stroke: "rgba(255, 255, 255, 0.68)",
+      "stroke-width": "2.3"
+    }));
+    defs.appendChild(hatchPattern);
+    svg.appendChild(defs);
+
     // 1. Neutral base anatomy silhouettes
     const baseGroup = createSvgEl("g", { class: "body-silhouette-group" });
     view.silhouettes.forEach(d => {
@@ -388,20 +424,21 @@
     });
     svg.appendChild(baseGroup);
 
-    // 2. Interactive color-coded muscle regions
+    // 2. Interactive two-axis (soreness color + quota hatch/tier) muscle regions
     const musclesLayer = createSvgEl("g", { class: "body-muscles-layer" });
     view.muscles.forEach(region => {
       const entry = evaluatedByName && evaluatedByName.get(region.name);
-      const status = (entry && entry.status) ? entry.status : "ready";
-      const setsText = entry ? `${entry.sets} / ${entry.target} sets` : "";
-      const ariaLabel = entry
-        ? `${region.name}: ${formatStatusLabel(status)} (${setsText})`
-        : region.name;
+      const soreness = (entry && entry.recoveryStatus) ? entry.recoveryStatus : "fresh";
+      const volumeTier = (entry && entry.volumeTier) ? entry.volumeTier : "priority";
+      const quotaDone = Boolean(entry && entry.quotaDone);
+      const ariaLabel = buildMuscleAriaLabel(region.name, entry);
 
       const g = createSvgEl("g", {
-        class: `body-muscle-group status-${status}`,
+        class: `body-muscle-group soreness-${soreness} tier-${volumeTier}${quotaDone ? " quota-done" : ""}`,
         "data-muscle": region.name,
-        "data-status": status,
+        "data-soreness": soreness,
+        "data-volume-tier": volumeTier,
+        "data-quota-done": String(quotaDone),
         role: "button",
         tabindex: "0",
         "aria-label": ariaLabel
@@ -414,6 +451,16 @@
       region.paths.forEach(d => {
         g.appendChild(createSvgEl("path", { d, class: "body-muscle-path" }));
       });
+
+      if (quotaDone) {
+        region.paths.forEach(d => {
+          g.appendChild(createSvgEl("path", {
+            d,
+            class: "body-muscle-hatch",
+            fill: `url(#${hatchPatternId})`
+          }));
+        });
+      }
 
       if (Array.isArray(region.accents)) {
         region.accents.forEach(d => {

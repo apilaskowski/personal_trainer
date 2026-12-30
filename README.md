@@ -41,12 +41,16 @@ flowchart TD
   * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
   * ⚡ **24 Hours**: Shoulders, Abs / Core
-* **Dynamic Readiness & Completion States**:
-  * 🔵 **Ready** ($\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$): Muscle has rested and has volume left to train. Actionable for today.
-  * 🟢 **Done** ($\text{deficit} = 0$): Weekly volume goal achieved. Muscle has been trained enough.
-  * 🟡 **Recovering** ($\text{threshold}/2 \le \text{hours} < \text{threshold}$): Intermediate break in progress.
-  * 🔴 **Resting** ($\text{hours} < \text{threshold}/2$): Recently trained; break in progress.
-* *Example scenario*: A hard leg session puts Quads and Hamstrings into resting for 72 hours, while Upper Body muscles remain 🔵 **Ready**.
+* **Two-Axis Biological Soreness & Weekly Quota Model**:
+  * **Axis 1 — Biological Soreness (Color Hue, never overwritten by quota)**:
+    * 🟢 **Fresh** ($\text{hours} \ge \text{threshold}$): Biologically 100% recovered.
+    * 🟡 **Recovering** ($\text{threshold}/2 \le \text{hours} < \text{threshold}$): Intermediate recovery in progress.
+    * 🔴 **Resting** ($\text{hours} < \text{threshold}/2$): Recently trained; muscle soreness / rest window active.
+  * **Axis 2 — Weekly Volume Progress (Hatch `///` + Shade & Dedicated Volume Bar)**:
+    * **Priority (`< 70%` of weekly target)**: Renders in **Deep Green** (`#16a34a`) when Fresh so high-need targets stand out immediately.
+    * **Nearly Done (`70% – 99%` of weekly target)**: Renders in **Soft Mint** (`#86efac`) when Fresh.
+    * **Goal Met (`100%+`, `deficit = 0`)**: Overlaid with a **diagonal white stripe hatch (`///`)** over *any* soreness color on the Body Map ("crossed off for the week", even right after a session when the muscle is still 🔴 Resting), paired with a dedicated Blue $\rightarrow$ Emerald volume progress bar on cards.
+* *Example scenario*: Smashing `16/16` Chest sets puts Chest into 🔴 **Resting + `///` Goal Met** (sore right now, weekly target crossed off), while untrained Glutes (`0/6`) glow solid 🟢 **Fresh (Deep Green)**.
 
 ### 2. Primary & Secondary Muscle Set Weighting
 * Exercises fetched from Hevy's official database are anatomically weighted:
@@ -57,13 +61,13 @@ flowchart TD
 ### 3. Configurable Rolling Volume Windows (`7d`, `6d`, `5d`)
 * Instead of resetting on arbitrary calendar Mondays, volume is evaluated in a day-indexed lookup table (`sets_by_days`, configured via `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`):
   * **Primary `7d` Window**: Drives hero priority recommendations, primary deficits, and full recovery cards.
-  * **Secondary `6d` & `5d` Windows**: Displayed as compact cards with per-window 4-state status badges (`Ready`, `Recovering`, `Resting`, `✓ Done`), slim progress bars, and dynamic priority re-sorting so you can immediately spot which muscles stay completed (`Done`) vs. drop into deficit over the next 24–48 hours.
+  * **Secondary `6d` & `5d` Windows**: Displayed as compact cards with per-window biological soreness badges (`Fresh`, `Recovering`, `Resting`), slim Blue $\rightarrow$ Emerald volume progress bars (`✓` when goal met), and dynamic priority re-sorting so you can immediately spot which muscles drop back into deficit over the next 24–48 hours.
 * **Volume Deficit**:
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
 ### 4. "What to Train Today" Priority Algorithm
-1. **Filter**: Identify all muscles currently in the 🔵 **Ready** state (met full individual recovery threshold).
-2. **Sort**: Rank ready muscles by their **Volume Deficit** (highest deficit = highest training priority).
+1. **Filter**: Identify all muscles that are biologically 🟢 **Fresh** and still have remaining weekly volume (`deficit > 0`).
+2. **Sort**: Rank fresh incomplete muscles by their **Volume Deficit** (highest deficit = highest training priority).
 3. **Recommend**: Output the top 2–4 priority muscles as **"Today's Focus"**.
 
 ---
@@ -78,7 +82,7 @@ flowchart TD
 * **Key Screen Sections**:
   1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Chest"*).
   2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** compact status & progress cards re-sorted per window).
-  3. **Interactive Muscle Readiness Body Map (`Front | Back`)**: Symmetrical Front and Back SVG anatomy diagrams color-coded with the 4-state readiness palette; tapping any muscle opens a popup sheet showing exercises performed (name, date, and set count) with direct links to Hevy.
+  3. **Interactive Two-Axis Muscle Body Map (`Front | Back`)**: Symmetrical Front and Back SVG anatomy diagrams encoding **Soreness by color** (`Fresh` Deep Green / Soft Mint, `Recovering` Amber, `Resting` Red) and **100% Weekly Goal Met by a diagonal hatch (`///`)**; tapping any muscle opens a popup sheet showing exercises performed (name, date, and set count) with direct links to Hevy.
   4. **Muscle Readiness & Goal Grid**: Real-time clickable cards displaying last trained time, status badge, and fractional set progress.
   5. **Recent Workouts Log**: Clickable recent Hevy sessions (`https://hevy.com/workout/<id>`) that deep-link straight into the native Hevy app on iOS/Android (or Hevy web on desktop).
 
