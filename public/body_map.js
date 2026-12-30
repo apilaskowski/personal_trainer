@@ -397,7 +397,8 @@
       "aria-label": `${view.label} muscle readiness map`
     });
 
-    // 0. Diagonal hatch pattern (///) overlaid on any muscle that reached 100% weekly quota
+    // 0. Diagonal hatch pattern (///) overlaid on any muscle that reached 100% weekly quota.
+    // Center the stroke at x = 3.25 inside [0, 6.5] so pattern tile bounds never clip half the stripe.
     const defs = createSvgEl("defs", {});
     const hatchPattern = createSvgEl("pattern", {
       id: hatchPatternId,
@@ -407,9 +408,9 @@
       patternTransform: "rotate(45)"
     });
     hatchPattern.appendChild(createSvgEl("line", {
-      x1: "0",
+      x1: "3.25",
       y1: "0",
-      x2: "0",
+      x2: "3.25",
       y2: "6.5",
       stroke: "rgba(255, 255, 255, 0.68)",
       "stroke-width": "2.3"

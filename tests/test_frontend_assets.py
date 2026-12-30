@@ -148,6 +148,17 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertIn("data-volume-tier", body_map_js)
         self.assertIn("data-quota-done", body_map_js)
 
+        # Ensure hatch pattern stripe is centered inside [0, width] so SVG pattern bounds do not clip half the stroke
+        pat_w_match = re.search(r'width:\s*"([0-9.]+)"', body_map_js)
+        line_x_match = re.search(r'x1:\s*"([0-9.]+)".*?x2:\s*"([0-9.]+)".*?"stroke-width":\s*"([0-9.]+)"', body_map_js, re.S)
+        self.assertIsNotNone(pat_w_match, "Hatch pattern width missing in body_map.js")
+        self.assertIsNotNone(line_x_match, "Hatch line geometry missing in body_map.js")
+        pat_w = float(pat_w_match.group(1))
+        x1, x2, sw_val = float(line_x_match.group(1)), float(line_x_match.group(2)), float(line_x_match.group(3))
+        self.assertEqual(x1, x2)
+        self.assertGreaterEqual(x1 - sw_val / 2.0, 0.0, "Hatch line left edge clipped by pattern tile boundary")
+        self.assertLessEqual(x1 + sw_val / 2.0, pat_w, "Hatch line right edge clipped by pattern tile boundary")
+
         # Soreness + fresh volume-tier fill selectors exist in style.css
         for selector in (
             ".body-muscle-group.soreness-fresh.tier-priority .body-muscle-path",

@@ -312,17 +312,17 @@ def _generate_recommendation(
     primary_window_days: int = PRIMARY_WINDOW_DAYS
 ) -> TodayRecommendation:
     """
-    Ranks ready muscles by largest remaining volume deficit and generates
+    Ranks fresh incomplete muscles by largest remaining volume deficit and generates
     the actionable focus headline and summary.
     """
-    ready_muscles = [
+    fresh_muscles = [
         s for s in muscle_stats.values()
         if s["recovery_status"] == "fresh" and not s["quota_done"] and s["deficit_7d"] > 0
     ]
     # Priority ranking: largest deficit first, tiebreak with fewest sets done
-    ready_muscles.sort(key=lambda x: (x["deficit_7d"], -x["sets_7d"]), reverse=True)
+    fresh_muscles.sort(key=lambda x: (x["deficit_7d"], -x["sets_7d"]), reverse=True)
 
-    recommended_focus = [m["name"] for m in ready_muscles][:4]
+    recommended_focus = [m["name"] for m in fresh_muscles][:4]
 
     if recommended_focus:
         headline = f"Today's Focus: {', '.join(recommended_focus)}"

@@ -84,7 +84,7 @@ class TestAnalyzer(unittest.TestCase):
         self.assertNotIn("Lats", res["today_recommendation"]["focus_muscles"])
 
     def test_independent_muscle_recovery(self):
-        """Hitting Quads while skipping Hamstrings leaves Hamstrings ready."""
+        """Hitting Quads while skipping Hamstrings leaves Hamstrings fresh."""
         workouts = [
             {
                 "id": "w1",
@@ -111,13 +111,13 @@ class TestAnalyzer(unittest.TestCase):
         self.assertNotIn("Quads", res["today_recommendation"]["focus_muscles"])
 
     def test_priority_ranking_by_deficit(self):
-        """Ready muscles with the largest deficit should be prioritized first."""
+        """Fresh muscles with the largest deficit should be prioritized first."""
         custom_goals = {
             "Lats": 12,
             "Hamstrings": 10
         }
         workouts = [
-            # 75 hours ago: did 6 sets of Lats and 2 sets of Hamstrings (both ready: Lats 48h, Hamstrings 72h)
+            # 75 hours ago: did 6 sets of Lats and 2 sets of Hamstrings (both fresh: Lats 48h, Hamstrings 72h)
             {
                 "id": "w1",
                 "start_time": (self.now - timedelta(hours=75)).isoformat(),
@@ -140,7 +140,7 @@ class TestAnalyzer(unittest.TestCase):
         rec = res["today_recommendation"]["focus_muscles"]
 
         # Lats deficit: 12 - 6 = 6. Hamstrings deficit: 10 - 2 = 8.
-        # Both are ready (55h ago). Hamstrings has higher deficit (8 vs 6), so it ranks before Lats!
+        # Both are fresh (75h ago). Hamstrings has higher deficit (8 vs 6), so it ranks before Lats!
         self.assertIn("Hamstrings", rec)
         self.assertIn("Lats", rec)
         self.assertEqual(rec[0], "Hamstrings")
