@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,11 +71,12 @@
         <!-- Rendered dynamically via body_map.js -->
       </div>
 
-      <div class="body-map-legend" aria-label="Readiness color legend">
-        <span class="legend-item"><span class="legend-swatch ready"></span>Ready</span>
+      <div class="body-map-legend" aria-label="Readiness and volume legend">
+        <span class="legend-item"><span class="legend-swatch fresh-priority"></span>Fresh</span>
+        <span class="legend-item"><span class="legend-swatch fresh-nearly"></span>Fresh (70%+)</span>
         <span class="legend-item"><span class="legend-swatch recovering"></span>Recovering</span>
         <span class="legend-item"><span class="legend-swatch resting"></span>Resting</span>
-        <span class="legend-item"><span class="legend-swatch done"></span>Done</span>
+        <span class="legend-item legend-item-quota"><span class="legend-swatch quota-hatched"></span>Goal Met</span>
       </div>
     </section>
 
@@ -106,7 +107,8 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <h3 class="modal-title" id="modal-muscle-name">Muscle</h3>
-          <span class="badge-status ready" id="modal-muscle-badge">Ready</span>
+          <span class="badge-status fresh" id="modal-muscle-badge">Fresh</span>
+          <span class="badge-quota" id="modal-muscle-quota-badge" hidden>✓ Goal Met</span>
         </div>
         <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close muscle details">✕</button>
       </div>
@@ -119,7 +121,7 @@
     </div>
   </div>
 
-  <script src="body_map.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="body_map.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -10,10 +10,13 @@
   --primary: #2563eb;
   --primary-light: #eff6ff;
 
-  --ready-bg: #eff6ff;
-  --ready-text: #1d4ed8;
-  --ready-border: #bfdbfe;
-  --ready-fill: #2563eb;
+  /* Axis 1: Pure Biological Soreness / Recovery Palette */
+  --fresh-bg: #ecfdf5;
+  --fresh-text: #047857;
+  --fresh-border: #a7f3d0;
+  --fresh-priority-fill: #16a34a;
+  --fresh-nearly-fill: #86efac;
+  --fresh-done-fill: #34d399;
 
   --recovering-bg: #fffbeb;
   --recovering-text: #d97706;
@@ -25,10 +28,12 @@
   --resting-border: #fecaca;
   --resting-fill: #ef4444;
 
-  --done-bg: #ecfdf5;
-  --done-text: #059669;
-  --done-border: #a7f3d0;
-  --done-fill: #10b981;
+  /* Axis 2: Weekly Set Volume & Quota Completion Palette */
+  --volume-fill: #3b82f6;
+  --quota-done-bg: #f0fdf4;
+  --quota-done-text: #047857;
+  --quota-done-border: #bbf7d0;
+  --quota-done-fill: #10b981;
 
   --radius-card: 16px;
   --radius-sm: 8px;
@@ -165,9 +170,9 @@ body {
 }
 
 .tag-focus {
-  background: var(--ready-bg);
-  color: var(--ready-text);
-  border: 1px solid var(--ready-border);
+  background: var(--fresh-bg);
+  color: var(--fresh-text);
+  border: 1px solid var(--fresh-border);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 6px 14px;
@@ -281,9 +286,9 @@ body {
   transform: scale(0.99);
 }
 
-.muscle-card.status-done {
-  border-color: var(--done-border);
-  background: linear-gradient(180deg, #ffffff 0%, #f4fdf8 100%);
+.muscle-card.quota-done {
+  border-color: var(--quota-done-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fef9 100%);
 }
 
 .muscle-card-compact {
@@ -337,10 +342,10 @@ body {
   flex-shrink: 0;
 }
 
-.badge-status.ready {
-  background: var(--ready-bg);
-  color: var(--ready-text);
-  border: 1px solid var(--ready-border);
+.badge-status.fresh {
+  background: var(--fresh-bg);
+  color: var(--fresh-text);
+  border: 1px solid var(--fresh-border);
 }
 
 .badge-status.recovering {
@@ -355,10 +360,20 @@ body {
   border: 1px solid var(--resting-border);
 }
 
-.badge-status.done {
-  background: var(--done-bg);
-  color: var(--done-text);
-  border: 1px solid var(--done-border);
+.badge-quota {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--quota-done-bg);
+  color: var(--quota-done-text);
+  border: 1px solid var(--quota-done-border);
+}
+
+.badge-quota[hidden] {
+  display: none;
 }
 
 .muscle-rest-info {
@@ -383,10 +398,10 @@ body {
   color: var(--text-main);
 }
 
-.muscle-card.status-done .sets-count-val,
-.muscle-card.status-done .sets-done,
-.modal-progress.status-done .sets-done {
-  color: var(--done-text);
+.muscle-card.quota-done .sets-count-val,
+.muscle-card.quota-done .sets-done,
+.modal-progress.quota-done .sets-done {
+  color: var(--quota-done-text);
 }
 
 .sets-target {
@@ -409,24 +424,12 @@ body {
 .progress-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  background: var(--primary);
+  background: var(--volume-fill);
   transition: width 0.3s ease;
 }
 
-.progress-bar-fill.ready {
-  background: var(--ready-fill);
-}
-
-.progress-bar-fill.done {
-  background: var(--done-fill);
-}
-
-.progress-bar-fill.recovering {
-  background: var(--recovering-fill);
-}
-
-.progress-bar-fill.resting {
-  background: var(--resting-fill);
+.progress-bar-fill.quota-done {
+  background: var(--quota-done-fill);
 }
 
 .tag-focus.empty-tag {
@@ -573,6 +576,14 @@ body {
   transition: fill-opacity 0.15s ease, filter 0.15s ease, stroke-width 0.15s ease;
 }
 
+.body-muscle-hatch {
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke-width 0.15s ease;
+}
+
 .body-muscle-accent {
   fill: none;
   stroke: rgba(255, 255, 255, 0.58);
@@ -581,20 +592,25 @@ body {
   pointer-events: none;
 }
 
-.body-muscle-group.status-ready .body-muscle-path {
-  fill: var(--ready-fill);
+.body-muscle-group.soreness-fresh .body-muscle-path,
+.body-muscle-group.soreness-fresh.tier-priority .body-muscle-path {
+  fill: var(--fresh-priority-fill);
 }
 
-.body-muscle-group.status-recovering .body-muscle-path {
+.body-muscle-group.soreness-fresh.tier-nearly_done .body-muscle-path {
+  fill: var(--fresh-nearly-fill);
+}
+
+.body-muscle-group.soreness-fresh.tier-done .body-muscle-path {
+  fill: var(--fresh-done-fill);
+}
+
+.body-muscle-group.soreness-recovering .body-muscle-path {
   fill: var(--recovering-fill);
 }
 
-.body-muscle-group.status-resting .body-muscle-path {
+.body-muscle-group.soreness-resting .body-muscle-path {
   fill: var(--resting-fill);
-}
-
-.body-muscle-group.status-done .body-muscle-path {
-  fill: var(--done-fill);
 }
 
 .body-muscle-group:hover .body-muscle-path {
@@ -603,7 +619,12 @@ body {
   stroke-width: 2;
 }
 
-.body-muscle-group:focus-visible .body-muscle-path {
+.body-muscle-group:hover .body-muscle-hatch {
+  stroke-width: 2;
+}
+
+.body-muscle-group:focus-visible .body-muscle-path,
+.body-muscle-group:focus-visible .body-muscle-hatch {
   fill-opacity: 1;
   stroke: var(--text-main);
   stroke-width: 2.4;
@@ -618,7 +639,7 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px 14px;
   padding-top: 2px;
 }
 
@@ -626,9 +647,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+.legend-item-quota {
+  padding-left: 8px;
+  border-left: 1px solid var(--border-light);
 }
 
 .legend-swatch {
@@ -636,10 +662,16 @@ body {
   height: 9px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
-.legend-swatch.ready {
-  background: var(--ready-fill);
+.legend-swatch.fresh-priority {
+  background: var(--fresh-priority-fill);
+}
+
+.legend-swatch.fresh-nearly {
+  background: var(--fresh-nearly-fill);
+  border: 1px solid #4ade80;
 }
 
 .legend-swatch.recovering {
@@ -650,8 +682,16 @@ body {
   background: var(--resting-fill);
 }
 
-.legend-swatch.done {
-  background: var(--done-fill);
+.legend-swatch.quota-hatched {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: #64748b;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 2.1px,
+    rgba(255, 255, 255, 0.78) 2.1px 4.1px
+  );
 }
 
 /* Muscle Exercise Detail Modal / Bottom Sheet */
