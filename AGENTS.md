@@ -58,11 +58,15 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
   * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
   * ⚡ **24 Hours**: Shoulders, Abs / Core
-* **Dynamic Muscle Statuses:**
-  * 🔵 **`ready`**: $\text{hours} \ge \text{threshold}$ and $\text{deficit} > 0$. Available to train today.
-  * 🟢 **`done`**: $\text{deficit} = 0$. Weekly set target has been fully achieved.
-  * 🟡 **`recovering`**: $\text{threshold}/2 \le \text{hours} < \text{threshold}$. Mid-recovery phase.
-  * 🔴 **`resting`**: $\text{hours} < \text{threshold}/2$. Recently trained; break in progress.
+* **Two-Axis Readiness & Volume Model (Decoupled Soreness vs. Quota):**
+  * **Axis 1 — Pure Biological Soreness (`recovery_status`, never overwritten by weekly quota):**
+    * 🟢 **`fresh`**: $\text{hours} \ge \text{threshold}$ (or untrained in window). Biologically 100% recovered.
+    * 🟡 **`recovering`**: $\text{threshold}/2 \le \text{hours} < \text{threshold}$. Mid-recovery phase.
+    * 🔴 **`resting`**: $\text{hours} < \text{threshold}/2$. Recently trained; break in progress.
+  * **Axis 2 — Weekly Set Volume & Quota Tier (`quota_done`, `volume_tier`):**
+    * **`priority`** (`sets / target < 0.70`): Solid Deep Green (`#16a34a`) on Body Map when `fresh`.
+    * **`nearly_done`** (`0.70 <= sets / target < 1.0`): Solid Soft Mint (`#86efac`) on Body Map when `fresh`.
+    * **`done`** (`deficit == 0`, `quota_done = True`): Overlaid with a `45°` diagonal white stripe hatch (`///`) over *any* underlying soreness color on the Body Map, with calm Blue -> Emerald volume progress bars on cards.
 
 ### B. Exercise Set Weighting
 * **Primary Target Muscle:** Receives **1.0 set** credit.
@@ -76,10 +80,8 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 
 ### D. Priority Algorithm & Server-Side Sorting
-* Ready muscles with the greatest volume deficit are recommended first as **"Today's Focus"**.
-* The `muscles` array in `public/data.json` is server-side sorted in priority order:
-  $$\text{ready} \longrightarrow \text{recovering} \longrightarrow \text{resting} \longrightarrow \text{done}$$
-  *(Within `ready`, sorted descending by `deficit_sets`)*.
+* Fresh muscles with remaining volume deficit (`quota_done == False`) are recommended first as **"Today's Focus"**, ranked descending by `deficit_7d`.
+* The `muscles` array in `public/data.json` is server-side sorted so incomplete muscles appear first (`fresh` by descending deficit $\longrightarrow$ `recovering` $\longrightarrow$ `resting`), followed by completed quota muscles (`quota_done == True`) at the bottom while preserving their true biological soreness badge.
 
 ---
 

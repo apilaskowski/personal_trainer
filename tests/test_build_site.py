@@ -50,6 +50,11 @@ class TestBuildSite(unittest.TestCase):
             for m in data["muscles"]:
                 self.assertIn("name", m)
                 self.assertIn("recovery_status", m)
+                self.assertIn(m["recovery_status"], ("fresh", "recovering", "resting"))
+                self.assertIn("quota_done", m)
+                self.assertIsInstance(m["quota_done"], bool)
+                self.assertIn("volume_tier", m)
+                self.assertIn(m["volume_tier"], ("priority", "nearly_done", "done"))
                 self.assertIn("sets_7d", m)
                 self.assertIn("deficit_7d", m)
 

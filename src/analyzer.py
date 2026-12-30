@@ -13,13 +13,16 @@ from src.config import (
     DEFAULT_WEEKLY_GOALS,
     DEFAULT_RECOVERY_THRESHOLDS,
     DEFAULT_RECOVERY_HOURS,
+    NEARLY_DONE_PROGRESS_RATIO,
     PRIMARY_WINDOW_DAYS,
     TRACKED_WINDOWS_DAYS,
 )
 from src.hevy_client import resolve_exercise_muscles
 
-# Recovery statuses
-RecoveryStatus = Literal["ready", "recovering", "resting", "done"]
+# Axis 1: Pure physiological recovery / soreness state (never overwritten by weekly quota)
+RecoveryStatus = Literal["fresh", "recovering", "resting"]
+# Axis 2: Weekly volume completion tier
+VolumeTier = Literal["priority", "nearly_done", "done"]
 
 class MuscleExerciseLog(TypedDict):
     exercise_title: str
@@ -45,6 +48,8 @@ class MuscleStat(TypedDict):
     rest_label: str
     progress_7d: int
     deficit_7d: float | int
+    quota_done: bool
+    volume_tier: VolumeTier
     recent_exercises: list[MuscleExerciseLog]
 
 class WorkoutSummary(TypedDict):
@@ -149,11 +154,13 @@ def _init_muscle_stats(
             "sets_7d": 0.0,
             "last_trained": None,
             "hours_since_last": None,
-            "recovery_status": "ready",
+            "recovery_status": "fresh",
             "recovery_percent": 100,
             "rest_label": f"Rested (> {primary_window_days} days)",
             "progress_7d": 0,
             "deficit_7d": target,
+            "quota_done": target <= 0,
+            "volume_tier": "done" if target <= 0 else "priority",
             "recent_exercises": []
         }
     return muscle_stats
@@ -269,28 +276,24 @@ def _evaluate_recovery_and_deficits(
         stat["progress_7d"] = round((primary_sets / target) * 100) if target > 0 else 100
         stat["deficit_7d"] = clean_val(max(0.0, target - primary_sets))
 
-        # Recovery vs Volume completion state:
-        # If weekly target is met (deficit == 0), the muscle is "done" (trained enough).
-        # Otherwise, its status is determined by biological recovery ("ready", "recovering", "resting").
-        if stat["deficit_7d"] == 0:
-            stat["recovery_status"] = "done"
-            if hrs is None:
-                stat["recovery_percent"] = 100
-                stat["rest_label"] = "Target Met (Rested)"
-            else:
-                pct = 100 if hrs >= threshold else round((hrs / threshold) * 100)
-                stat["recovery_percent"] = pct
-                days = round(hrs / 24.0, 1)
-                time_str = f"{days}d ago" if days >= 1.0 else f"{int(hrs)}h ago"
-                stat["rest_label"] = f"Target Met ({time_str})"
-        elif hrs is None:
-            # Never trained in window -> fully rested and ready
-            stat["recovery_status"] = "ready"
+        # Axis 2 — Weekly Volume Completion Tier (independent of biological soreness):
+        quota_done = stat["deficit_7d"] == 0
+        stat["quota_done"] = quota_done
+        if quota_done:
+            stat["volume_tier"] = "done"
+        elif target > 0 and (primary_sets / target) >= NEARLY_DONE_PROGRESS_RATIO:
+            stat["volume_tier"] = "nearly_done"
+        else:
+            stat["volume_tier"] = "priority"
+
+        # Axis 1 — Pure Biological Recovery / Soreness State (never overwritten by quota_done):
+        if hrs is None:
+            stat["recovery_status"] = "fresh"
             stat["recovery_percent"] = 100
             stat["hours_since_last"] = 999.0
             stat["rest_label"] = f"Rested (> {primary_window_days} days)"
         elif hrs >= threshold:
-            stat["recovery_status"] = "ready"
+            stat["recovery_status"] = "fresh"
             stat["recovery_percent"] = 100
             days = round(hrs / 24.0, 1)
             stat["rest_label"] = f"{days}d ago ({int(hrs)}h)"
@@ -309,17 +312,17 @@ def _generate_recommendation(
     primary_window_days: int = PRIMARY_WINDOW_DAYS
 ) -> TodayRecommendation:
     """
-    Ranks ready muscles by largest remaining volume deficit and generates
+    Ranks fresh incomplete muscles by largest remaining volume deficit and generates
     the actionable focus headline and summary.
     """
-    ready_muscles = [
+    fresh_muscles = [
         s for s in muscle_stats.values()
-        if s["recovery_status"] == "ready" and s["deficit_7d"] > 0
+        if s["recovery_status"] == "fresh" and not s["quota_done"] and s["deficit_7d"] > 0
     ]
     # Priority ranking: largest deficit first, tiebreak with fewest sets done
-    ready_muscles.sort(key=lambda x: (x["deficit_7d"], -x["sets_7d"]), reverse=True)
+    fresh_muscles.sort(key=lambda x: (x["deficit_7d"], -x["sets_7d"]), reverse=True)
 
-    recommended_focus = [m["name"] for m in ready_muscles][:4]
+    recommended_focus = [m["name"] for m in fresh_muscles][:4]
 
     if recommended_focus:
         headline = f"Today's Focus: {', '.join(recommended_focus)}"
@@ -328,7 +331,7 @@ def _generate_recommendation(
             f"for your rolling {primary_window_days}-day volume goals."
         )
     else:
-        all_done = all(s["recovery_status"] == "done" for s in muscle_stats.values())
+        all_done = all(s["quota_done"] for s in muscle_stats.values())
         if all_done:
             headline = "All Muscle Targets Completed! 🎉"
             summary = "You have hit your weekly set volume for all muscle groups. Focus on rest or light active recovery."
@@ -346,15 +349,18 @@ def _generate_recommendation(
 def _sort_muscles_by_priority(muscle_stats: dict[str, dict]) -> list[MuscleStat]:
     """
     Sorts muscles into guaranteed priority order for frontend delivery:
-    1. Ready (sorted descending by volume deficit)
-    2. Recovering
-    3. Resting
-    4. Done (completed weekly quota, at the bottom)
+    1. Incomplete quota muscles first: Fresh (descending deficit) -> Recovering -> Resting
+    2. Completed quota muscles (quota_done=True) at the bottom, preserving true soreness state
     """
-    status_priority = {"ready": 0, "recovering": 1, "resting": 2, "done": 3}
+    status_priority = {"fresh": 0, "recovering": 1, "resting": 2}
     return sorted(
         muscle_stats.values(),
-        key=lambda x: (status_priority.get(x["recovery_status"], 99), -x["deficit_7d"], x["name"])
+        key=lambda x: (
+            1 if x.get("quota_done") else 0,
+            status_priority.get(x["recovery_status"], 99),
+            -x["deficit_7d"],
+            x["name"],
+        )
     )
 
 

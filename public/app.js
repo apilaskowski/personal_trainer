@@ -6,15 +6,15 @@ let lastModalTriggerEl = null;
 let latestEvaluatedMap = new Map();
 
 const DEFAULT_RECOVERY_THRESHOLD_HOURS = 48;
+const NEARLY_DONE_PROGRESS_RATIO = 0.70;
 const STATUS_PRIORITY = {
-  ready: 0,
+  fresh: 0,
   recovering: 1,
-  resting: 2,
-  done: 3
+  resting: 2
 };
 
-const CACHE_DATA_KEY = "pt_data_cache_v1";
-const CACHE_BUILD_ID_KEY = "pt_build_id_v1";
+const CACHE_DATA_KEY = "pt_data_cache_v2";
+const CACHE_BUILD_ID_KEY = "pt_build_id_v2";
 const HEVY_WORKOUT_BASE_URL = "https://hevy.com/workout/";
 
 function escapeHtml(value) {
@@ -248,7 +248,7 @@ function render() {
       tag.className = "tag-focus tag-focus-clickable";
       tag.setAttribute("role", "button");
       tag.setAttribute("tabindex", "0");
-      tag.innerHTML = `✓ <strong>${escapeHtml(muscle)}</strong> (Ready & Priority)`;
+      tag.innerHTML = `● <strong>${escapeHtml(muscle)}</strong> (Fresh • Priority)`;
       bindInteractiveActivation(tag, () => openMuscleModal(muscle));
       tagsContainer.appendChild(tag);
     });
@@ -362,6 +362,12 @@ function getSetsForWindow(muscle, selectedDays, isPrimary) {
   return 0;
 }
 
+function formatSorenessLabel(recoveryStatus) {
+  if (recoveryStatus === "recovering") return "Recovering";
+  if (recoveryStatus === "resting") return "Resting";
+  return "Fresh";
+}
+
 function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
   const sets = getSetsForWindow(muscle, selectedDays, isPrimary);
   const rawTarget = Number(muscle && muscle.weekly_target);
@@ -370,32 +376,40 @@ function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
   const rawPct = target > 0 ? Math.round((sets / target) * 100) : 100;
   const pct = Math.max(0, Math.min(100, rawPct));
 
-  let status;
-  if (deficit === 0) {
-    status = "done";
-  } else if (muscle && muscle.hours_since_last === null) {
-    status = "ready";
-  } else if (muscle && typeof muscle.hours_since_last === "number" && Number.isFinite(muscle.hours_since_last)) {
+  // Axis 2: Weekly volume quota completion & Body Map shade tier
+  const quotaDone = deficit === 0;
+  let volumeTier;
+  if (quotaDone) {
+    volumeTier = "done";
+  } else if (target > 0 && (sets / target) >= NEARLY_DONE_PROGRESS_RATIO) {
+    volumeTier = "nearly_done";
+  } else {
+    volumeTier = "priority";
+  }
+
+  // Axis 1: Pure biological soreness / recovery (never overwritten by quotaDone)
+  let recoveryStatus;
+  if (!muscle || muscle.last_trained === null || muscle.hours_since_last === null) {
+    recoveryStatus = "fresh";
+  } else if (typeof muscle.hours_since_last === "number" && Number.isFinite(muscle.hours_since_last)) {
     const rawThreshold = Number(muscle.recovery_threshold_hours);
     const threshold = (Number.isFinite(rawThreshold) && rawThreshold > 0)
       ? rawThreshold
       : DEFAULT_RECOVERY_THRESHOLD_HOURS;
     if (muscle.hours_since_last >= threshold) {
-      status = "ready";
+      recoveryStatus = "fresh";
     } else if (muscle.hours_since_last >= threshold / 2) {
-      status = "recovering";
+      recoveryStatus = "recovering";
     } else {
-      status = "resting";
+      recoveryStatus = "resting";
     }
   } else if (
-    muscle &&
     typeof muscle.recovery_status === "string" &&
-    muscle.recovery_status !== "done" &&
-    Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, muscle.recovery_status)
+    (muscle.recovery_status === "recovering" || muscle.recovery_status === "resting")
   ) {
-    status = muscle.recovery_status;
+    recoveryStatus = muscle.recovery_status;
   } else {
-    status = "ready";
+    recoveryStatus = "fresh";
   }
 
   return {
@@ -404,17 +418,23 @@ function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
     target,
     deficit,
     pct,
-    status
+    recoveryStatus,
+    quotaDone,
+    volumeTier
   };
 }
 
 function sortEvaluatedMuscles(evaluatedList) {
   return evaluatedList.slice().sort((a, b) => {
-    const prioA = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, a.status)
-      ? STATUS_PRIORITY[a.status]
+    const doneGroupA = a.quotaDone ? 1 : 0;
+    const doneGroupB = b.quotaDone ? 1 : 0;
+    if (doneGroupA !== doneGroupB) return doneGroupA - doneGroupB;
+
+    const prioA = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, a.recoveryStatus)
+      ? STATUS_PRIORITY[a.recoveryStatus]
       : 99;
-    const prioB = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, b.status)
-      ? STATUS_PRIORITY[b.status]
+    const prioB = Object.prototype.hasOwnProperty.call(STATUS_PRIORITY, b.recoveryStatus)
+      ? STATUS_PRIORITY[b.recoveryStatus]
       : 99;
     if (prioA !== prioB) return prioA - prioB;
     if (b.deficit !== a.deficit) return b.deficit - a.deficit;
@@ -445,8 +465,14 @@ function getExercisesForWindow(muscle, selectedDays) {
   });
 }
 
-function formatRestLabelForWindow(muscle, status, selectedDays, isPrimary) {
-  if (isPrimary && muscle && typeof muscle.rest_label === "string" && muscle.rest_label) {
+function formatRestLabelForWindow(muscle, recoveryStatus, selectedDays, isPrimary) {
+  if (
+    isPrimary &&
+    muscle &&
+    typeof muscle.rest_label === "string" &&
+    muscle.rest_label &&
+    !muscle.rest_label.startsWith("Target Met")
+  ) {
     return muscle.rest_label;
   }
 
@@ -454,22 +480,15 @@ function formatRestLabelForWindow(muscle, status, selectedDays, isPrimary) {
   const hrs = typeof rawHrs === "number" && Number.isFinite(rawHrs) ? rawHrs : null;
   const neverTrained = !muscle || muscle.last_trained === null || hrs === null || hrs >= 999;
 
-  if (status === "done") {
-    if (neverTrained) return "Target Met (Rested)";
-    const days = Math.round((hrs / 24) * 10) / 10;
-    const timeStr = days >= 1 ? `${days}d ago` : `${Math.trunc(hrs)}h ago`;
-    return `Target Met (${timeStr})`;
-  }
-
   if (neverTrained) {
     return `Rested (> ${selectedDays} days)`;
   }
 
-  if (status === "ready") {
+  if (recoveryStatus === "fresh") {
     const days = Math.round((hrs / 24) * 10) / 10;
     return `${days}d ago (${Math.trunc(hrs)}h)`;
   }
-  if (status === "recovering") {
+  if (recoveryStatus === "recovering") {
     return `${Math.trunc(hrs)}h ago (Recovering)`;
   }
   return `${Math.trunc(hrs)}h ago (Resting)`;
@@ -517,13 +536,14 @@ function closeMuscleModal() {
 function renderMuscleModal() {
   if (!activeModalMuscle || !latestEvaluatedMap.has(activeModalMuscle)) return;
   const entry = latestEvaluatedMap.get(activeModalMuscle);
-  const { muscle: m, sets, target, pct, status } = entry;
+  const { muscle: m, sets, target, pct, recoveryStatus, quotaDone } = entry;
   const primaryDays = getPrimaryWindowDays();
   const selectedDays = currentWindow || primaryDays;
   const isPrimary = selectedDays === primaryDays;
 
   const nameEl = document.getElementById("modal-muscle-name");
   const badgeEl = document.getElementById("modal-muscle-badge");
+  const quotaBadgeEl = document.getElementById("modal-muscle-quota-badge");
   const metaEl = document.getElementById("modal-muscle-meta");
   const progressEl = document.getElementById("modal-muscle-progress");
   const headingEl = document.getElementById("modal-exercises-heading");
@@ -532,22 +552,30 @@ function renderMuscleModal() {
   if (!nameEl || !badgeEl || !metaEl || !progressEl || !headingEl || !listEl) return;
 
   nameEl.textContent = m.name;
-  badgeEl.className = `badge-status ${status}`;
-  badgeEl.textContent = status === "done" ? "✓ Done" : status;
+  badgeEl.className = `badge-status ${recoveryStatus}`;
+  badgeEl.textContent = formatSorenessLabel(recoveryStatus);
+  if (quotaBadgeEl) {
+    quotaBadgeEl.hidden = !quotaDone;
+  }
 
   const threshold = Number(m.recovery_threshold_hours) || DEFAULT_RECOVERY_THRESHOLD_HOURS;
-  const restLabel = formatRestLabelForWindow(m, status, selectedDays, isPrimary);
+  const restLabel = formatRestLabelForWindow(m, recoveryStatus, selectedDays, isPrimary);
   metaEl.textContent = `Last hit: ${restLabel} • ${threshold}h recovery window`;
 
-  progressEl.className = `modal-progress status-${status}`;
+  const setsDoneLabel = `${quotaDone ? "✓ " : ""}${escapeHtml(sets)} sets`;
+  const goalLabel = quotaDone
+    ? `Goal Met: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`
+    : `Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`;
+
+  progressEl.className = `modal-progress soreness-${recoveryStatus}${quotaDone ? " quota-done" : ""}`;
   progressEl.innerHTML = `
     <div class="progress-container">
       <div class="progress-label-row">
-        <span class="sets-done">${escapeHtml(sets)} sets</span>
-        <span class="sets-target">Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)</span>
+        <span class="sets-done">${setsDoneLabel}</span>
+        <span class="sets-target">${goalLabel}</span>
       </div>
       <div class="progress-bar-bg">
-        <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
+        <div class="progress-bar-fill${quotaDone ? " quota-done" : ""}" style="width: ${pct}%"></div>
       </div>
     </div>
   `;
@@ -612,7 +640,7 @@ function renderMuscles() {
   const isPrimary = selectedDays === primaryDays;
 
   // Evaluate and sort muscles dynamically for the active day window:
-  // ready (by window deficit) -> recovering -> resting -> done
+  // incomplete quota first (fresh by deficit -> recovering -> resting), then completed quota (quotaDone)
   const evaluatedMuscles = sortEvaluatedMuscles(
     appData.muscles.map(m => evaluateMuscleForWindow(m, selectedDays, isPrimary))
   );
@@ -626,44 +654,52 @@ function renderMuscles() {
     renderMuscleModal();
   }
 
-  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, status }) => {
-    const badgeLabel = status === "done" ? "✓ Done" : status;
+  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, recoveryStatus, quotaDone, volumeTier }) => {
+    const badgeLabel = formatSorenessLabel(recoveryStatus);
+    const restLabel = formatRestLabelForWindow(m, recoveryStatus, selectedDays, isPrimary);
+    const setsPrefix = quotaDone ? "✓ " : "";
+    const goalText = quotaDone
+      ? `Goal Met: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`
+      : `Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`;
+    const fillClass = `progress-bar-fill${quotaDone ? " quota-done" : ""}`;
+    const cardStateClasses = `soreness-${recoveryStatus} tier-${volumeTier}${quotaDone ? " quota-done" : ""}`;
+
     const card = document.createElement("div");
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-label", `View exercises for ${m.name}`);
 
     if (isPrimary) {
-      card.className = `muscle-card status-${status}`;
+      card.className = `muscle-card ${cardStateClasses}`;
       card.innerHTML = `
         <div class="muscle-card-top">
           <span class="muscle-name">${escapeHtml(m.name)}</span>
-          <span class="badge-status ${status}">${badgeLabel}</span>
+          <span class="badge-status ${recoveryStatus}">${badgeLabel}</span>
         </div>
-        <div class="muscle-rest-info">Last hit: ${escapeHtml(m.rest_label)}</div>
+        <div class="muscle-rest-info">Last hit: ${escapeHtml(restLabel)}</div>
         <div class="progress-container">
           <div class="progress-label-row">
-            <span class="sets-done">${escapeHtml(sets)} sets</span>
-            <span class="sets-target">Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)</span>
+            <span class="sets-done">${setsPrefix}${escapeHtml(sets)} sets</span>
+            <span class="sets-target">${goalText}</span>
           </div>
           <div class="progress-bar-bg">
-            <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
+            <div class="${fillClass}" style="width: ${pct}%"></div>
           </div>
         </div>
       `;
     } else {
-      card.className = `muscle-card muscle-card-compact status-${status}`;
+      card.className = `muscle-card muscle-card-compact ${cardStateClasses}`;
       card.innerHTML = `
         <div class="muscle-card-top">
           <span class="muscle-name">${escapeHtml(m.name)}</span>
-          <span class="badge-status ${status}">${badgeLabel}</span>
+          <span class="badge-status ${recoveryStatus}">${badgeLabel}</span>
         </div>
         <div class="muscle-card-compact-progress">
           <div class="progress-bar-bg progress-bar-compact">
-            <div class="progress-bar-fill ${status}" style="width: ${pct}%"></div>
+            <div class="${fillClass}" style="width: ${pct}%"></div>
           </div>
           <span class="muscle-sets-numeric">
-            <strong class="sets-count-val">${escapeHtml(sets)}</strong>
+            <strong class="sets-count-val">${setsPrefix}${escapeHtml(sets)}</strong>
             <span class="sets-count-goal">/ ${escapeHtml(target)} sets</span>
           </span>
         </div>
