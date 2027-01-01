@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 08:28 UTC",
+  "generated_at": "2027-01-01 14:53 UTC",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -7,207 +7,52 @@
     5
   ],
   "today_recommendation": {
-    "focus_muscles": [
-      "Calves",
-      "Biceps",
-      "Hip Abductors"
-    ],
-    "headline": "Today's Focus: Calves, Biceps, Hip Abductors",
-    "summary": "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
+    "focus_muscles": [],
+    "headline": "All Muscles Resting or Recovering",
+    "summary": "You have muscles needing volume, but they are currently resting or recovering. Take today for recovery."
   },
   "muscles": [
-    {
-      "name": "Biceps",
-      "weekly_target": 12,
-      "recovery_threshold_hours": 36.0,
-      "sets_by_days": {
-        "7": 10.5,
-        "6": 10.5,
-        "5": 4.5
-      },
-      "sets_7d": 10.5,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "1.7d ago (41h)",
-      "progress_7d": 88,
-      "deficit_7d": 1.5,
-      "quota_done": false,
-      "volume_tier": "nearly_done",
-      "recent_exercises": [
-        {
-          "exercise_title": "Zottman Curl (Dumbbell)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Seated Row (Machine)",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Pull Up",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Seated Cable Row - V Grip (Cable)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Bicep Curl (Cable) (Posnania)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Calves",
-      "weekly_target": 3,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 1.5,
-        "6": 1.5,
-        "5": 0
-      },
-      "sets_7d": 1.5,
-      "last_trained": "2026-12-26T10:25:13+00:00",
-      "hours_since_last": 142.1,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "5.9d ago (142h)",
-      "progress_7d": 50,
-      "deficit_7d": 1.5,
-      "quota_done": false,
-      "volume_tier": "priority",
-      "recent_exercises": [
-        {
-          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        }
-      ]
-    },
-    {
-      "name": "Hip Abductors",
-      "weekly_target": 4,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 0
-      },
-      "sets_7d": 3,
-      "last_trained": "2026-12-26T10:25:13+00:00",
-      "hours_since_last": 142.1,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "5.9d ago (142h)",
-      "progress_7d": 75,
-      "deficit_7d": 1,
-      "quota_done": false,
-      "volume_tier": "nearly_done",
-      "recent_exercises": [
-        {
-          "exercise_title": "Hip Abduction (Machine) (Posnania)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
     {
       "name": "Hamstrings",
       "weekly_target": 8,
       "recovery_threshold_hours": 72.0,
       "sets_by_days": {
-        "7": 4.5,
-        "6": 4.5,
-        "5": 1.5
+        "7": 6,
+        "6": 3,
+        "5": 3
       },
-      "sets_7d": 4.5,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 57,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 56,
-      "deficit_7d": 3.5,
+      "sets_7d": 6,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 1,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 75,
+      "deficit_7d": 2,
       "quota_done": false,
-      "volume_tier": "priority",
+      "volume_tier": "nearly_done",
       "recent_exercises": [
+        {
+          "exercise_title": "Standing Cable Glute Kickbacks (Malta middle)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
         {
           "exercise_title": "Hip Thrust (Barbell)",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -222,315 +67,13 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
           "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Chest",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 13,
-        "6": 13,
-        "5": 10
-      },
-      "sets_7d": 13,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 81,
-      "deficit_7d": 3,
-      "quota_done": false,
-      "volume_tier": "nearly_done",
-      "recent_exercises": [
-        {
-          "exercise_title": "Cable Fly Crossovers (Malta - Middle)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Incline Bench Press (Smith Machine)",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 4,
-          "credited_sets": 4
-        },
-        {
-          "exercise_title": "Deep Explosive Push Ups",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Bench Press (Barbell)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Glutes",
-      "weekly_target": 6,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 3
-      },
-      "sets_7d": 3,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 50,
-      "deficit_7d": 3,
-      "quota_done": false,
-      "volume_tier": "priority",
-      "recent_exercises": [
-        {
-          "exercise_title": "Hip Thrust (Barbell)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
-    {
-      "name": "Hip Adductors",
-      "weekly_target": 4,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 1.5,
-        "6": 1.5,
-        "5": 1.5
-      },
-      "sets_7d": 1.5,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 38,
-      "deficit_7d": 2.5,
-      "quota_done": false,
-      "volume_tier": "priority",
-      "recent_exercises": [
-        {
-          "exercise_title": "Hip Thrust (Barbell)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        }
-      ]
-    },
-    {
-      "name": "Quads",
-      "weekly_target": 8,
-      "recovery_threshold_hours": 72.0,
-      "sets_by_days": {
-        "7": 6.5,
-        "6": 6.5,
-        "5": 4.5
-      },
-      "sets_7d": 6.5,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 57,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 81,
-      "deficit_7d": 1.5,
-      "quota_done": false,
-      "volume_tier": "nearly_done",
-      "recent_exercises": [
-        {
-          "exercise_title": "Hip Thrust (Barbell)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Leg Extension (Machine) (Malta)",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Leg Extension (Machine) (Posnania)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 2,
-          "credited_sets": 2
-        }
-      ]
-    },
-    {
-      "name": "Lats",
-      "weekly_target": 10,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 9,
-        "6": 9,
-        "5": 4.5
-      },
-      "sets_7d": 9,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 90,
-      "deficit_7d": 1,
-      "quota_done": false,
-      "volume_tier": "nearly_done",
-      "recent_exercises": [
-        {
-          "exercise_title": "Single Arm Pull Down (Malta Middle)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Seated Row (Machine)",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
-        },
-        {
-          "exercise_title": "Pull Up",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Seated Cable Row - V Grip (Cable)",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
-          "windows_days": [
-            7,
-            6
-          ],
-          "role": "secondary",
-          "working_sets": 3,
-          "credited_sets": 1.5
         }
       ]
     },
@@ -539,27 +82,42 @@
       "weekly_target": 15,
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
-        "7": 16,
-        "6": 16,
-        "5": 7
+        "7": 17.5,
+        "6": 8.5,
+        "5": 8.5
       },
-      "sets_7d": 16,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "1.7d ago (41h)",
-      "progress_7d": 107,
+      "sets_7d": 17.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 117,
       "deficit_7d": 0,
       "quota_done": true,
       "volume_tier": "done",
       "recent_exercises": [
         {
+          "exercise_title": "Wall Sit",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
           "exercise_title": "Dragonfly",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -574,7 +132,7 @@
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -589,7 +147,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -604,10 +162,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -618,10 +175,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -632,10 +188,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -644,31 +199,624 @@
       ]
     },
     {
-      "name": "Shoulders",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 24.0,
+      "name": "Biceps",
+      "weekly_target": 12,
+      "recovery_threshold_hours": 36.0,
       "sets_by_days": {
-        "7": 16,
-        "6": 16,
-        "5": 12.5
+        "7": 12,
+        "6": 6,
+        "5": 6
       },
-      "sets_7d": 16,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "1.7d ago (41h)",
+      "sets_7d": 12,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 3,
+      "rest_label": "1h ago (Resting)",
       "progress_7d": 100,
       "deficit_7d": 0,
       "quota_done": true,
       "volume_tier": "done",
       "recent_exercises": [
         {
+          "exercise_title": "Pull Up",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Zottman Curl (Dumbbell)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Row (Machine)",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 96.2,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Pull Up",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Seated Cable Row - V Grip (Cable)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Bicep Curl (Cable) (Posnania)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Calves",
+      "weekly_target": 3,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 4.5,
+        "6": 3,
+        "5": 3
+      },
+      "sets_7d": 4.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 150,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Seated Calf Raise",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Leg Curl (Machine) (Posnania)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "weekly_target": 16,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 16,
+        "6": 13,
+        "5": 13
+      },
+      "sets_7d": 16,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 100,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Cable Fly Crossovers (Malta - Middle)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Incline Bench Press (Smith Machine)",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 96.2,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 4,
+          "credited_sets": 4
+        },
+        {
+          "exercise_title": "Deep Explosive Push Ups",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 96.2,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Bench Press (Barbell)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Glutes",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 6,
+        "6": 6,
+        "5": 6
+      },
+      "sets_7d": 6,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 100,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Standing Cable Glute Kickbacks (Malta middle)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Hip Thrust (Barbell)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Hip Abductors",
+      "weekly_target": 4,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 6,
+        "6": 3,
+        "5": 3
+      },
+      "sets_7d": 6,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 150,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Hip Abduction (Machine)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Hip Abduction (Machine) (Posnania)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Hip Adductors",
+      "weekly_target": 4,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 4.5,
+        "6": 4.5,
+        "5": 4.5
+      },
+      "sets_7d": 4.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 112,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Hip Adduction (Machine)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Hip Thrust (Barbell)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Lats",
+      "weekly_target": 10,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 12,
+        "6": 7.5,
+        "5": 7.5
+      },
+      "sets_7d": 12,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 120,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Pull Up",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Single Arm Pull Down (Malta Middle)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Row (Machine)",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 96.2,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Pull Up",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Seated Cable Row - V Grip (Cable)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Quads",
+      "weekly_target": 8,
+      "recovery_threshold_hours": 72.0,
+      "sets_by_days": {
+        "7": 9.5,
+        "6": 7.5,
+        "5": 7.5
+      },
+      "sets_7d": 9.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 1,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 119,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Wall Sit",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Hip Thrust (Barbell)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 47.8,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
+          "exercise_title": "Leg Extension (Machine) (Malta)",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 96.2,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Leg Extension (Machine) (Posnania)",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 148.5,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
+        }
+      ]
+    },
+    {
+      "name": "Shoulders",
+      "weekly_target": 16,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 17.5,
+        "6": 14,
+        "5": 14
+      },
+      "sets_7d": 17.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 4,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 109,
+      "deficit_7d": 0,
+      "quota_done": true,
+      "volume_tier": "done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
           "exercise_title": "Rear Delt Reverse Fly (Machine)",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -683,7 +831,7 @@
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -698,7 +846,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -713,7 +861,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -728,7 +876,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -743,10 +891,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 2,
@@ -757,10 +904,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -773,27 +919,42 @@
       "weekly_target": 12,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 13,
-        "6": 13,
-        "5": 9.5
+        "7": 14.5,
+        "6": 11,
+        "5": 11
       },
-      "sets_7d": 13,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 108,
+      "sets_7d": 14.5,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 121,
       "deficit_7d": 0,
       "quota_done": true,
       "volume_tier": "done",
       "recent_exercises": [
         {
+          "exercise_title": "Incline Bench Press (Barbell)",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
           "exercise_title": "Triceps Kickback (Dumbbell)",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -808,7 +969,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -823,7 +984,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -838,7 +999,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -853,10 +1014,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -867,10 +1027,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 2,
@@ -883,27 +1042,42 @@
       "weekly_target": 8,
       "recovery_threshold_hours": 48.0,
       "sets_by_days": {
-        "7": 10.5,
-        "6": 10.5,
-        "5": 6
+        "7": 12,
+        "6": 7.5,
+        "5": 7.5
       },
-      "sets_7d": 10.5,
-      "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 41.4,
-      "recovery_status": "recovering",
-      "recovery_percent": 86,
-      "rest_label": "41h ago (Recovering)",
-      "progress_7d": 131,
+      "sets_7d": 12,
+      "last_trained": "2027-01-01T13:54:43+00:00",
+      "hours_since_last": 1.0,
+      "recovery_status": "resting",
+      "recovery_percent": 2,
+      "rest_label": "1h ago (Resting)",
+      "progress_7d": 150,
       "deficit_7d": 0,
       "quota_done": true,
       "volume_tier": "done",
       "recent_exercises": [
         {
+          "exercise_title": "Pull Up",
+          "workout_id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+          "workout_title": "Misc: New Year \ud83e\udd73 Alone",
+          "date": "2027-01-01 13:54",
+          "hours_ago": 1.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "secondary",
+          "working_sets": 3,
+          "credited_sets": 1.5
+        },
+        {
           "exercise_title": "Single Arm Pull Down (Malta Middle)",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -918,7 +1092,7 @@
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-30 15:04",
-          "hours_ago": 41.4,
+          "hours_ago": 47.8,
           "windows_days": [
             7,
             6,
@@ -933,7 +1107,7 @@
           "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "date": "2026-12-28 14:41",
-          "hours_ago": 89.8,
+          "hours_ago": 96.2,
           "windows_days": [
             7,
             6,
@@ -948,10 +1122,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "secondary",
           "working_sets": 3,
@@ -962,10 +1135,9 @@
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "date": "2026-12-26 10:25",
-          "hours_ago": 142.1,
+          "hours_ago": 148.5,
           "windows_days": [
-            7,
-            6
+            7
           ],
           "role": "primary",
           "working_sets": 3,
@@ -976,10 +1148,32 @@
   ],
   "recent_workouts": [
     {
+      "id": "505152b8-8f80-470e-9cf0-28d792eb929d",
+      "title": "Misc: New Year \ud83e\udd73 Alone",
+      "date": "2027-01-01 13:54",
+      "hours_ago": 1.0,
+      "total_sets": 21,
+      "muscles": [
+        "Abs / Core",
+        "Biceps",
+        "Calves",
+        "Chest",
+        "Glutes",
+        "Hamstrings",
+        "Hip Abductors",
+        "Hip Adductors",
+        "Lats",
+        "Quads",
+        "Shoulders",
+        "Triceps",
+        "Upper / Mid Back"
+      ]
+    },
+    {
       "id": "8cf6fe5d-d440-4107-adee-1371303e44be",
       "title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-30 15:04",
-      "hours_ago": 41.4,
+      "hours_ago": 47.8,
       "total_sets": 25,
       "muscles": [
         "Abs / Core",
@@ -999,7 +1193,7 @@
       "id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
       "title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-28 14:41",
-      "hours_ago": 89.8,
+      "hours_ago": 96.2,
       "total_sets": 22,
       "muscles": [
         "Abs / Core",
@@ -1016,7 +1210,7 @@
       "id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
       "title": "FBW: Christmas \ud83c\udf85 Posnania",
       "date": "2026-12-26 10:25",
-      "hours_ago": 142.1,
+      "hours_ago": 148.5,
       "total_sets": 33,
       "muscles": [
         "Abs / Core",
@@ -1036,7 +1230,7 @@
       "id": "ddd4400f-792c-4135-8a22-905246c2af3f",
       "title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
       "date": "2026-12-21 19:31",
-      "hours_ago": 253.0,
+      "hours_ago": 259.4,
       "total_sets": 24,
       "muscles": [
         "Biceps",
@@ -1054,7 +1248,7 @@
       "id": "b2437e85-8d59-4a9c-b46f-3d48213e16ba",
       "title": "FBW: Alone Posnania",
       "date": "2026-12-20 09:46",
-      "hours_ago": 286.7,
+      "hours_ago": 293.1,
       "total_sets": 35,
       "muscles": [
         "Abs / Core",
@@ -1068,23 +1262,6 @@
         "Shoulders",
         "Triceps",
         "Upper / Mid Back"
-      ]
-    },
-    {
-      "id": "8bd82a07-22c6-4c07-bc24-c1c1f67d97f6",
-      "title": "~Legs: Mini Alone Posnania",
-      "date": "2026-12-16 19:49",
-      "hours_ago": 372.7,
-      "total_sets": 19,
-      "muscles": [
-        "Abs / Core",
-        "Biceps",
-        "Calves",
-        "Chest",
-        "Hamstrings",
-        "Quads",
-        "Shoulders",
-        "Triceps"
       ]
     }
   ]
