@@ -231,6 +231,7 @@ function scrollBodyTrackToView(viewKey, smooth = true) {
       // Fallback for environments without ScrollToOptions support
     }
   }
+  clearProgrammaticScrollLock();
   track.scrollLeft = targetLeft;
 }
 
@@ -320,7 +321,8 @@ function bindBodyMapCarousel(stage, track) {
       clearProgrammaticScrollLock();
     }, { passive: true });
 
-    const releaseTouch = () => {
+    const releaseTouch = evt => {
+      if (evt && evt.touches && evt.touches.length > 0) return;
       isBodyTrackTouching = false;
     };
     track.addEventListener("touchend", releaseTouch, { passive: true });

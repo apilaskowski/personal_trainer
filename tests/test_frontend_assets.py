@@ -222,6 +222,7 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             "scroll-snap-align: center;",
             "scroll-snap-stop: always;",
             ".body-map-dots",
+            ".body-map-dot::after",
             ".body-map-dot.active",
         ):
             self.assertIn(rule_token, css)
@@ -234,6 +235,7 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             "function syncBodySlideAccessibility(",
             "function setBodyView(",
             "isBodyTrackTouching",
+            "evt.touches.length > 0",
             "programmaticScrollTarget",
             "lastBodyTrackWidth",
         ):

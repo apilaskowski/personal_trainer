@@ -582,17 +582,24 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   padding: 2px 0 9px 0;
 }
 
 .body-map-dot {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 9999px;
   background: #cbd5e1;
   cursor: pointer;
   transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.body-map-dot::after {
+  content: "";
+  position: absolute;
+  inset: -10px -5px;
 }
 
 .body-map-dot.active {
