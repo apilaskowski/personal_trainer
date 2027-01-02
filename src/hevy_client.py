@@ -46,12 +46,23 @@ _OBLIQUE_TITLE_PATTERN = re.compile(
     r"\b("
     r"obliques?|"
     r"twists?|"
-    r"side\s+(?:bends?|planks?|crunche?s?|bridges?|jackknives?|raises?)|"
-    r"heel\s+(?:taps?|touche?s?|touchers?)|"
-    r"wood\s*chops?|woodchoppers?|"
+    r"side\s+(?:bends?|planks?|crunch(?:es)?|bridges?|jackknives?|raises?)|"
+    r"heel\s+(?:taps?|touch(?:es)?|touchers?)|"
+    r"wood\s*chop(?:per)?s?|"
     r"torso\s+rotations?|rotary\s+torso|"
     r"pallof|"
     r"windshield\s+wipers?|wipers?"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_UPPER_CHEST_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"incline(?!\s+push[\s-]*ups?\b)|"
+    r"(?:decline|feet[\s-]+elevated)\s+push[\s-]*ups?|"
+    r"low[\s-]+to[\s-]+high|"
+    r"upper\s+chest|"
+    r"clavicular"
     r")\b",
     re.IGNORECASE,
 )
@@ -67,6 +78,18 @@ def _is_oblique_exercise(exercise_title: str) -> bool:
     if "[oblique" in title_lower:
         return True
     return bool(_OBLIQUE_TITLE_PATTERN.search(title_lower))
+
+
+def _classify_chest_subregion(exercise_title: str) -> str:
+    """Classifies a chest exercise into 'Upper Chest' vs. 'Mid / Lower Chest'."""
+    title_lower = (exercise_title or "").lower().strip()
+    if "[mid" in title_lower or "[lower" in title_lower:
+        return "Mid / Lower Chest"
+    if "[upper" in title_lower:
+        return "Upper Chest"
+    if title_lower and _UPPER_CHEST_TITLE_PATTERN.search(title_lower):
+        return "Upper Chest"
+    return "Mid / Lower Chest"
 
 
 def refine_exercise_muscle_weights(
@@ -91,6 +114,8 @@ def refine_exercise_muscle_weights(
         target = muscle
         if muscle == "Abs" and _is_oblique_exercise(title_norm):
             target = "Obliques"
+        elif muscle == "Chest":
+            target = _classify_chest_subregion(title_norm)
         refined[target] = max(refined.get(target, 0.0), weight)
 
     return refined

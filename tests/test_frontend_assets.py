@@ -129,6 +129,9 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             configured,
             f"Mismatch between SVG body map muscles {all_mapped} and config {configured}",
         )
+        self.assertIn("Upper Chest", front_muscles)
+        self.assertIn("Mid / Lower Chest", front_muscles)
+        self.assertNotIn("Chest", all_mapped)
         self.assertIn("Abs", front_muscles)
         self.assertIn("Obliques", front_muscles)
         self.assertIn("Upper / Mid Back", back_muscles)
@@ -198,12 +201,12 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         now = datetime(2026, 12, 16, 18, 0, 0, tzinfo=timezone.utc)
         goals = {
             "Lats": 10,
-            "Chest": 10,
+            "Mid / Lower Chest": 10,
             "Shoulders": 8,
         }
         thresholds = {
             "Lats": 48.0,
-            "Chest": 48.0,
+            "Mid / Lower Chest": 48.0,
             "Shoulders": 24.0,
         }
         workouts = [
@@ -266,17 +269,17 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
 
         # All 3 hit 7d target -> quota_done=True, while biological soreness stays truthful!
         self.assertTrue(muscles["Lats"]["quota_done"])
-        self.assertTrue(muscles["Chest"]["quota_done"])
+        self.assertTrue(muscles["Mid / Lower Chest"]["quota_done"])
         self.assertTrue(muscles["Shoulders"]["quota_done"])
 
         self.assertEqual(muscles["Lats"]["recovery_status"], "fresh")
-        self.assertEqual(muscles["Chest"]["recovery_status"], "resting")
+        self.assertEqual(muscles["Mid / Lower Chest"]["recovery_status"], "resting")
         self.assertEqual(muscles["Shoulders"]["recovery_status"], "recovering")
 
         self.assertEqual(muscles["Lats"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
         self.assertEqual(muscles["Lats"]["hours_since_last"], 60.0)
-        self.assertEqual(muscles["Chest"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
-        self.assertEqual(muscles["Chest"]["hours_since_last"], 12.0)
+        self.assertEqual(muscles["Mid / Lower Chest"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
+        self.assertEqual(muscles["Mid / Lower Chest"]["hours_since_last"], 12.0)
         self.assertGreaterEqual(muscles["Shoulders"]["sets_by_days"]["5"], 8)
 
     def test_workflow_uses_manual_dispatch_without_scheduled_cron(self):

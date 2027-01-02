@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-02 09:35 UTC",
-  "generated_at_iso": "2027-01-02T09:35:02.039941+00:00",
+  "generated_at": "2027-01-02 09:45 UTC",
+  "generated_at_iso": "2027-01-02T09:45:44.356748+00:00",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -9,53 +9,15 @@
   ],
   "today_recommendation": {
     "focus_muscles": [
-      "Chest",
       "Abs",
       "Upper / Mid Back",
-      "Hamstrings"
+      "Hamstrings",
+      "Mid / Lower Chest"
     ],
-    "headline": "Today's Focus: Chest, Abs, Upper / Mid Back, Hamstrings",
+    "headline": "Today's Focus: Abs, Upper / Mid Back, Hamstrings, Mid / Lower Chest",
     "summary": "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
   },
   "muscles": [
-    {
-      "name": "Chest",
-      "weekly_target": 16,
-      "recovery_threshold_hours": 48.0,
-      "sets_by_days": {
-        "7": 3,
-        "6": 3,
-        "5": 3
-      },
-      "sets_7d": 3,
-      "last_trained": "2026-12-31T05:35:02.039921+00:00",
-      "hours_since_last": 52.0,
-      "recovery_status": "fresh",
-      "recovery_percent": 100,
-      "rest_label": "2.2d ago (52h)",
-      "progress_7d": 19,
-      "deficit_7d": 13,
-      "quota_done": false,
-      "volume_tier": "priority",
-      "recent_exercises": [
-        {
-          "exercise_title": "Flat Bench Press",
-          "workout_id": "mock_w1",
-          "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
-          "hours_ago": 52.0,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        }
-      ]
-    },
     {
       "name": "Abs",
       "weekly_target": 9,
@@ -129,7 +91,7 @@
         "5": 3
       },
       "sets_7d": 3,
-      "last_trained": "2026-12-31T05:35:02.039921+00:00",
+      "last_trained": "2026-12-31T05:45:44.356711+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "fresh",
       "recovery_percent": 100,
@@ -143,8 +105,46 @@
           "exercise_title": "Lat Pulldown",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
+          "hours_ago": 52.0,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Mid / Lower Chest",
+      "weekly_target": 10,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 3,
+        "6": 3,
+        "5": 3
+      },
+      "sets_7d": 3,
+      "last_trained": "2026-12-31T05:45:44.356711+00:00",
+      "hours_since_last": 52.0,
+      "recovery_status": "fresh",
+      "recovery_percent": 100,
+      "rest_label": "2.2d ago (52h)",
+      "progress_7d": 30,
+      "deficit_7d": 7,
+      "quota_done": false,
+      "volume_tier": "priority",
+      "recent_exercises": [
+        {
+          "exercise_title": "Flat Bench Press",
+          "workout_id": "mock_w1",
+          "workout_title": "Full Body A (Chest, Back, Quads)",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -179,6 +179,27 @@
       "recent_exercises": []
     },
     {
+      "name": "Upper Chest",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 48.0,
+      "sets_by_days": {
+        "7": 0,
+        "6": 0,
+        "5": 0
+      },
+      "sets_7d": 0,
+      "last_trained": null,
+      "hours_since_last": 999.0,
+      "recovery_status": "fresh",
+      "recovery_percent": 100,
+      "rest_label": "Rested (> 7 days)",
+      "progress_7d": 0,
+      "deficit_7d": 6,
+      "quota_done": false,
+      "volume_tier": "priority",
+      "recent_exercises": []
+    },
+    {
       "name": "Glutes",
       "weekly_target": 6,
       "recovery_threshold_hours": 48.0,
@@ -188,7 +209,7 @@
         "5": 1.5
       },
       "sets_7d": 1.5,
-      "last_trained": "2026-12-31T05:35:02.039921+00:00",
+      "last_trained": "2026-12-31T05:45:44.356711+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "fresh",
       "recovery_percent": 100,
@@ -202,8 +223,8 @@
           "exercise_title": "Barbell Squat",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -310,7 +331,7 @@
         "5": 3
       },
       "sets_7d": 3,
-      "last_trained": "2027-01-01T11:35:02.039921+00:00",
+      "last_trained": "2027-01-01T11:45:44.356711+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "recovering",
       "recovery_percent": 92,
@@ -324,8 +345,8 @@
           "exercise_title": "Overhead Press",
           "workout_id": "mock_w2",
           "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
-          "start_time": "2027-01-01T11:35:02.039921+00:00",
-          "date": "2027-01-01 11:35",
+          "start_time": "2027-01-01T11:45:44.356711+00:00",
+          "date": "2027-01-01 11:45",
           "hours_ago": 22.0,
           "windows_days": [
             7,
@@ -348,7 +369,7 @@
         "5": 4.5
       },
       "sets_7d": 4.5,
-      "last_trained": "2027-01-01T11:35:02.039921+00:00",
+      "last_trained": "2027-01-01T11:45:44.356711+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "recovering",
       "recovery_percent": 61,
@@ -362,8 +383,8 @@
           "exercise_title": "Dumbbell Bicep Curl",
           "workout_id": "mock_w2",
           "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
-          "start_time": "2027-01-01T11:35:02.039921+00:00",
-          "date": "2027-01-01 11:35",
+          "start_time": "2027-01-01T11:45:44.356711+00:00",
+          "date": "2027-01-01 11:45",
           "hours_ago": 22.0,
           "windows_days": [
             7,
@@ -378,8 +399,8 @@
           "exercise_title": "Lat Pulldown",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -402,7 +423,7 @@
         "5": 5
       },
       "sets_7d": 5,
-      "last_trained": "2026-12-31T05:35:02.039921+00:00",
+      "last_trained": "2026-12-31T05:45:44.356711+00:00",
       "hours_since_last": 52.0,
       "recovery_status": "recovering",
       "recovery_percent": 72,
@@ -416,8 +437,8 @@
           "exercise_title": "Barbell Squat",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -432,8 +453,8 @@
           "exercise_title": "Wall Sit",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -456,7 +477,7 @@
         "5": 6
       },
       "sets_7d": 6,
-      "last_trained": "2027-01-01T11:35:02.039921+00:00",
+      "last_trained": "2027-01-01T11:45:44.356711+00:00",
       "hours_since_last": 22.0,
       "recovery_status": "resting",
       "recovery_percent": 46,
@@ -470,8 +491,8 @@
           "exercise_title": "Overhead Press",
           "workout_id": "mock_w2",
           "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
-          "start_time": "2027-01-01T11:35:02.039921+00:00",
-          "date": "2027-01-01 11:35",
+          "start_time": "2027-01-01T11:45:44.356711+00:00",
+          "date": "2027-01-01 11:45",
           "hours_ago": 22.0,
           "windows_days": [
             7,
@@ -486,8 +507,8 @@
           "exercise_title": "Tricep Pushdown",
           "workout_id": "mock_w2",
           "workout_title": "Full Body B (Upper Focus - Skipped Legs)",
-          "start_time": "2027-01-01T11:35:02.039921+00:00",
-          "date": "2027-01-01 11:35",
+          "start_time": "2027-01-01T11:45:44.356711+00:00",
+          "date": "2027-01-01 11:45",
           "hours_ago": 22.0,
           "windows_days": [
             7,
@@ -502,8 +523,8 @@
           "exercise_title": "Flat Bench Press",
           "workout_id": "mock_w1",
           "workout_title": "Full Body A (Chest, Back, Quads)",
-          "start_time": "2026-12-31T05:35:02.039921+00:00",
-          "date": "2026-12-31 05:35",
+          "start_time": "2026-12-31T05:45:44.356711+00:00",
+          "date": "2026-12-31 05:45",
           "hours_ago": 52.0,
           "windows_days": [
             7,
@@ -521,8 +542,8 @@
     {
       "id": "mock_w2",
       "title": "Full Body B (Upper Focus - Skipped Legs)",
-      "start_time": "2027-01-01T11:35:02.039921+00:00",
-      "date": "2027-01-01 11:35",
+      "start_time": "2027-01-01T11:45:44.356711+00:00",
+      "date": "2027-01-01 11:45",
       "hours_ago": 22.0,
       "total_sets": 9,
       "muscles": [
@@ -534,15 +555,15 @@
     {
       "id": "mock_w1",
       "title": "Full Body A (Chest, Back, Quads)",
-      "start_time": "2026-12-31T05:35:02.039921+00:00",
-      "date": "2026-12-31 05:35",
+      "start_time": "2026-12-31T05:45:44.356711+00:00",
+      "date": "2026-12-31 05:45",
       "hours_ago": 52.0,
       "total_sets": 11,
       "muscles": [
         "Biceps",
-        "Chest",
         "Glutes",
         "Lats",
+        "Mid / Lower Chest",
         "Quads",
         "Triceps"
       ]

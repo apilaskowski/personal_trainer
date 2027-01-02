@@ -5,7 +5,8 @@ All exercise-to-muscle classifications are handled directly via Hevy API templat
 """
 
 DEFAULT_WEEKLY_GOALS = {
-    "Chest": 16,
+    "Upper Chest": 6,
+    "Mid / Lower Chest": 10,
     "Lats": 10,
     "Upper / Mid Back": 8,
     "Lower Back": 4,
@@ -37,7 +38,8 @@ NEARLY_DONE_PROGRESS_RATIO = 0.70
 
 # Recovery threshold hours per muscle group
 DEFAULT_RECOVERY_THRESHOLDS = {
-    "Chest": 48.0,
+    "Upper Chest": 48.0,
+    "Mid / Lower Chest": 48.0,
     "Lats": 48.0,
     "Upper / Mid Back": 48.0,
     "Lower Back": 48.0,
