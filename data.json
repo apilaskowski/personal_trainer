@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-02 10:05 UTC",
-  "generated_at_iso": "2027-01-02T10:05:46.563794+00:00",
+  "generated_at": "2027-01-02 10:12 UTC",
+  "generated_at_iso": "2027-01-02T10:12:24.014568+00:00",
   "primary_window_days": 7,
   "windows_days": [
     7,
@@ -10,9 +10,11 @@
   "today_recommendation": {
     "focus_muscles": [
       "Lower Back",
+      "Rear Delts",
+      "Side Delts",
       "Mid / Lower Chest"
     ],
-    "headline": "Today's Focus: Lower Back, Mid / Lower Chest",
+    "headline": "Today's Focus: Lower Back, Rear Delts, Side Delts, Mid / Lower Chest",
     "summary": "These muscles have had full required rest and are currently highest priority for your rolling 7-day volume goals."
   },
   "muscles": [
@@ -27,7 +29,7 @@
       },
       "sets_7d": 0,
       "last_trained": "2026-12-21T19:31:09+00:00",
-      "hours_since_last": 278.6,
+      "hours_since_last": 278.7,
       "recovery_status": "fresh",
       "recovery_percent": 100,
       "rest_label": "11.6d ago (278h)",
@@ -36,6 +38,44 @@
       "quota_done": false,
       "volume_tier": "priority",
       "recent_exercises": []
+    },
+    {
+      "name": "Rear Delts",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 3,
+        "6": 3,
+        "5": 3
+      },
+      "sets_7d": 3,
+      "last_trained": "2026-12-30T15:04:59+00:00",
+      "hours_since_last": 67.1,
+      "recovery_status": "fresh",
+      "recovery_percent": 100,
+      "rest_label": "2.8d ago (67h)",
+      "progress_7d": 50,
+      "deficit_7d": 3,
+      "quota_done": false,
+      "volume_tier": "priority",
+      "recent_exercises": [
+        {
+          "exercise_title": "Rear Delt Reverse Fly (Machine)",
+          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
+          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
+          "start_time": "2026-12-30T15:04:59+00:00",
+          "date": "2026-12-30 15:04",
+          "hours_ago": 67.1,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        }
+      ]
     },
     {
       "name": "Mid / Lower Chest",
@@ -48,7 +88,7 @@
       },
       "sets_7d": 9,
       "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 67.0,
+      "hours_since_last": 67.1,
       "recovery_status": "fresh",
       "recovery_percent": 100,
       "rest_label": "2.8d ago (67h)",
@@ -63,7 +103,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -79,7 +119,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -95,13 +135,65 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
           "role": "primary",
           "working_sets": 3,
           "credited_sets": 3
+        }
+      ]
+    },
+    {
+      "name": "Side Delts",
+      "weekly_target": 6,
+      "recovery_threshold_hours": 24.0,
+      "sets_by_days": {
+        "7": 5,
+        "6": 3,
+        "5": 3
+      },
+      "sets_7d": 5,
+      "last_trained": "2026-12-28T14:41:07+00:00",
+      "hours_since_last": 115.5,
+      "recovery_status": "fresh",
+      "recovery_percent": 100,
+      "rest_label": "4.8d ago (115h)",
+      "progress_7d": 83,
+      "deficit_7d": 1,
+      "quota_done": false,
+      "volume_tier": "nearly_done",
+      "recent_exercises": [
+        {
+          "exercise_title": "Lateral Raise (Dumbbell)",
+          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
+          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
+          "start_time": "2026-12-28T14:41:07+00:00",
+          "date": "2026-12-28 14:41",
+          "hours_ago": 115.5,
+          "windows_days": [
+            7,
+            6,
+            5
+          ],
+          "role": "primary",
+          "working_sets": 3,
+          "credited_sets": 3
+        },
+        {
+          "exercise_title": "Delts Machine",
+          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
+          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
+          "start_time": "2026-12-26T10:25:13+00:00",
+          "date": "2026-12-26 10:25",
+          "hours_ago": 167.8,
+          "windows_days": [
+            7
+          ],
+          "role": "primary",
+          "working_sets": 2,
+          "credited_sets": 2
         }
       ]
     },
@@ -116,7 +208,7 @@
       },
       "sets_7d": 6,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 28,
       "rest_label": "20h ago (Resting)",
@@ -131,7 +223,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -147,7 +239,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -163,7 +255,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -184,7 +276,7 @@
       },
       "sets_7d": 7,
       "last_trained": "2026-12-30T15:04:59+00:00",
-      "hours_since_last": 67.0,
+      "hours_since_last": 67.1,
       "recovery_status": "fresh",
       "recovery_percent": 100,
       "rest_label": "2.8d ago (67h)",
@@ -199,7 +291,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -215,7 +307,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -231,7 +323,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -252,9 +344,9 @@
       },
       "sets_7d": 10.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "recovering",
-      "recovery_percent": 84,
+      "recovery_percent": 85,
       "rest_label": "20h ago (Recovering)",
       "progress_7d": 117,
       "deficit_7d": 0,
@@ -267,7 +359,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -283,7 +375,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -299,7 +391,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -313,7 +405,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -334,7 +426,7 @@
       },
       "sets_7d": 12,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "recovering",
       "recovery_percent": 56,
       "rest_label": "20h ago (Recovering)",
@@ -349,7 +441,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -365,7 +457,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -381,7 +473,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -397,7 +489,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -411,7 +503,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -425,7 +517,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -436,21 +528,21 @@
       ]
     },
     {
-      "name": "Shoulders",
-      "weekly_target": 16,
+      "name": "Front Delts",
+      "weekly_target": 6,
       "recovery_threshold_hours": 24.0,
       "sets_by_days": {
-        "7": 17.5,
-        "6": 14,
-        "5": 14
+        "7": 9.5,
+        "6": 8,
+        "5": 8
       },
-      "sets_7d": 17.5,
+      "sets_7d": 9.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "recovering",
-      "recovery_percent": 84,
+      "recovery_percent": 85,
       "rest_label": "20h ago (Recovering)",
-      "progress_7d": 109,
+      "progress_7d": 158,
       "deficit_7d": 0,
       "quota_done": true,
       "volume_tier": "done",
@@ -461,7 +553,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -472,28 +564,12 @@
           "credited_sets": 1.5
         },
         {
-          "exercise_title": "Rear Delt Reverse Fly (Machine)",
-          "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
-          "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
-          "start_time": "2026-12-30T15:04:59+00:00",
-          "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
           "exercise_title": "Plate Front Raise",
           "workout_id": "8cf6fe5d-d440-4107-adee-1371303e44be",
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -509,7 +585,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -525,7 +601,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -536,42 +612,12 @@
           "credited_sets": 1.5
         },
         {
-          "exercise_title": "Lateral Raise (Dumbbell)",
-          "workout_id": "0ddf179d-f18a-4c62-a12f-073c41bb1e8d",
-          "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
-          "start_time": "2026-12-28T14:41:07+00:00",
-          "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
-          "windows_days": [
-            7,
-            6,
-            5
-          ],
-          "role": "primary",
-          "working_sets": 3,
-          "credited_sets": 3
-        },
-        {
-          "exercise_title": "Delts Machine",
-          "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
-          "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
-          "start_time": "2026-12-26T10:25:13+00:00",
-          "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
-          "windows_days": [
-            7
-          ],
-          "role": "primary",
-          "working_sets": 2,
-          "credited_sets": 2
-        },
-        {
           "exercise_title": "Bench Press (Barbell)",
           "workout_id": "8c3e9c91-1059-4fc6-80b9-5aee2f11ce62",
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -592,7 +638,7 @@
       },
       "sets_7d": 4.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -607,7 +653,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -623,7 +669,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -644,7 +690,7 @@
       },
       "sets_7d": 6,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -659,7 +705,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -675,7 +721,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -698,7 +744,7 @@
       },
       "sets_7d": 6,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -713,7 +759,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -729,7 +775,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -750,7 +796,7 @@
       },
       "sets_7d": 4.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -765,7 +811,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -781,7 +827,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -804,7 +850,7 @@
       },
       "sets_7d": 12,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -819,7 +865,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -835,7 +881,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -851,7 +897,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -867,7 +913,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -881,7 +927,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -902,7 +948,7 @@
       },
       "sets_7d": 9.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 28,
       "rest_label": "20h ago (Resting)",
@@ -917,7 +963,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -933,7 +979,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -949,7 +995,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -965,7 +1011,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -986,7 +1032,7 @@
       },
       "sets_7d": 14.5,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -1001,7 +1047,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -1017,7 +1063,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -1033,7 +1079,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -1049,7 +1095,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -1065,7 +1111,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -1081,7 +1127,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -1095,7 +1141,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -1116,7 +1162,7 @@
       },
       "sets_7d": 12,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -1131,7 +1177,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -1147,7 +1193,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -1163,7 +1209,7 @@
           "workout_title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-30T15:04:59+00:00",
           "date": "2026-12-30 15:04",
-          "hours_ago": 67.0,
+          "hours_ago": 67.1,
           "windows_days": [
             7,
             6,
@@ -1179,7 +1225,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -1195,7 +1241,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -1209,7 +1255,7 @@
           "workout_title": "FBW: Christmas \ud83c\udf85 Posnania",
           "start_time": "2026-12-26T10:25:13+00:00",
           "date": "2026-12-26 10:25",
-          "hours_ago": 167.7,
+          "hours_ago": 167.8,
           "windows_days": [
             7
           ],
@@ -1230,7 +1276,7 @@
       },
       "sets_7d": 7,
       "last_trained": "2027-01-01T13:54:43+00:00",
-      "hours_since_last": 20.2,
+      "hours_since_last": 20.3,
       "recovery_status": "resting",
       "recovery_percent": 42,
       "rest_label": "20h ago (Resting)",
@@ -1245,7 +1291,7 @@
           "workout_title": "Misc: New Year \ud83e\udd73 Alone",
           "start_time": "2027-01-01T13:54:43+00:00",
           "date": "2027-01-01 13:54",
-          "hours_ago": 20.2,
+          "hours_ago": 20.3,
           "windows_days": [
             7,
             6,
@@ -1261,7 +1307,7 @@
           "workout_title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
           "start_time": "2026-12-28T14:41:07+00:00",
           "date": "2026-12-28 14:41",
-          "hours_ago": 115.4,
+          "hours_ago": 115.5,
           "windows_days": [
             7,
             6,
@@ -1280,19 +1326,19 @@
       "title": "Misc: New Year \ud83e\udd73 Alone",
       "start_time": "2027-01-01T13:54:43+00:00",
       "date": "2027-01-01 13:54",
-      "hours_ago": 20.2,
+      "hours_ago": 20.3,
       "total_sets": 21,
       "muscles": [
         "Abs",
         "Biceps",
         "Calves",
+        "Front Delts",
         "Glutes",
         "Hamstrings",
         "Hip Abductors",
         "Hip Adductors",
         "Lats",
         "Quads",
-        "Shoulders",
         "Triceps",
         "Upper / Mid Back",
         "Upper Chest"
@@ -1303,11 +1349,12 @@
       "title": "FBW: Last this year \ud83c\udf86 W&M\ud83c\uddf2\ud83c\uddf9",
       "start_time": "2026-12-30T15:04:59+00:00",
       "date": "2026-12-30 15:04",
-      "hours_ago": 67.0,
+      "hours_ago": 67.1,
       "total_sets": 25,
       "muscles": [
         "Abs",
         "Biceps",
+        "Front Delts",
         "Glutes",
         "Hamstrings",
         "Hip Adductors",
@@ -1315,7 +1362,7 @@
         "Mid / Lower Chest",
         "Obliques",
         "Quads",
-        "Shoulders",
+        "Rear Delts",
         "Triceps",
         "Upper / Mid Back"
       ]
@@ -1325,15 +1372,16 @@
       "title": "FBW: Wife&Michal \ud83c\uddf2\ud83c\uddf9",
       "start_time": "2026-12-28T14:41:07+00:00",
       "date": "2026-12-28 14:41",
-      "hours_ago": 115.4,
+      "hours_ago": 115.5,
       "total_sets": 22,
       "muscles": [
         "Biceps",
+        "Front Delts",
         "Lats",
         "Mid / Lower Chest",
         "Obliques",
         "Quads",
-        "Shoulders",
+        "Side Delts",
         "Triceps",
         "Upper / Mid Back",
         "Upper Chest"
@@ -1344,19 +1392,20 @@
       "title": "FBW: Christmas \ud83c\udf85 Posnania",
       "start_time": "2026-12-26T10:25:13+00:00",
       "date": "2026-12-26 10:25",
-      "hours_ago": 167.7,
+      "hours_ago": 167.8,
       "total_sets": 33,
       "muscles": [
         "Abs",
         "Biceps",
         "Calves",
+        "Front Delts",
         "Hamstrings",
         "Hip Abductors",
         "Lats",
         "Mid / Lower Chest",
         "Obliques",
         "Quads",
-        "Shoulders",
+        "Side Delts",
         "Triceps",
         "Upper / Mid Back"
       ]
@@ -1366,17 +1415,18 @@
       "title": "FBW: M&Wife!!! \ud83c\uddf2\ud83c\uddf9",
       "start_time": "2026-12-21T19:31:09+00:00",
       "date": "2026-12-21 19:31",
-      "hours_ago": 278.6,
+      "hours_ago": 278.7,
       "total_sets": 24,
       "muscles": [
         "Biceps",
+        "Front Delts",
         "Glutes",
         "Hamstrings",
         "Hip Adductors",
         "Lats",
         "Lower Back",
         "Mid / Lower Chest",
-        "Shoulders",
+        "Side Delts",
         "Triceps",
         "Upper / Mid Back"
       ]
@@ -1386,18 +1436,20 @@
       "title": "FBW: Alone Posnania",
       "start_time": "2026-12-20T09:46:26+00:00",
       "date": "2026-12-20 09:46",
-      "hours_ago": 312.3,
+      "hours_ago": 312.4,
       "total_sets": 35,
       "muscles": [
         "Abs",
         "Biceps",
+        "Front Delts",
         "Glutes",
         "Hamstrings",
         "Hip Adductors",
         "Lats",
         "Mid / Lower Chest",
         "Quads",
-        "Shoulders",
+        "Rear Delts",
+        "Side Delts",
         "Triceps",
         "Upper / Mid Back"
       ]
