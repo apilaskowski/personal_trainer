@@ -46,10 +46,10 @@ flowchart TD
     * 🟢 **Fresh** ($\text{hours} \ge \text{threshold}$): Biologically 100% recovered.
     * 🟡 **Recovering** ($\text{threshold}/2 \le \text{hours} < \text{threshold}$): Intermediate recovery in progress.
     * 🔴 **Resting** ($\text{hours} < \text{threshold}/2$): Recently trained; muscle soreness / rest window active.
-  * **Axis 2 — Weekly Volume Progress (Hatch `///` + Shade & Dedicated Volume Bar)**:
-    * **Priority (`< 70%` of weekly target)**: Renders in **Deep Green** (`#16a34a`) when Fresh so high-need targets stand out immediately.
-    * **Nearly Done (`70% – 99%` of weekly target)**: Renders in **Soft Mint** (`#86efac`) when Fresh.
-    * **Goal Met (`100%+`, `deficit = 0`)**: Overlaid with a **diagonal white stripe hatch (`///`)** over *any* soreness color on the Body Map ("crossed off for the week", even right after a session when the muscle is still 🔴 Resting), paired with a dedicated Blue $\rightarrow$ Emerald volume progress bar on cards.
+  * **Axis 2 — Weekly Volume Progress (Unified `///` Hatch + `70%` Shade Across Body Map & Progress Bars)**:
+    * **Priority (`< 70%` of weekly target)**: Renders in **Deep Green** (`#16a34a`) when Fresh on both the Body Map and progress bars so high-need targets stand out immediately.
+    * **Nearly Done (`70% – 99%` of weekly target)**: Crosses the `70%` milestone tick on progress bars and shifts to **Soft Mint** (`#86efac`) when Fresh.
+    * **Goal Met (`100%+`, `deficit = 0`)**: Overlaid with a **diagonal white stripe hatch (`///`)** over *any* soreness color on both the Body Map and progress bars ("crossed off for the week", even right after a session when the muscle is still 🔴 Resting), while completed cards step back onto a calm neutral slate surface.
 * *Example scenario*: Smashing `10/10` Mid / Lower Chest sets puts Mid / Lower Chest into 🔴 **Resting + `///` Goal Met** (sore right now, weekly target crossed off), while untrained Upper Chest (`0/6`) and Glutes (`0/6`) glow solid 🟢 **Fresh (Deep Green)**.
 
 ### 2. Primary & Secondary Muscle Set Weighting
@@ -61,7 +61,7 @@ flowchart TD
 ### 3. Configurable Rolling Volume Windows (`7d`, `6d`, `5d`)
 * Instead of resetting on arbitrary calendar Mondays, volume is evaluated in a day-indexed lookup table (`sets_by_days`, configured via `TRACKED_WINDOWS_DAYS = [7, 6, 5]` in `src/config.py`):
   * **Primary `7d` Window**: Drives hero priority recommendations, primary deficits, and full recovery cards.
-  * **Secondary `6d` & `5d` Windows**: Displayed as compact cards with per-window biological soreness badges (`Fresh`, `Recovering`, `Resting`), slim Blue $\rightarrow$ Emerald volume progress bars (`✓` when goal met), and dynamic priority re-sorting so you can immediately spot which muscles drop back into deficit over the next 24–48 hours.
+  * **Secondary `6d` & `5d` Windows**: Displayed as compact cards with per-window biological soreness badges (`Fresh`, `Recovering`, `Resting`), slim soreness-matched progress bars (`///` hatched + `✓` when goal met), and dynamic priority re-sorting so you can immediately spot which muscles drop back into deficit over the next 24–48 hours.
 * **Volume Deficit**:
   $$\text{Deficit} = \max(0, \text{Weekly Target Sets} - \text{Completed Sets in Last 7 Days})$$
 

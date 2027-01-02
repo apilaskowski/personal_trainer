@@ -20,14 +20,14 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             return f.read()
 
     def test_two_axis_soreness_and_volume_palette_in_css(self):
-        """Verifies style.css decouples biological soreness hues from volume progress & hatch styles."""
+        """Verifies style.css unifies Body Map soreness hues, 70% mint shift, and /// hatch with progress bars."""
         css = self._read_public_file("style.css")
 
         self.assertEqual(css.count("{"), css.count("}"), "Unbalanced CSS braces in style.css")
 
         vars_found = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", css))
 
-        # Axis 1: Soreness fills (Fresh priority vs Fresh 70%+ nearly done vs Recovering vs Resting)
+        # Axis 1: Soreness fills shared 1:1 between Body Map and Progress Bars
         self.assertEqual(vars_found.get("--fresh-priority-fill"), "#16a34a")
         self.assertEqual(vars_found.get("--fresh-nearly-fill"), "#86efac")
         self.assertEqual(vars_found.get("--fresh-done-fill"), "#34d399")
@@ -35,31 +35,44 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertEqual(vars_found.get("--resting-fill"), "#ef4444")
         self.assertNotEqual(vars_found.get("--fresh-priority-fill"), vars_found.get("--fresh-nearly-fill"))
 
-        # Axis 2: Dedicated non-soreness volume bar & quota completion palette
-        self.assertEqual(vars_found.get("--volume-fill"), "#3b82f6")
-        self.assertEqual(vars_found.get("--quota-done-fill"), "#10b981")
+        # Axis 2: Neutral track, 70% tick, and neutral slate completed card surface (no orphan blue or green clash)
+        self.assertEqual(vars_found.get("--progress-track-bg"), "#e2e8f0")
+        self.assertEqual(vars_found.get("--quota-done-surface"), "#f8fafc")
+        self.assertEqual(vars_found.get("--quota-done-bg"), "#f1f5f9")
+        self.assertEqual(vars_found.get("--quota-done-text"), "#334155")
+        self.assertEqual(vars_found.get("--quota-done-border"), "#cbd5e1")
+        self.assertNotIn("--volume-fill", vars_found)
+        self.assertNotIn("--quota-done-fill", vars_found)
 
-        # Required two-axis card, badge, hatch, and compact rules exist
+        # Required unified card, badge, 70% tick, soreness bar, hatch, and compact rules exist
         for selector in (
             ".muscle-card.quota-done",
             ".muscle-card.quota-done .sets-count-val",
             ".muscle-card.quota-done .sets-done",
             ".muscle-card-compact-progress",
+            ".progress-bar-bg::after",
             ".progress-bar-bg.progress-bar-compact",
             ".badge-status.fresh",
             ".badge-status.recovering",
             ".badge-status.resting",
             ".badge-quota",
             ".progress-bar-fill",
+            ".progress-bar-fill.has-progress",
+            ".progress-bar-fill.soreness-fresh.tier-priority",
+            ".progress-bar-fill.soreness-fresh.tier-nearly_done",
+            ".progress-bar-fill.soreness-fresh.tier-done",
+            ".progress-bar-fill.soreness-recovering",
+            ".progress-bar-fill.soreness-resting",
             ".progress-bar-fill.quota-done",
             ".body-muscle-hatch",
             ".legend-swatch.quota-hatched",
         ):
             self.assertIn(selector, css)
 
-        # Progress bars never turn soreness red/amber
-        self.assertNotIn(".progress-bar-fill.resting", css)
-        self.assertNotIn(".progress-bar-fill.recovering", css)
+        # 70% milestone tick and diagonal hatch geometry on progress bars
+        self.assertIn("left: 70%;", css)
+        done_bar_block = css[css.index(".progress-bar-fill.quota-done"):]
+        self.assertIn("repeating-linear-gradient(", done_bar_block[:220])
 
         # Ensure compact bar rule cannot be overridden by base .progress-bar-bg source order
         self.assertGreater(
@@ -74,10 +87,15 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertIn("function evaluateMuscleForWindow(", js)
         self.assertIn("function sortEvaluatedMuscles(", js)
         self.assertIn("function getSetsForWindow(", js)
+        self.assertIn("function buildProgressFillClass(", js)
+        self.assertIn("function formatProgressLabels(", js)
         self.assertIn("NEARLY_DONE_PROGRESS_RATIO", js)
         self.assertIn("quotaDone", js)
         self.assertIn("volumeTier", js)
+        self.assertIn("extraSets", js)
         self.assertIn("recoveryStatus", js)
+        self.assertIn("has-progress", js)
+        self.assertIn("left${pctSuffix}", js)
         self.assertIn("muscle-card-compact-progress", js)
         self.assertIn("progress-bar-compact", js)
         self.assertIn("badge-status ${recoveryStatus}", js)

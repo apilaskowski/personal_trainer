@@ -726,6 +726,45 @@ function formatSorenessLabel(recoveryStatus) {
   return "Fresh";
 }
 
+function buildProgressFillClass(recoveryStatus, volumeTier, quotaDone, sets) {
+  const soreness = recoveryStatus || "fresh";
+  const tier = volumeTier || (quotaDone ? "done" : "priority");
+  const hasProgress = Number(sets) > 0 ? " has-progress" : "";
+  const done = quotaDone ? " quota-done" : "";
+  return `progress-bar-fill soreness-${soreness} tier-${tier}${hasProgress}${done}`;
+}
+
+function formatProgressLabels(entry, includePercent = false) {
+  const {
+    sets,
+    target,
+    deficit,
+    extraSets = 0,
+    rawPct = entry.pct,
+    quotaDone
+  } = entry;
+  const setsPrefix = quotaDone ? "✓ " : "";
+  const setsDoneLabel = `${setsPrefix}${escapeHtml(sets)} / ${escapeHtml(target)} sets`;
+
+  let targetStatusLabel;
+  if (quotaDone) {
+    const extraPart = extraSets > 0 ? `+${escapeHtml(extraSets)}` : "";
+    const pctPart = includePercent ? `${escapeHtml(rawPct)}%` : "";
+    if (extraPart && pctPart) {
+      targetStatusLabel = `Goal Met (${extraPart} · ${pctPart})`;
+    } else if (extraPart || pctPart) {
+      targetStatusLabel = `Goal Met (${extraPart || pctPart})`;
+    } else {
+      targetStatusLabel = "Goal Met";
+    }
+  } else {
+    const pctSuffix = includePercent ? ` (${escapeHtml(rawPct)}%)` : "";
+    targetStatusLabel = `${escapeHtml(deficit)} left${pctSuffix}`;
+  }
+
+  return { setsDoneLabel, targetStatusLabel };
+}
+
 function evaluateMuscleForWindow(
   muscle,
   selectedDays,
@@ -737,6 +776,7 @@ function evaluateMuscleForWindow(
   const rawTarget = Number(muscle && muscle.weekly_target);
   const target = Number.isFinite(rawTarget) && rawTarget >= 0 ? rawTarget : 0;
   const deficit = sets >= target ? 0 : Math.max(0, Math.round((target - sets) * 10) / 10);
+  const extraSets = sets > target ? Math.max(0, Math.round((sets - target) * 10) / 10) : 0;
   const rawPct = target > 0 ? Math.round((sets / target) * 100) : 100;
   const pct = Math.max(0, Math.min(100, rawPct));
 
@@ -782,6 +822,8 @@ function evaluateMuscleForWindow(
     sets,
     target,
     deficit,
+    extraSets,
+    rawPct,
     pct,
     hoursSinceLast,
     recoveryStatus,
@@ -921,7 +963,7 @@ function closeMuscleModal() {
 function renderMuscleModal() {
   if (!activeModalMuscle || !latestEvaluatedMap.has(activeModalMuscle)) return;
   const entry = latestEvaluatedMap.get(activeModalMuscle);
-  const { muscle: m, sets, target, pct, hoursSinceLast, recoveryStatus, quotaDone } = entry;
+  const { muscle: m, sets, pct, hoursSinceLast, recoveryStatus, quotaDone, volumeTier } = entry;
   const primaryDays = getPrimaryWindowDays();
   const selectedDays = currentWindow || primaryDays;
   const isPrimary = selectedDays === primaryDays;
@@ -954,20 +996,19 @@ function renderMuscleModal() {
   );
   metaEl.textContent = `Last hit: ${restLabel} • ${threshold}h recovery window`;
 
-  const setsDoneLabel = `${quotaDone ? "✓ " : ""}${escapeHtml(sets)} sets`;
-  const goalLabel = quotaDone
-    ? `Goal Met: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`
-    : `Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`;
+  const { setsDoneLabel, targetStatusLabel } = formatProgressLabels(entry, true);
+  const modalFillClass = buildProgressFillClass(recoveryStatus, volumeTier, quotaDone, sets);
+  const modalTrackClass = `progress-bar-bg${quotaDone ? " quota-done" : ""}`;
 
-  progressEl.className = `modal-progress soreness-${recoveryStatus}${quotaDone ? " quota-done" : ""}`;
+  progressEl.className = `modal-progress soreness-${recoveryStatus} tier-${volumeTier}${quotaDone ? " quota-done" : ""}`;
   progressEl.innerHTML = `
     <div class="progress-container">
       <div class="progress-label-row">
         <span class="sets-done">${setsDoneLabel}</span>
-        <span class="sets-target">${goalLabel}</span>
+        <span class="sets-target">${targetStatusLabel}</span>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill${quotaDone ? " quota-done" : ""}" style="width: ${pct}%"></div>
+      <div class="${modalTrackClass}">
+        <div class="${modalFillClass}" style="width: ${pct}%"></div>
       </div>
     </div>
   `;
@@ -1056,7 +1097,8 @@ function renderMuscles(nowMs = null, elapsedHours = null) {
     renderMuscleModal();
   }
 
-  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, hoursSinceLast, recoveryStatus, quotaDone, volumeTier }) => {
+  evaluatedMuscles.forEach(entry => {
+    const { muscle: m, sets, target, pct, hoursSinceLast, recoveryStatus, quotaDone, volumeTier } = entry;
     const badgeLabel = formatSorenessLabel(recoveryStatus);
     const restLabel = formatRestLabelForWindow(
       m,
@@ -1067,10 +1109,9 @@ function renderMuscles(nowMs = null, elapsedHours = null) {
       effectiveElapsed
     );
     const setsPrefix = quotaDone ? "✓ " : "";
-    const goalText = quotaDone
-      ? `Goal Met: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`
-      : `Goal: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`;
-    const fillClass = `progress-bar-fill${quotaDone ? " quota-done" : ""}`;
+    const { setsDoneLabel, targetStatusLabel } = formatProgressLabels(entry, false);
+    const fillClass = buildProgressFillClass(recoveryStatus, volumeTier, quotaDone, sets);
+    const trackDoneClass = quotaDone ? " quota-done" : "";
     const cardStateClasses = `soreness-${recoveryStatus} tier-${volumeTier}${quotaDone ? " quota-done" : ""}`;
 
     const card = document.createElement("div");
@@ -1088,10 +1129,10 @@ function renderMuscles(nowMs = null, elapsedHours = null) {
         <div class="muscle-rest-info">Last hit: ${escapeHtml(restLabel)}</div>
         <div class="progress-container">
           <div class="progress-label-row">
-            <span class="sets-done">${setsPrefix}${escapeHtml(sets)} sets</span>
-            <span class="sets-target">${goalText}</span>
+            <span class="sets-done">${setsDoneLabel}</span>
+            <span class="sets-target">${targetStatusLabel}</span>
           </div>
-          <div class="progress-bar-bg">
+          <div class="progress-bar-bg${trackDoneClass}">
             <div class="${fillClass}" style="width: ${pct}%"></div>
           </div>
         </div>
@@ -1104,7 +1145,7 @@ function renderMuscles(nowMs = null, elapsedHours = null) {
           <span class="badge-status ${recoveryStatus}">${badgeLabel}</span>
         </div>
         <div class="muscle-card-compact-progress">
-          <div class="progress-bar-bg progress-bar-compact">
+          <div class="progress-bar-bg progress-bar-compact${trackDoneClass}">
             <div class="${fillClass}" style="width: ${pct}%"></div>
           </div>
           <span class="muscle-sets-numeric">
