@@ -5,10 +5,13 @@ and muscle group normalization directly from Hevy's official database.
 """
 
 import os
+import re
 import json
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
+
+from src.config import EXERCISE_MUSCLE_OVERRIDES
 
 HEVY_API_BASE = "https://api.hevyapp.com/v1"
 _CACHE_FILE = os.path.join(os.path.dirname(__file__), "hevy_templates_cache.json")
@@ -23,7 +26,7 @@ HEVY_MUSCLE_NORMALIZATION = {
     "chest": "Chest",
     "lats": "Lats",
     "upper_back": "Upper / Mid Back",
-    "lower_back": "Upper / Mid Back",
+    "lower_back": "Lower Back",
     "traps": "Upper / Mid Back",
     "trapezius": "Upper / Mid Back",
     "shoulders": "Shoulders",
@@ -33,11 +36,64 @@ HEVY_MUSCLE_NORMALIZATION = {
     "forearms": "Biceps",
     "adductors": "Hip Adductors",
     "abductors": "Hip Abductors",
-    "abdominals": "Abs / Core",
-    "abs": "Abs / Core",
-    "core": "Abs / Core",
-    "obliques": "Abs / Core"
+    "abdominals": "Abs",
+    "abs": "Abs",
+    "core": "Abs",
+    "obliques": "Obliques"
 }
+
+_OBLIQUE_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"obliques?|"
+    r"twists?|"
+    r"side\s+(?:bends?|planks?|crunche?s?|bridges?|jackknives?|raises?)|"
+    r"heel\s+(?:taps?|touche?s?|touchers?)|"
+    r"wood\s*chops?|woodchoppers?|"
+    r"torso\s+rotations?|rotary\s+torso|"
+    r"pallof|"
+    r"windshield\s+wipers?|wipers?"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _is_oblique_exercise(exercise_title: str) -> bool:
+    """Determines whether an abdominal exercise primarily targets the obliques."""
+    if not exercise_title:
+        return False
+    title_lower = exercise_title.lower().strip()
+    if "[abs]" in title_lower:
+        return False
+    if "[oblique" in title_lower:
+        return True
+    return bool(_OBLIQUE_TITLE_PATTERN.search(title_lower))
+
+
+def refine_exercise_muscle_weights(
+    exercise_title: str,
+    base_weights: dict[str, float],
+    overrides: dict[str, dict[str, float]] | None = None,
+) -> dict[str, float]:
+    """
+    Refines coarse Hevy muscle weights into granular sub-muscle targets using
+    configured title overrides and deterministic exercise title rules.
+    """
+    title_norm = (exercise_title or "").lower().strip()
+    override_map = EXERCISE_MUSCLE_OVERRIDES if overrides is None else overrides
+    if title_norm and title_norm in override_map:
+        return dict(override_map[title_norm])
+
+    if not base_weights:
+        return {}
+
+    refined: dict[str, float] = {}
+    for muscle, weight in base_weights.items():
+        target = muscle
+        if muscle == "Abs" and _is_oblique_exercise(title_norm):
+            target = "Obliques"
+        refined[target] = max(refined.get(target, 0.0), weight)
+
+    return refined
 
 def normalize_hevy_muscle(muscle_name: str) -> str:
     """Normalizes a raw muscle string from Hevy to a standard group name."""
@@ -133,22 +189,29 @@ def resolve_exercise_muscles(exercise_title: str, template_id: str = None, api_k
     """
     global _CACHED_TEMPLATES
 
+    title_lower = (exercise_title or "").lower().strip()
+    if title_lower and title_lower in EXERCISE_MUSCLE_OVERRIDES:
+        return dict(EXERCISE_MUSCLE_OVERRIDES[title_lower])
+
     # Check in-memory cache by template_id
     if template_id and template_id in _CACHED_TEMPLATES:
-        return extract_muscle_weights(_CACHED_TEMPLATES[template_id])
+        entry = _CACHED_TEMPLATES[template_id]
+        effective_title = exercise_title or entry.get("title", "")
+        return refine_exercise_muscle_weights(effective_title, extract_muscle_weights(entry))
 
     # Live pull from Hevy API for exercises
     if template_id and api_key:
         template_data = fetch_template_from_hevy(template_id, api_key)
         _CACHED_TEMPLATES[template_id] = template_data
         if template_data:
-            return extract_muscle_weights(template_data)
+            effective_title = exercise_title or template_data.get("title", "")
+            return refine_exercise_muscle_weights(effective_title, extract_muscle_weights(template_data))
 
     # Match against cached titles as a fallback
-    title_lower = (exercise_title or "").lower().strip()
     for cached_id, t_info in _CACHED_TEMPLATES.items():
         if t_info.get("title", "").lower().strip() == title_lower:
-            return extract_muscle_weights(t_info)
+            effective_title = exercise_title or t_info.get("title", "")
+            return refine_exercise_muscle_weights(effective_title, extract_muscle_weights(t_info))
 
     return {}
 

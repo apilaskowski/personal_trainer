@@ -129,6 +129,10 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
             configured,
             f"Mismatch between SVG body map muscles {all_mapped} and config {configured}",
         )
+        self.assertIn("Abs", front_muscles)
+        self.assertIn("Obliques", front_muscles)
+        self.assertIn("Upper / Mid Back", back_muscles)
+        self.assertIn("Lower Back", back_muscles)
 
         # Front/Back toggle, two-axis legend, and modal quota badge exist in index.html
         self.assertIn('id="body-view-toggles"', html)

@@ -3,13 +3,18 @@ from unittest.mock import patch, MagicMock
 import urllib.error
 import json
 import io
-from src.config import DEFAULT_WEEKLY_GOALS, DEFAULT_RECOVERY_THRESHOLDS, RECOVERY_THRESHOLD_HOURS
+from src.config import (
+    DEFAULT_WEEKLY_GOALS,
+    DEFAULT_RECOVERY_THRESHOLDS,
+    RECOVERY_THRESHOLD_HOURS,
+)
 from src.hevy_client import (
     get_workouts,
     normalize_hevy_muscle,
+    refine_exercise_muscle_weights,
     resolve_exercise_muscles,
     load_templates_cache,
-    fetch_template_from_hevy
+    fetch_template_from_hevy,
 )
 from tests.mock_data import generate_mock_workouts
 
@@ -18,19 +23,25 @@ class TestConfig(unittest.TestCase):
         self.assertIn("Chest", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Lats", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Upper / Mid Back", DEFAULT_WEEKLY_GOALS)
+        self.assertIn("Lower Back", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Quads", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Hamstrings", DEFAULT_WEEKLY_GOALS)
+        self.assertNotIn("Abs / Core", DEFAULT_WEEKLY_GOALS)
+        self.assertEqual(DEFAULT_WEEKLY_GOALS["Lower Back"], 4)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Quads"], 8)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Biceps"], 12)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Chest"], 16)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Triceps"], 12)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Shoulders"], 16)
-        self.assertEqual(DEFAULT_WEEKLY_GOALS["Abs / Core"], 15)
+        self.assertEqual(DEFAULT_WEEKLY_GOALS["Abs"], 9)
+        self.assertEqual(DEFAULT_WEEKLY_GOALS["Obliques"], 6)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Calves"], 3)
+        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Lower Back"], 48.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Quads"], 72.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Hamstrings"], 72.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Biceps"], 36.0)
-        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Abs / Core"], 24.0)
+        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Abs"], 24.0)
+        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Obliques"], 24.0)
         self.assertEqual(RECOVERY_THRESHOLD_HOURS, 48.0)
 
 class TestHevyClientAndTemplates(unittest.TestCase):
@@ -40,9 +51,13 @@ class TestHevyClientAndTemplates(unittest.TestCase):
         self.assertEqual(normalize_hevy_muscle("quads"), "Quads")
         self.assertEqual(normalize_hevy_muscle("lats"), "Lats")
         self.assertEqual(normalize_hevy_muscle("upper_back"), "Upper / Mid Back")
+        self.assertEqual(normalize_hevy_muscle("traps"), "Upper / Mid Back")
+        self.assertEqual(normalize_hevy_muscle("lower_back"), "Lower Back")
+        self.assertEqual(normalize_hevy_muscle("forearms"), "Biceps")
         self.assertEqual(normalize_hevy_muscle("adductors"), "Hip Adductors")
         self.assertEqual(normalize_hevy_muscle("abductors"), "Hip Abductors")
-        self.assertEqual(normalize_hevy_muscle("abdominals"), "Abs / Core")
+        self.assertEqual(normalize_hevy_muscle("abdominals"), "Abs")
+        self.assertEqual(normalize_hevy_muscle("obliques"), "Obliques")
         self.assertEqual(normalize_hevy_muscle("shoulders"), "Shoulders")
         self.assertIsNone(normalize_hevy_muscle("unknown_muscle"))
 
@@ -58,6 +73,66 @@ class TestHevyClientAndTemplates(unittest.TestCase):
         self.assertEqual(resolve_exercise_muscles("Wall Sit", template_id="mock-wall-sit"), {"Quads": 1.0})
         self.assertEqual(resolve_exercise_muscles("Barbell Squat", template_id="mock-squat"), {"Quads": 1.0, "Glutes": 0.5})
         self.assertEqual(resolve_exercise_muscles("Flat Bench Press", template_id="mock-bench"), {"Chest": 1.0, "Triceps": 0.5})
+        self.assertEqual(
+            resolve_exercise_muscles("Romanian Deadlift (Barbell)", template_id="mock-rdl"),
+            {"Hamstrings": 1.0, "Glutes": 0.5, "Lower Back": 0.5},
+        )
+        self.assertEqual(
+            resolve_exercise_muscles("Ab Wheel", template_id="mock-ab-wheel"),
+            {"Abs": 1.0},
+        )
+        self.assertEqual(
+            resolve_exercise_muscles("Russian Twist (Weighted)", template_id="mock-russian-twist"),
+            {"Obliques": 1.0},
+        )
+
+    def test_refine_abs_vs_obliques_and_custom_overrides(self):
+        """Verifies rectus abs vs. obliques title refinement and explicit override precedence."""
+        abs_titles = [
+            "Ab Wheel",
+            "Dragonfly",
+            "Hollow Rock",
+            "Leg Raise Parallel Bars",
+            "Sit Up Leg Straight 🏊 (str Hands)",
+            "Swissball Crunch Body",
+            "Toe Touch",
+        ]
+        for title in abs_titles:
+            self.assertEqual(
+                refine_exercise_muscle_weights(title, {"Abs": 1.0}),
+                {"Abs": 1.0},
+                f"Expected rectus Abs for '{title}'",
+            )
+
+        oblique_titles = [
+            "Heel Taps",
+            "Russian Twist (Weighted)",
+            "Side Bend (Weighted)",
+            "Side Plank",
+            "Cable Woodchopper",
+            "Oblique Crunch",
+            "Pallof Press",
+            "Custom Core Move [Obliques]",
+        ]
+        for title in oblique_titles:
+            self.assertEqual(
+                refine_exercise_muscle_weights(title, {"Abs": 1.0}),
+                {"Obliques": 1.0},
+                f"Expected Obliques for '{title}'",
+            )
+
+        # Non-abdominal exercises with "Side" in title must never turn into Obliques
+        self.assertEqual(
+            refine_exercise_muscle_weights("Side Lateral Raise", {"Shoulders": 1.0}),
+            {"Shoulders": 1.0},
+        )
+
+        # Explicit custom title override takes precedence
+        overrides = {"custom lumbar hold": {"Lower Back": 1.0}}
+        self.assertEqual(
+            refine_exercise_muscle_weights("Custom Lumbar Hold", {"Upper / Mid Back": 1.0}, overrides=overrides),
+            {"Lower Back": 1.0},
+        )
 
     def test_resolve_exercise_muscles_by_title_fallback(self):
         """When template_id is missing, falls back to matching known titles in cache."""

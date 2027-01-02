@@ -8,6 +8,7 @@ DEFAULT_WEEKLY_GOALS = {
     "Chest": 16,
     "Lats": 10,
     "Upper / Mid Back": 8,
+    "Lower Back": 4,
     "Quads": 8,
     "Hamstrings": 8,
     "Glutes": 6,
@@ -17,7 +18,8 @@ DEFAULT_WEEKLY_GOALS = {
     "Calves": 3,
     "Hip Adductors": 4,
     "Hip Abductors": 4,
-    "Abs / Core": 15
+    "Abs": 9,
+    "Obliques": 6
 }
 
 DEFAULT_RECOVERY_HOURS = 48.0
@@ -38,6 +40,7 @@ DEFAULT_RECOVERY_THRESHOLDS = {
     "Chest": 48.0,
     "Lats": 48.0,
     "Upper / Mid Back": 48.0,
+    "Lower Back": 48.0,
     "Quads": 72.0,
     "Hamstrings": 72.0,
     "Glutes": 48.0,
@@ -47,5 +50,10 @@ DEFAULT_RECOVERY_THRESHOLDS = {
     "Calves": 48.0,
     "Hip Adductors": 48.0,
     "Hip Abductors": 48.0,
-    "Abs / Core": 24.0
+    "Abs": 24.0,
+    "Obliques": 24.0
 }
+
+# Explicit title-level muscle weight overrides (normalized lowercase exercise title -> {muscle: weight})
+# for ambiguous custom exercises whose titles do not specify movement angle/plane.
+EXERCISE_MUSCLE_OVERRIDES: dict[str, dict[str, float]] = {}

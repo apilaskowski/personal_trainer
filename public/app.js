@@ -86,7 +86,7 @@ function getLiveMuscleHoursSinceLast(muscle, nowMs = latestRenderNowMs, elapsedH
 }
 
 function computeLiveRecommendation(data, evaluatedPrimaryMuscles, primaryDays, elapsedHours = 0) {
-  if (elapsedHours < 0.05 && data && data.today_recommendation) {
+  if (elapsedHours <= 0 && data && data.today_recommendation) {
     return data.today_recommendation;
   }
 
@@ -291,6 +291,13 @@ function bindVisibilityRefresh() {
       refreshFromRemoteIfUpdated().catch(() => {});
     }
   });
+
+  // Keep always-open desktop/tablet tabs advancing recovery clocks & window cutoffs live
+  setInterval(() => {
+    if (document.visibilityState === "visible" && appData) {
+      render();
+    }
+  }, 60000);
 }
 
 async function init() {
@@ -607,8 +614,11 @@ function getExercisesForWindow(muscle, selectedDays, nowMs = latestRenderNowMs, 
     if (elapsedHours <= 0 && Array.isArray(ex.windows_days)) {
       return ex.windows_days.map(Number).includes(targetDay);
     }
+    if (ex.start_time == null && ex.hours_ago == null) {
+      return true;
+    }
     const hrs = getLiveItemHoursAgo(ex, nowMs, elapsedHours);
-    return !Number.isFinite(hrs) || hrs <= cutoffHours;
+    return Number.isFinite(hrs) && hrs <= cutoffHours;
   });
 }
 
@@ -622,7 +632,7 @@ function formatRestLabelForWindow(
 ) {
   if (
     isPrimary &&
-    elapsedHours < 0.05 &&
+    elapsedHours <= 0 &&
     muscle &&
     typeof muscle.rest_label === "string" &&
     muscle.rest_label &&
