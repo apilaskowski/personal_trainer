@@ -132,6 +132,11 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertIn("Upper Chest", front_muscles)
         self.assertIn("Mid / Lower Chest", front_muscles)
         self.assertNotIn("Chest", all_mapped)
+        self.assertIn("Front Delts", front_muscles)
+        self.assertIn("Side Delts", front_muscles)
+        self.assertIn("Rear Delts", back_muscles)
+        self.assertIn("Side Delts", back_muscles)
+        self.assertNotIn("Shoulders", all_mapped)
         self.assertIn("Abs", front_muscles)
         self.assertIn("Obliques", front_muscles)
         self.assertIn("Upper / Mid Back", back_muscles)
@@ -202,12 +207,12 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         goals = {
             "Lats": 10,
             "Mid / Lower Chest": 10,
-            "Shoulders": 8,
+            "Front Delts": 8,
         }
         thresholds = {
             "Lats": 48.0,
             "Mid / Lower Chest": 48.0,
-            "Shoulders": 24.0,
+            "Front Delts": 24.0,
         }
         workouts = [
             # 6.5 days (156h) ago: 6 sets Lats, 6 sets Chest (included in 7d, ages out in 6d & 5d)
@@ -270,17 +275,17 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         # All 3 hit 7d target -> quota_done=True, while biological soreness stays truthful!
         self.assertTrue(muscles["Lats"]["quota_done"])
         self.assertTrue(muscles["Mid / Lower Chest"]["quota_done"])
-        self.assertTrue(muscles["Shoulders"]["quota_done"])
+        self.assertTrue(muscles["Front Delts"]["quota_done"])
 
         self.assertEqual(muscles["Lats"]["recovery_status"], "fresh")
         self.assertEqual(muscles["Mid / Lower Chest"]["recovery_status"], "resting")
-        self.assertEqual(muscles["Shoulders"]["recovery_status"], "recovering")
+        self.assertEqual(muscles["Front Delts"]["recovery_status"], "recovering")
 
         self.assertEqual(muscles["Lats"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
         self.assertEqual(muscles["Lats"]["hours_since_last"], 60.0)
         self.assertEqual(muscles["Mid / Lower Chest"]["sets_by_days"], {"7": 10, "6": 4, "5": 4})
         self.assertEqual(muscles["Mid / Lower Chest"]["hours_since_last"], 12.0)
-        self.assertGreaterEqual(muscles["Shoulders"]["sets_by_days"]["5"], 8)
+        self.assertGreaterEqual(muscles["Front Delts"]["sets_by_days"]["5"], 8)
 
     def test_workflow_uses_manual_dispatch_without_scheduled_cron(self):
         """Verifies sync-and-deploy.yml triggers on workflow_dispatch/push/PR without scheduled cron."""

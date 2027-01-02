@@ -40,7 +40,7 @@ flowchart TD
   * 🦵 **72 Hours**: Quads, Hamstrings
   * ⏱️ **48 Hours**: Upper Chest, Mid / Lower Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
-  * ⚡ **24 Hours**: Shoulders, Abs, Obliques
+  * ⚡ **24 Hours**: Front Delts, Side Delts, Rear Delts, Abs, Obliques
 * **Two-Axis Biological Soreness & Weekly Quota Model**:
   * **Axis 1 — Biological Soreness (Color Hue, never overwritten by quota)**:
     * 🟢 **Fresh** ($\text{hours} \ge \text{threshold}$): Biologically 100% recovered.
@@ -55,7 +55,7 @@ flowchart TD
 ### 2. Primary & Secondary Muscle Set Weighting
 * Exercises fetched from Hevy's official database are anatomically weighted:
   * **Primary Target Muscle**: Receives **1.0 set** credit.
-  * **Secondary / Synergist Muscles**: Receive **0.5 set** credit (e.g. 3 sets of Bench Press gives 3.0 Chest sets and 1.5 Triceps sets).
+  * **Secondary / Synergist Muscles**: Receive **0.5 set** credit (e.g. 3 sets of Flat Bench Press gives 3.0 Mid / Lower Chest sets, 1.5 Front Delts sets, and 1.5 Triceps sets).
 * Both primary and secondary muscle engagements update their respective recovery clocks.
 
 ### 3. Configurable Rolling Volume Windows (`7d`, `6d`, `5d`)
@@ -80,7 +80,7 @@ flowchart TD
   * Typography: Deep navy/slate (`#0f172a`).
   * Badges: Vibrant green (`#10b981`), amber (`#f59e0b`), and blue accents.
 * **Key Screen Sections**:
-  1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Chest"*).
+  1. **Top Recommendation Hero Card**: Actionable headline (e.g. *"Today's Focus: Quads, Lats, Mid / Lower Chest, Rear Delts"*).
   2. **Dynamic Window Toggle**: Quick switch across configured rolling windows (**`7d`** full status cards, plus **`6d`** and **`5d`** compact status & progress cards re-sorted per window).
   3. **Interactive Two-Axis Muscle Body Map (`Front | Back`)**: Symmetrical Front and Back SVG anatomy diagrams encoding **Soreness by color** (`Fresh` Deep Green / Soft Mint, `Recovering` Amber, `Resting` Red) and **100% Weekly Goal Met by a diagonal hatch (`///`)**; tapping any muscle opens a popup sheet showing exercises performed (name, date, and set count) with direct links to Hevy.
   4. **Muscle Readiness & Goal Grid**: Real-time clickable cards displaying last trained time, status badge, and fractional set progress.
