@@ -4,6 +4,9 @@ let currentBodyView = "front";
 let activeModalMuscle = null;
 let lastModalTriggerEl = null;
 let latestEvaluatedMap = new Map();
+let latestRenderNowMs = Date.now();
+let latestElapsedHours = 0;
+let lastRemoteCheckMs = 0;
 
 const DEFAULT_RECOVERY_THRESHOLD_HOURS = 48;
 const NEARLY_DONE_PROGRESS_RATIO = 0.70;
@@ -38,6 +41,86 @@ function formatRelativeHours(hoursAgo) {
   const hrs = Number(hoursAgo);
   if (!Number.isFinite(hrs) || hrs < 0) return "";
   return hrs < 24 ? `${Math.round(hrs)}h ago` : `${Math.round(hrs / 24)}d ago`;
+}
+
+function parseTimestampMs(value) {
+  if (!value || typeof value !== "string") return NaN;
+  const trimmed = value.trim();
+  if (!trimmed) return NaN;
+  const normalized = trimmed.endsWith(" UTC")
+    ? `${trimmed.slice(0, -4).replace(" ", "T")}Z`
+    : trimmed;
+  return Date.parse(normalized);
+}
+
+function getElapsedHoursSinceBuild(data, nowMs = Date.now()) {
+  if (!data || typeof data !== "object") return 0;
+  const isoMs = parseTimestampMs(data.generated_at_iso);
+  const buildMs = Number.isFinite(isoMs) ? isoMs : parseTimestampMs(data.generated_at);
+  if (!Number.isFinite(buildMs)) return 0;
+  return Math.max(0, (nowMs - buildMs) / 3600000);
+}
+
+function getLiveItemHoursAgo(item, nowMs = latestRenderNowMs, elapsedHours = latestElapsedHours) {
+  if (!item || typeof item !== "object") return NaN;
+  const startMs = parseTimestampMs(item.start_time);
+  if (Number.isFinite(startMs)) {
+    return Math.max(0, (nowMs - startMs) / 3600000);
+  }
+  const baseHrs = Number(item.hours_ago);
+  if (Number.isFinite(baseHrs) && baseHrs >= 0) {
+    return baseHrs + Math.max(0, elapsedHours);
+  }
+  return NaN;
+}
+
+function getLiveMuscleHoursSinceLast(muscle, nowMs = latestRenderNowMs, elapsedHours = latestElapsedHours) {
+  if (!muscle || muscle.last_trained === null) return null;
+  const trainedMs = parseTimestampMs(muscle.last_trained);
+  if (Number.isFinite(trainedMs)) {
+    return Math.max(0, Math.round(((nowMs - trainedMs) / 3600000) * 10) / 10);
+  }
+  const baseHrs = Number(muscle.hours_since_last);
+  if (!Number.isFinite(baseHrs) || baseHrs >= 999) return null;
+  return Math.round((baseHrs + Math.max(0, elapsedHours)) * 10) / 10;
+}
+
+function computeLiveRecommendation(data, evaluatedPrimaryMuscles, primaryDays, elapsedHours = 0) {
+  if (elapsedHours < 0.05 && data && data.today_recommendation) {
+    return data.today_recommendation;
+  }
+
+  const freshIncomplete = evaluatedPrimaryMuscles
+    .filter(e => e.recoveryStatus === "fresh" && !e.quotaDone && e.deficit > 0)
+    .slice()
+    .sort((a, b) => {
+      if (b.deficit !== a.deficit) return b.deficit - a.deficit;
+      return a.sets - b.sets;
+    });
+
+  const focusMuscles = freshIncomplete.slice(0, 4).map(e => e.muscle.name);
+  if (focusMuscles.length > 0) {
+    return {
+      focus_muscles: focusMuscles,
+      headline: `Today's Focus: ${focusMuscles.join(", ")}`,
+      summary: `These muscles have had full required rest and are currently highest priority for your rolling ${primaryDays}-day volume goals.`
+    };
+  }
+
+  const allDone = evaluatedPrimaryMuscles.length > 0 && evaluatedPrimaryMuscles.every(e => e.quotaDone);
+  if (allDone) {
+    return {
+      focus_muscles: [],
+      headline: "All Muscle Targets Completed! 🎉",
+      summary: "You have hit your weekly set volume for all muscle groups. Focus on rest or light active recovery."
+    };
+  }
+
+  return {
+    focus_muscles: [],
+    headline: "All Muscles Resting or Recovering",
+    summary: "You have muscles needing volume, but they are currently resting or recovering. Take today for recovery."
+  };
 }
 
 function isValidAppData(parsed) {
@@ -171,17 +254,52 @@ function bindModalEvents() {
   });
 }
 
-async function init() {
-  registerServiceWorker();
-  bindBodyViewToggles();
-  bindModalEvents();
-
-  let cachedData = readLocalCache();
+async function refreshFromRemoteIfUpdated() {
+  lastRemoteCheckMs = Date.now();
+  const remoteBuildId = await fetchRemoteBuildId();
   let cachedBuildId = null;
   try {
     cachedBuildId = localStorage.getItem(CACHE_BUILD_ID_KEY);
   } catch (_) {}
 
+  if (appData && remoteBuildId && remoteBuildId === cachedBuildId) {
+    return false;
+  }
+
+  const dataUrl = remoteBuildId
+    ? `data.json?v=${encodeURIComponent(remoteBuildId)}`
+    : `data.json?t=${Date.now()}`;
+  const res = await fetch(dataUrl, { cache: "no-store" });
+  if (!res.ok) throw new Error("Could not load data.json");
+  const freshData = await res.json();
+  appData = freshData;
+  writeLocalCache(freshData, remoteBuildId || freshData.generated_at || "");
+  render();
+  return true;
+}
+
+function bindVisibilityRefresh() {
+  if (document._boundVisibilityRefresh) return;
+  document._boundVisibilityRefresh = true;
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (appData) {
+      render();
+    }
+    if (Date.now() - lastRemoteCheckMs > 30000) {
+      refreshFromRemoteIfUpdated().catch(() => {});
+    }
+  });
+}
+
+async function init() {
+  registerServiceWorker();
+  bindBodyViewToggles();
+  bindModalEvents();
+  bindVisibilityRefresh();
+
+  let cachedData = readLocalCache();
   if (cachedData) {
     try {
       appData = cachedData;
@@ -190,26 +308,12 @@ async function init() {
       console.warn("Discarding incompatible cached data:", renderErr);
       appData = null;
       cachedData = null;
-      cachedBuildId = null;
       clearLocalCache();
     }
   }
 
   try {
-    const remoteBuildId = await fetchRemoteBuildId();
-    if (cachedData && remoteBuildId && remoteBuildId === cachedBuildId) {
-      return;
-    }
-
-    const dataUrl = remoteBuildId
-      ? `data.json?v=${encodeURIComponent(remoteBuildId)}`
-      : `data.json?t=${Date.now()}`;
-    const res = await fetch(dataUrl, { cache: "no-store" });
-    if (!res.ok) throw new Error("Could not load data.json");
-    const freshData = await res.json();
-    appData = freshData;
-    writeLocalCache(freshData, remoteBuildId || freshData.generated_at || "");
-    render();
+    await refreshFromRemoteIfUpdated();
   } catch (err) {
     console.error(err);
     if (!appData) {
@@ -232,11 +336,21 @@ function bindInteractiveActivation(el, handler) {
 function render() {
   if (!appData) return;
 
-  // 1. Last Updated
-  document.getElementById("last-updated").innerText = `Updated: ${appData.generated_at}`;
+  const nowMs = Date.now();
+  const elapsedHours = getElapsedHoursSinceBuild(appData, nowMs);
+  latestRenderNowMs = nowMs;
+  latestElapsedHours = elapsedHours;
 
-  // 2. Hero Section
-  const rec = appData.today_recommendation;
+  // 1. Last Updated (with live relative sync age when time has passed)
+  const syncAge = elapsedHours >= 0.5 ? ` (${formatRelativeHours(elapsedHours)})` : "";
+  document.getElementById("last-updated").innerText = `Last sync: ${appData.generated_at}${syncAge}`;
+
+  // 2. Hero Section (recomputed live from primary window recovery & deficits)
+  const primaryDays = getPrimaryWindowDays();
+  const evaluatedPrimary = appData.muscles.map(m =>
+    evaluateMuscleForWindow(m, primaryDays, true, nowMs, elapsedHours)
+  );
+  const rec = computeLiveRecommendation(appData, evaluatedPrimary, primaryDays, elapsedHours);
   document.getElementById("hero-headline").innerText = rec.headline;
   document.getElementById("hero-summary").innerText = rec.summary;
 
@@ -253,11 +367,14 @@ function render() {
       tagsContainer.appendChild(tag);
     });
   } else {
-    tagsContainer.innerHTML = `<span class="tag-focus empty-tag">All muscle targets completed! Rest or active recovery.</span>`;
+    const emptyMsg = (rec.headline && rec.headline.startsWith("All Muscle Targets"))
+      ? "All muscle targets completed! Rest or active recovery."
+      : "Recovery day — muscles needing volume are still resting or recovering.";
+    tagsContainer.innerHTML = `<span class="tag-focus empty-tag">${emptyMsg}</span>`;
   }
 
   // 3. Muscle Map & Muscle Grid
-  renderMuscles();
+  renderMuscles(nowMs, elapsedHours);
 
   // 4. Recent Workouts (clickable Hevy links when workout ID is present)
   const workoutList = document.getElementById("workout-list");
@@ -274,7 +391,8 @@ function render() {
         item.setAttribute("aria-label", `Open ${w.title || "workout"} in Hevy`);
       }
 
-      const timeLabel = formatRelativeHours(w.hours_ago);
+      const liveWorkoutHrs = getLiveItemHoursAgo(w, nowMs, elapsedHours);
+      const timeLabel = formatRelativeHours(liveWorkoutHrs);
       const dateDisplay = timeLabel ? `${escapeHtml(w.date)} (${escapeHtml(timeLabel)})` : escapeHtml(w.date);
       const arrowMarkup = hevyUrl ? `<span class="workout-ext-arrow" aria-hidden="true">↗</span>` : "";
 
@@ -346,7 +464,28 @@ function renderWindowToggles(windows, selectedDays) {
   });
 }
 
-function getSetsForWindow(muscle, selectedDays, isPrimary) {
+function getSetsForWindow(muscle, selectedDays, isPrimary, nowMs = latestRenderNowMs, elapsedHours = latestElapsedHours) {
+  if (
+    elapsedHours > 0 &&
+    muscle &&
+    Array.isArray(muscle.recent_exercises) &&
+    muscle.recent_exercises.length > 0
+  ) {
+    const cutoffHours = Number(selectedDays) * 24;
+    let total = 0;
+    muscle.recent_exercises.forEach(ex => {
+      const hrs = getLiveItemHoursAgo(ex, nowMs, elapsedHours);
+      if (Number.isFinite(hrs) && hrs <= cutoffHours) {
+        const credited = Number(ex.credited_sets ?? ex.working_sets ?? 0);
+        if (Number.isFinite(credited) && credited > 0) {
+          total += credited;
+        }
+      }
+    });
+    const rounded = Math.round(total * 10) / 10;
+    return rounded % 1 === 0 ? Math.trunc(rounded) : rounded;
+  }
+
   const setsMap = (muscle && muscle.sets_by_days && typeof muscle.sets_by_days === "object")
     ? muscle.sets_by_days
     : null;
@@ -368,8 +507,14 @@ function formatSorenessLabel(recoveryStatus) {
   return "Fresh";
 }
 
-function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
-  const sets = getSetsForWindow(muscle, selectedDays, isPrimary);
+function evaluateMuscleForWindow(
+  muscle,
+  selectedDays,
+  isPrimary,
+  nowMs = latestRenderNowMs,
+  elapsedHours = latestElapsedHours
+) {
+  const sets = getSetsForWindow(muscle, selectedDays, isPrimary, nowMs, elapsedHours);
   const rawTarget = Number(muscle && muscle.weekly_target);
   const target = Number.isFinite(rawTarget) && rawTarget >= 0 ? rawTarget : 0;
   const deficit = sets >= target ? 0 : Math.max(0, Math.round((target - sets) * 10) / 10);
@@ -387,18 +532,19 @@ function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
     volumeTier = "priority";
   }
 
-  // Axis 1: Pure biological soreness / recovery (never overwritten by quotaDone)
+  // Axis 1: Pure biological soreness / recovery computed live from last_trained timestamp
+  const hoursSinceLast = getLiveMuscleHoursSinceLast(muscle, nowMs, elapsedHours);
   let recoveryStatus;
-  if (!muscle || muscle.last_trained === null || muscle.hours_since_last === null) {
+  if (!muscle || muscle.last_trained === null || (hoursSinceLast === null && muscle.hours_since_last === null)) {
     recoveryStatus = "fresh";
-  } else if (typeof muscle.hours_since_last === "number" && Number.isFinite(muscle.hours_since_last)) {
+  } else if (typeof hoursSinceLast === "number" && Number.isFinite(hoursSinceLast)) {
     const rawThreshold = Number(muscle.recovery_threshold_hours);
     const threshold = (Number.isFinite(rawThreshold) && rawThreshold > 0)
       ? rawThreshold
       : DEFAULT_RECOVERY_THRESHOLD_HOURS;
-    if (muscle.hours_since_last >= threshold) {
+    if (hoursSinceLast >= threshold) {
       recoveryStatus = "fresh";
-    } else if (muscle.hours_since_last >= threshold / 2) {
+    } else if (hoursSinceLast >= threshold / 2) {
       recoveryStatus = "recovering";
     } else {
       recoveryStatus = "resting";
@@ -418,6 +564,7 @@ function evaluateMuscleForWindow(muscle, selectedDays, isPrimary) {
     target,
     deficit,
     pct,
+    hoursSinceLast,
     recoveryStatus,
     quotaDone,
     volumeTier
@@ -451,23 +598,31 @@ function renderBodyMapSection() {
   window.BodyMap.renderBodyMap(stage, currentBodyView, latestEvaluatedMap, openMuscleModal);
 }
 
-function getExercisesForWindow(muscle, selectedDays) {
+function getExercisesForWindow(muscle, selectedDays, nowMs = latestRenderNowMs, elapsedHours = latestElapsedHours) {
   if (!muscle || !Array.isArray(muscle.recent_exercises)) return [];
   const targetDay = Number(selectedDays);
   const cutoffHours = targetDay * 24;
   return muscle.recent_exercises.filter(ex => {
     if (!ex || typeof ex !== "object") return false;
-    if (Array.isArray(ex.windows_days)) {
+    if (elapsedHours <= 0 && Array.isArray(ex.windows_days)) {
       return ex.windows_days.map(Number).includes(targetDay);
     }
-    const hrs = Number(ex.hours_ago);
+    const hrs = getLiveItemHoursAgo(ex, nowMs, elapsedHours);
     return !Number.isFinite(hrs) || hrs <= cutoffHours;
   });
 }
 
-function formatRestLabelForWindow(muscle, recoveryStatus, selectedDays, isPrimary) {
+function formatRestLabelForWindow(
+  muscle,
+  recoveryStatus,
+  selectedDays,
+  isPrimary,
+  hoursSinceLast = null,
+  elapsedHours = latestElapsedHours
+) {
   if (
     isPrimary &&
+    elapsedHours < 0.05 &&
     muscle &&
     typeof muscle.rest_label === "string" &&
     muscle.rest_label &&
@@ -476,7 +631,9 @@ function formatRestLabelForWindow(muscle, recoveryStatus, selectedDays, isPrimar
     return muscle.rest_label;
   }
 
-  const rawHrs = muscle ? muscle.hours_since_last : null;
+  const rawHrs = (typeof hoursSinceLast === "number" && Number.isFinite(hoursSinceLast))
+    ? hoursSinceLast
+    : (muscle ? muscle.hours_since_last : null);
   const hrs = typeof rawHrs === "number" && Number.isFinite(rawHrs) ? rawHrs : null;
   const neverTrained = !muscle || muscle.last_trained === null || hrs === null || hrs >= 999;
 
@@ -485,7 +642,7 @@ function formatRestLabelForWindow(muscle, recoveryStatus, selectedDays, isPrimar
   }
 
   if (recoveryStatus === "fresh") {
-    const days = Math.round((hrs / 24) * 10) / 10;
+    const days = (hrs / 24).toFixed(1);
     return `${days}d ago (${Math.trunc(hrs)}h)`;
   }
   if (recoveryStatus === "recovering") {
@@ -536,7 +693,7 @@ function closeMuscleModal() {
 function renderMuscleModal() {
   if (!activeModalMuscle || !latestEvaluatedMap.has(activeModalMuscle)) return;
   const entry = latestEvaluatedMap.get(activeModalMuscle);
-  const { muscle: m, sets, target, pct, recoveryStatus, quotaDone } = entry;
+  const { muscle: m, sets, target, pct, hoursSinceLast, recoveryStatus, quotaDone } = entry;
   const primaryDays = getPrimaryWindowDays();
   const selectedDays = currentWindow || primaryDays;
   const isPrimary = selectedDays === primaryDays;
@@ -559,7 +716,14 @@ function renderMuscleModal() {
   }
 
   const threshold = Number(m.recovery_threshold_hours) || DEFAULT_RECOVERY_THRESHOLD_HOURS;
-  const restLabel = formatRestLabelForWindow(m, recoveryStatus, selectedDays, isPrimary);
+  const restLabel = formatRestLabelForWindow(
+    m,
+    recoveryStatus,
+    selectedDays,
+    isPrimary,
+    hoursSinceLast,
+    latestElapsedHours
+  );
   metaEl.textContent = `Last hit: ${restLabel} • ${threshold}h recovery window`;
 
   const setsDoneLabel = `${quotaDone ? "✓ " : ""}${escapeHtml(sets)} sets`;
@@ -583,7 +747,7 @@ function renderMuscleModal() {
   headingEl.textContent = `Exercises Done (Last ${selectedDays}d)`;
   listEl.innerHTML = "";
 
-  const exercises = getExercisesForWindow(m, selectedDays);
+  const exercises = getExercisesForWindow(m, selectedDays, latestRenderNowMs, latestElapsedHours);
   if (exercises.length === 0) {
     listEl.innerHTML = `<p class="empty-log-msg">No exercises logged for ${escapeHtml(m.name)} in the last ${escapeHtml(selectedDays)} days.</p>`;
     return;
@@ -600,7 +764,8 @@ function renderMuscleModal() {
       row.setAttribute("aria-label", `Open ${ex.exercise_title || "exercise"} workout in Hevy`);
     }
 
-    const relTime = formatRelativeHours(ex.hours_ago);
+    const liveExHrs = getLiveItemHoursAgo(ex, latestRenderNowMs, latestElapsedHours);
+    const relTime = formatRelativeHours(liveExHrs);
     const dateText = relTime ? `${escapeHtml(ex.date)} (${escapeHtml(relTime)})` : escapeHtml(ex.date);
     const arrowMarkup = hevyUrl ? `<span class="workout-ext-arrow" aria-hidden="true">↗</span>` : "";
 
@@ -626,9 +791,16 @@ function renderMuscleModal() {
   });
 }
 
-function renderMuscles() {
+function renderMuscles(nowMs = null, elapsedHours = null) {
   const grid = document.getElementById("muscle-grid");
   grid.innerHTML = "";
+
+  const effectiveNowMs = Number.isFinite(nowMs) ? nowMs : Date.now();
+  const effectiveElapsed = Number.isFinite(elapsedHours)
+    ? elapsedHours
+    : getElapsedHoursSinceBuild(appData, effectiveNowMs);
+  latestRenderNowMs = effectiveNowMs;
+  latestElapsedHours = effectiveElapsed;
 
   const primaryDays = getPrimaryWindowDays();
   const windows = getConfiguredWindows();
@@ -642,7 +814,9 @@ function renderMuscles() {
   // Evaluate and sort muscles dynamically for the active day window:
   // incomplete quota first (fresh by deficit -> recovering -> resting), then completed quota (quotaDone)
   const evaluatedMuscles = sortEvaluatedMuscles(
-    appData.muscles.map(m => evaluateMuscleForWindow(m, selectedDays, isPrimary))
+    appData.muscles.map(m =>
+      evaluateMuscleForWindow(m, selectedDays, isPrimary, effectiveNowMs, effectiveElapsed)
+    )
   );
 
   latestEvaluatedMap = new Map(
@@ -654,9 +828,16 @@ function renderMuscles() {
     renderMuscleModal();
   }
 
-  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, recoveryStatus, quotaDone, volumeTier }) => {
+  evaluatedMuscles.forEach(({ muscle: m, sets, target, pct, hoursSinceLast, recoveryStatus, quotaDone, volumeTier }) => {
     const badgeLabel = formatSorenessLabel(recoveryStatus);
-    const restLabel = formatRestLabelForWindow(m, recoveryStatus, selectedDays, isPrimary);
+    const restLabel = formatRestLabelForWindow(
+      m,
+      recoveryStatus,
+      selectedDays,
+      isPrimary,
+      hoursSinceLast,
+      effectiveElapsed
+    );
     const setsPrefix = quotaDone ? "✓ " : "";
     const goalText = quotaDone
       ? `Goal Met: ${escapeHtml(target)} sets (${escapeHtml(pct)}%)`
