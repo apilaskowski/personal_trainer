@@ -293,18 +293,26 @@ function bindVisibilityRefresh() {
   });
 
   // Keep always-open desktop/tablet tabs advancing recovery clocks & window cutoffs live
-  // without detaching active modal triggers or dropping keyboard focus mid-interaction.
+  // without detaching active modal triggers or dropping active keyboard (:focus-visible) focus.
   setInterval(() => {
     if (document.visibilityState !== "visible" || !appData || activeModalMuscle) return;
     const activeEl = document.activeElement;
-    const hasInteractiveFocus = Boolean(
+    let hasKeyboardFocus = false;
+    if (
       activeEl &&
       activeEl !== document.body &&
       activeEl !== document.documentElement &&
       typeof activeEl.closest === "function" &&
-      activeEl.closest(".app-container")
-    );
-    if (!hasInteractiveFocus) {
+      activeEl.closest(".app-container") &&
+      typeof activeEl.matches === "function"
+    ) {
+      try {
+        hasKeyboardFocus = activeEl.matches(":focus-visible");
+      } catch (_) {
+        hasKeyboardFocus = false;
+      }
+    }
+    if (!hasKeyboardFocus) {
       render();
     }
   }, 60000);

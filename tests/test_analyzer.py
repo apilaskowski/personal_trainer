@@ -14,7 +14,7 @@ class TestAnalyzer(unittest.TestCase):
             "Upper / Mid Back": 12,
             "Quads": 10,
             "Hamstrings": 10,
-            "Shoulders": 10
+            "Front Delts": 10
         }
 
     def test_empty_workouts(self):
@@ -235,7 +235,7 @@ class TestAnalyzer(unittest.TestCase):
                 ]
             }
         ]
-        goals = {"Lats": 10, "Shoulders": 8, "Mid / Lower Chest": 10}
+        goals = {"Lats": 10, "Front Delts": 8, "Mid / Lower Chest": 10}
         res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
         muscles = {m["name"]: m for m in res["muscles"]}
 
@@ -247,13 +247,13 @@ class TestAnalyzer(unittest.TestCase):
         self.assertIn("Resting", muscles["Lats"]["rest_label"])
         self.assertNotIn("Lats", res["today_recommendation"]["focus_muscles"])
 
-        # Shoulders: 8/8 sets completed 72h ago (>=24h) -> quota_done=True AND recovery_status='fresh'
-        self.assertTrue(muscles["Shoulders"]["quota_done"])
-        self.assertEqual(muscles["Shoulders"]["volume_tier"], "done")
-        self.assertEqual(muscles["Shoulders"]["recovery_status"], "fresh")
-        self.assertNotIn("Shoulders", res["today_recommendation"]["focus_muscles"])
+        # Front Delts: 8/8 sets completed 72h ago (>=24h) -> quota_done=True AND recovery_status='fresh'
+        self.assertTrue(muscles["Front Delts"]["quota_done"])
+        self.assertEqual(muscles["Front Delts"]["volume_tier"], "done")
+        self.assertEqual(muscles["Front Delts"]["recovery_status"], "fresh")
+        self.assertNotIn("Front Delts", res["today_recommendation"]["focus_muscles"])
 
-        # Chest: 0/10 sets completed (deficit 10), rested -> quota_done=False, priority, fresh
+        # Mid / Lower Chest: 0/10 sets completed (deficit 10), rested -> quota_done=False, priority, fresh
         self.assertEqual(muscles["Mid / Lower Chest"]["deficit_7d"], 10)
         self.assertFalse(muscles["Mid / Lower Chest"]["quota_done"])
         self.assertEqual(muscles["Mid / Lower Chest"]["volume_tier"], "priority")
@@ -285,13 +285,13 @@ class TestAnalyzer(unittest.TestCase):
                 ]
             }
         ]
-        goals = {"Mid / Lower Chest": 10, "Lats": 10, "Shoulders": 8}
+        goals = {"Mid / Lower Chest": 10, "Lats": 10, "Front Delts": 8}
         res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
         muscles = {m["name"]: m for m in res["muscles"]}
 
         self.assertEqual(muscles["Lats"]["volume_tier"], "priority")
         self.assertEqual(muscles["Mid / Lower Chest"]["volume_tier"], "nearly_done")
-        self.assertEqual(muscles["Shoulders"]["volume_tier"], "done")
+        self.assertEqual(muscles["Front Delts"]["volume_tier"], "done")
 
     def test_output_muscles_sorted_by_priority(self):
         """muscles array orders incomplete quota (fresh -> recovering -> resting) before quota_done."""
@@ -808,7 +808,7 @@ class TestAnalyzer(unittest.TestCase):
         goals = {
             "Upper Chest": 6,
             "Mid / Lower Chest": 10,
-            "Shoulders": 16,
+            "Front Delts": 16,
             "Triceps": 12,
         }
         res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
@@ -823,6 +823,54 @@ class TestAnalyzer(unittest.TestCase):
         self.assertEqual(muscles["Mid / Lower Chest"]["recovery_status"], "fresh")
         self.assertIn("Mid / Lower Chest", res["today_recommendation"]["focus_muscles"])
         self.assertNotIn("Upper Chest", res["today_recommendation"]["focus_muscles"])
+
+    def test_front_side_and_rear_delts_tracked_and_recommended_independently(self):
+        """Verifies heavy pressing fills Front Delts without hiding neglected Side and Rear Delts."""
+        workouts = [
+            {
+                "id": "w_heavy_press",
+                "title": "Pressing Day",
+                "start_time": (self.now - timedelta(hours=10)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-incline-bench",
+                        "title": "Incline Bench Press (Smith Machine)",
+                        "sets": [{"type": "normal"} for _ in range(4)],
+                    },
+                    {
+                        "exercise_template_id": "mock-ohp",
+                        "title": "Overhead Press",
+                        "sets": [{"type": "normal"} for _ in range(4)],
+                    },
+                ],
+            }
+        ]
+        goals = {
+            "Upper Chest": 6,
+            "Front Delts": 6,
+            "Side Delts": 6,
+            "Rear Delts": 6,
+            "Triceps": 12,
+        }
+        res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
+        muscles = {m["name"]: m for m in res["muscles"]}
+
+        # Front Delts: 2.0 (secondary incline) + 4.0 (primary OHP) = 6.0 / 6 (quota_done, resting)
+        self.assertEqual(muscles["Front Delts"]["sets_7d"], 6)
+        self.assertTrue(muscles["Front Delts"]["quota_done"])
+        self.assertEqual(muscles["Front Delts"]["recovery_status"], "resting")
+
+        # Side Delts: 2.0 (secondary OHP) / 6 -> deficit 4.0, resting from OHP 10h ago
+        self.assertEqual(muscles["Side Delts"]["sets_7d"], 2)
+        self.assertEqual(muscles["Side Delts"]["deficit_7d"], 4)
+        self.assertFalse(muscles["Side Delts"]["quota_done"])
+        self.assertEqual(muscles["Side Delts"]["recovery_status"], "resting")
+
+        # Rear Delts: untouched -> 0 / 6, completely fresh and recommended!
+        self.assertEqual(muscles["Rear Delts"]["sets_7d"], 0)
+        self.assertEqual(muscles["Rear Delts"]["deficit_7d"], 6)
+        self.assertEqual(muscles["Rear Delts"]["recovery_status"], "fresh")
+        self.assertEqual(res["today_recommendation"]["focus_muscles"], ["Rear Delts"])
 
 if __name__ == "__main__":
     unittest.main()

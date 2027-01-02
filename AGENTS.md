@@ -57,7 +57,7 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
   * 🦵 **72 Hours**: Quads, Hamstrings
   * ⏱️ **48 Hours**: Upper Chest, Mid / Lower Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
-  * ⚡ **24 Hours**: Shoulders, Abs, Obliques
+  * ⚡ **24 Hours**: Front Delts, Side Delts, Rear Delts, Abs, Obliques
 * **Two-Axis Readiness & Volume Model (Decoupled Soreness vs. Quota):**
   * **Axis 1 — Pure Biological Soreness (`recovery_status`, never overwritten by weekly quota):**
     * 🟢 **`fresh`**: $\text{hours} \ge \text{threshold}$ (or untrained in window). Biologically 100% recovered.
@@ -70,7 +70,7 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 
 ### B. Exercise Set Weighting
 * **Primary Target Muscle:** Receives **1.0 set** credit.
-* **Secondary / Synergist Muscles:** Receive **0.5 set** credit (e.g. Bench Press gives 1.0 Chest, 0.5 Triceps).
+* **Secondary / Synergist Muscles:** Receive **0.5 set** credit (e.g. Bench Press gives 1.0 Mid / Lower Chest, 0.5 Front Delts, 0.5 Triceps).
 * Both primary and secondary muscle engagements reset their respective recovery timestamps.
 
 ### C. Rolling Volume Windows & Deficit

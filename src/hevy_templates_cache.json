@@ -54,6 +54,18 @@
     "secondary": ["Triceps"],
     "muscles": ["Shoulders", "Triceps"]
   },
+  "mock-lateral-raise": {
+    "title": "Lateral Raise (Dumbbell)",
+    "primary": "Shoulders",
+    "secondary": [],
+    "muscles": ["Shoulders"]
+  },
+  "mock-rear-delt-fly": {
+    "title": "Rear Delt Reverse Fly (Machine)",
+    "primary": "Shoulders",
+    "secondary": ["Upper / Mid Back"],
+    "muscles": ["Shoulders", "Upper / Mid Back"]
+  },
   "mock-curl": {
     "title": "Dumbbell Bicep Curl",
     "primary": "Biceps",

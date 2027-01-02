@@ -13,7 +13,9 @@ DEFAULT_WEEKLY_GOALS = {
     "Quads": 8,
     "Hamstrings": 8,
     "Glutes": 6,
-    "Shoulders": 16,
+    "Front Delts": 6,
+    "Side Delts": 6,
+    "Rear Delts": 6,
     "Biceps": 12,
     "Triceps": 12,
     "Calves": 3,
@@ -46,7 +48,9 @@ DEFAULT_RECOVERY_THRESHOLDS = {
     "Quads": 72.0,
     "Hamstrings": 72.0,
     "Glutes": 48.0,
-    "Shoulders": 24.0,
+    "Front Delts": 24.0,
+    "Side Delts": 24.0,
+    "Rear Delts": 24.0,
     "Biceps": 36.0,
     "Triceps": 48.0,
     "Calves": 48.0,
@@ -58,4 +62,6 @@ DEFAULT_RECOVERY_THRESHOLDS = {
 
 # Explicit title-level muscle weight overrides (normalized lowercase exercise title -> {muscle: weight})
 # for ambiguous custom exercises whose titles do not specify movement angle/plane.
-EXERCISE_MUSCLE_OVERRIDES: dict[str, dict[str, float]] = {}
+EXERCISE_MUSCLE_OVERRIDES: dict[str, dict[str, float]] = {
+    "delts machine": {"Side Delts": 1.0},
+}

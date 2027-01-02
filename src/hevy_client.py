@@ -56,13 +56,64 @@ _OBLIQUE_TITLE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+_PUSH_UP_TITLE_PATTERN = re.compile(r"\bpush[\s-]*ups?\b", re.IGNORECASE)
+_DECLINE_PUSH_UP_TITLE_PATTERN = re.compile(
+    r"\b(?:decline|feet[\s-]+elevated)\b",
+    re.IGNORECASE,
+)
 _UPPER_CHEST_TITLE_PATTERN = re.compile(
     r"\b("
-    r"incline(?!\s+push[\s-]*ups?\b)|"
-    r"(?:decline|feet[\s-]+elevated)\s+push[\s-]*ups?|"
+    r"incline|"
     r"low[\s-]+to[\s-]+high|"
     r"upper\s+chest|"
     r"clavicular"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_REAR_DELT_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"rear|"
+    r"posterior\s+delts?|"
+    r"reverse\s+(?:(?:dumbbell|cable|machine|band|banded|seated|standing|incline|single[\s-]+arm|one[\s-]+arm)\s+)*(?:fly(?:e?s)?|pec\s+deck|crossovers?)|"
+    r"face\s*pulls?|"
+    r"back\s+fly(?:e?s)?|"
+    r"bent[\s-]+over\s+(?:(?:lateral|side|dumbbell|cable|machine|band|banded|seated|standing|incline|prone|single[\s-]+arm|one[\s-]+arm)\s+)*raises?"
+    r")\b",
+    re.IGNORECASE,
+)
+_SHOULDER_PRESS_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"press(?:es)?|"
+    r"overhead|"
+    r"ohp|"
+    r"military|"
+    r"arnold|"
+    r"jerks?|"
+    r"thrusters?|"
+    r"handstand|"
+    r"pike\s+push[\s-]*ups?"
+    r")\b",
+    re.IGNORECASE,
+)
+_SIDE_DELT_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"(?<!iso-)(?<!iso )lateral|"
+    r"side\s+(?:raises?|delts?|laterals?)|"
+    r"medial\s+delts?|"
+    r"upright\s+rows?|"
+    r"high\s+pulls?|"
+    r"lu\s+raises?|"
+    r"y[\s-]+raises?"
+    r")\b",
+    re.IGNORECASE,
+)
+_FRONT_DELT_TITLE_PATTERN = re.compile(
+    r"\b("
+    r"front\s+(?:raises?|delts?)|"
+    r"anterior\s+delts?|"
+    r"plate\s+front|"
+    r"bus\s+drivers?"
     r")\b",
     re.IGNORECASE,
 )
@@ -73,9 +124,9 @@ def _is_oblique_exercise(exercise_title: str) -> bool:
     if not exercise_title:
         return False
     title_lower = exercise_title.lower().strip()
-    if "[abs]" in title_lower:
+    if re.search(r"\[abs\]", title_lower):
         return False
-    if "[oblique" in title_lower:
+    if re.search(r"\[obliques?\]", title_lower):
         return True
     return bool(_OBLIQUE_TITLE_PATTERN.search(title_lower))
 
@@ -83,13 +134,84 @@ def _is_oblique_exercise(exercise_title: str) -> bool:
 def _classify_chest_subregion(exercise_title: str) -> str:
     """Classifies a chest exercise into 'Upper Chest' vs. 'Mid / Lower Chest'."""
     title_lower = (exercise_title or "").lower().strip()
-    if "[mid" in title_lower or "[lower" in title_lower:
+    if re.search(r"\[(?:mid|lower)(?:\s+chest)?\]", title_lower):
         return "Mid / Lower Chest"
-    if "[upper" in title_lower:
+    if re.search(r"\[upper(?:\s+chest)?\]", title_lower):
         return "Upper Chest"
+    if _PUSH_UP_TITLE_PATTERN.search(title_lower):
+        return "Upper Chest" if _DECLINE_PUSH_UP_TITLE_PATTERN.search(title_lower) else "Mid / Lower Chest"
     if title_lower and _UPPER_CHEST_TITLE_PATTERN.search(title_lower):
         return "Upper Chest"
     return "Mid / Lower Chest"
+
+
+def _classify_shoulders_subregions(
+    exercise_title: str,
+    shoulder_weight: float,
+    base_weights: dict[str, float],
+) -> dict[str, float]:
+    """
+    Splits coarse Hevy 'Shoulders' credit into 'Front Delts', 'Side Delts', and/or 'Rear Delts'
+    using primary/secondary exercise role and movement title keywords.
+    """
+    title_lower = (exercise_title or "").lower().strip()
+
+    # 1. Explicit head bracket tags ([Front], [Side]/[Lateral], [Rear])
+    if re.search(r"\[rear(?:\s+delts?)?\]", title_lower):
+        return {"Rear Delts": shoulder_weight}
+    if re.search(r"\[(?:side|lateral|medial)(?:\s+delts?)?\]", title_lower):
+        return {"Side Delts": shoulder_weight}
+    if re.search(r"\[(?:front|anterior)(?:\s+delts?)?\]", title_lower):
+        return {"Front Delts": shoulder_weight}
+
+    # Collapse "Iso-Lateral" equipment qualifier so bare "lateral" only matches medial-delt movements
+    title_clean = re.sub(r"\biso[\s-]+lateral\b", "isolateral", title_lower)
+    half = round(shoulder_weight * 0.5, 2)
+
+    # 2. Secondary shoulder engagement (e.g. 0.5x on chest presses vs. back rows)
+    if shoulder_weight < 1.0:
+        if _REAR_DELT_TITLE_PATTERN.search(title_clean):
+            return {"Rear Delts": shoulder_weight}
+        if _SIDE_DELT_TITLE_PATTERN.search(title_clean) and not re.search(r"\bpress(?:es)?\b", title_clean):
+            return {"Side Delts": shoulder_weight}
+        pull_primaries = {"Upper / Mid Back", "Lats", "Lower Back"}
+        has_pull_primary = any(
+            m in pull_primaries and w >= 1.0
+            for m, w in base_weights.items()
+            if m != "Shoulders"
+        )
+        if has_pull_primary:
+            return {"Rear Delts": shoulder_weight}
+        return {"Front Delts": shoulder_weight}
+
+    # 3. Primary shoulder exercises (1.0x)
+    if _REAR_DELT_TITLE_PATTERN.search(title_clean):
+        return {"Rear Delts": shoulder_weight}
+
+    # Combo anterior + lateral raises (e.g. "Front -> Lateral Raise", "Around the World")
+    if (
+        (re.search(r"\bfront\b", title_clean) and _SIDE_DELT_TITLE_PATTERN.search(title_clean))
+        or re.search(r"\baround\s+the\s+worlds?\b", title_clean)
+    ):
+        return {"Front Delts": half, "Side Delts": half}
+
+    # Overhead / shoulder presses hit Front Delts primarily + Side Delts secondarily
+    if _SHOULDER_PRESS_TITLE_PATTERN.search(title_clean):
+        return {"Front Delts": shoulder_weight, "Side Delts": half}
+
+    if _SIDE_DELT_TITLE_PATTERN.search(title_clean):
+        return {"Side Delts": shoulder_weight}
+
+    if _FRONT_DELT_TITLE_PATTERN.search(title_clean):
+        return {"Front Delts": shoulder_weight}
+
+    # Fallback using synergist muscles on custom templates without movement keywords
+    if "Upper / Mid Back" in base_weights and "Triceps" not in base_weights:
+        return {"Rear Delts": shoulder_weight}
+    if "Triceps" in base_weights:
+        return {"Front Delts": shoulder_weight, "Side Delts": half}
+
+    return {"Front Delts": shoulder_weight}
 
 
 def refine_exercise_muscle_weights(
@@ -111,6 +233,11 @@ def refine_exercise_muscle_weights(
 
     refined: dict[str, float] = {}
     for muscle, weight in base_weights.items():
+        if muscle == "Shoulders":
+            for delt_head, delt_weight in _classify_shoulders_subregions(title_norm, weight, base_weights).items():
+                refined[delt_head] = max(refined.get(delt_head, 0.0), delt_weight)
+            continue
+
         target = muscle
         if muscle == "Abs" and _is_oblique_exercise(title_norm):
             target = "Obliques"
