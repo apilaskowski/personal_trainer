@@ -28,12 +28,13 @@
   --resting-border: #fecaca;
   --resting-fill: #ef4444;
 
-  /* Axis 2: Weekly Set Volume & Quota Completion Palette */
-  --volume-fill: #3b82f6;
-  --quota-done-bg: #f0fdf4;
-  --quota-done-text: #047857;
-  --quota-done-border: #bbf7d0;
-  --quota-done-fill: #10b981;
+  /* Axis 2: Weekly Set Volume Track, 70% Milestone & Neutral Quota-Done Surface */
+  --progress-track-bg: #e2e8f0;
+  --progress-tick-color: rgba(15, 23, 42, 0.22);
+  --quota-done-surface: #f8fafc;
+  --quota-done-bg: #f1f5f9;
+  --quota-done-text: #334155;
+  --quota-done-border: #cbd5e1;
 
   --radius-card: 16px;
   --radius-sm: 8px;
@@ -289,7 +290,7 @@ body {
 
 .muscle-card.quota-done {
   border-color: var(--quota-done-border);
-  background: linear-gradient(180deg, #ffffff 0%, #f7fef9 100%);
+  background: var(--quota-done-surface);
 }
 
 .muscle-card-compact {
@@ -385,13 +386,16 @@ body {
 .progress-container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .progress-label-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .sets-done {
@@ -406,31 +410,82 @@ body {
 }
 
 .sets-target {
+  font-weight: 500;
   color: var(--text-muted);
+  text-align: right;
 }
 
 .progress-bar-bg {
-  height: 6px;
-  background: #f1f5f9;
+  position: relative;
+  height: 8px;
+  background: var(--progress-track-bg);
   border-radius: 9999px;
   overflow: hidden;
+}
+
+.progress-bar-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 70%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: var(--progress-tick-color);
+  pointer-events: none;
+}
+
+.muscle-card.quota-done .progress-bar-bg::after,
+.modal-progress.quota-done .progress-bar-bg::after,
+.progress-bar-bg.quota-done::after {
+  display: none;
 }
 
 .progress-bar-bg.progress-bar-compact {
   flex: 1;
   min-width: 48px;
-  height: 5px;
+  height: 6px;
 }
 
 .progress-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  background: var(--volume-fill);
-  transition: width 0.3s ease;
+  background-color: var(--fresh-priority-fill);
+  transition: width 0.3s ease, background-color 0.2s ease;
+}
+
+.progress-bar-fill.has-progress {
+  min-width: 6px;
+}
+
+.progress-bar-fill.soreness-fresh,
+.progress-bar-fill.soreness-fresh.tier-priority {
+  background-color: var(--fresh-priority-fill);
+}
+
+.progress-bar-fill.soreness-fresh.tier-nearly_done {
+  background-color: var(--fresh-nearly-fill);
+  box-shadow: inset 0 0 0 1px #4ade80;
+}
+
+.progress-bar-fill.soreness-fresh.tier-done {
+  background-color: var(--fresh-done-fill);
+}
+
+.progress-bar-fill.soreness-recovering {
+  background-color: var(--recovering-fill);
+}
+
+.progress-bar-fill.soreness-resting {
+  background-color: var(--resting-fill);
 }
 
 .progress-bar-fill.quota-done {
-  background: var(--quota-done-fill);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    rgba(255, 255, 255, 0.72) 3px 5.2px
+  );
 }
 
 .tag-focus.empty-tag {
@@ -608,7 +663,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .body-map-dot {
+  .body-map-dot,
+  .progress-bar-fill {
     transition: none;
   }
 }
