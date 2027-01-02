@@ -59,5 +59,29 @@
     "primary": "Triceps",
     "secondary": [],
     "muscles": ["Triceps"]
+  },
+  "mock-back-extension": {
+    "title": "Back Extension (Hyperextension)",
+    "primary": "Lower Back",
+    "secondary": ["Glutes", "Hamstrings"],
+    "muscles": ["Lower Back", "Glutes", "Hamstrings"]
+  },
+  "mock-rdl": {
+    "title": "Romanian Deadlift (Barbell)",
+    "primary": "Hamstrings",
+    "secondary": ["Glutes", "Lower Back"],
+    "muscles": ["Hamstrings", "Glutes", "Lower Back"]
+  },
+  "mock-ab-wheel": {
+    "title": "Ab Wheel",
+    "primary": "Abs",
+    "secondary": [],
+    "muscles": ["Abs"]
+  },
+  "mock-russian-twist": {
+    "title": "Russian Twist (Weighted)",
+    "primary": "Abs",
+    "secondary": [],
+    "muscles": ["Abs"]
   }
 }

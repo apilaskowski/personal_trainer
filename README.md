@@ -38,9 +38,9 @@ flowchart TD
 * **No rigid workout splits**: You train intuitively on energy levels, but each muscle group tracks its own independent recovery clock based on muscular size and fatigue profiles.
 * **Per-Muscle Recovery Thresholds**:
   * 🦵 **72 Hours**: Quads, Hamstrings
-  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
+  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
-  * ⚡ **24 Hours**: Shoulders, Abs / Core
+  * ⚡ **24 Hours**: Shoulders, Abs, Obliques
 * **Two-Axis Biological Soreness & Weekly Quota Model**:
   * **Axis 1 — Biological Soreness (Color Hue, never overwritten by quota)**:
     * 🟢 **Fresh** ($\text{hours} \ge \text{threshold}$): Biologically 100% recovered.

@@ -745,5 +745,49 @@ class TestAnalyzer(unittest.TestCase):
         self.assertEqual(len(chest["recent_exercises"]), 1)
         self.assertEqual(chest["recent_exercises"][0]["start_time"], workout_dt.isoformat())
 
+    def test_lower_back_and_obliques_tracked_independently_from_upper_back_and_abs(self):
+        """Verifies Lower Back and Obliques accumulate volume and recover independently."""
+        workouts = [
+            {
+                "id": "w_core_back",
+                "title": "Posterior & Core",
+                "start_time": (self.now - timedelta(hours=10)).isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-rdl",
+                        "title": "Romanian Deadlift (Barbell)",
+                        "sets": [{"type": "normal"} for _ in range(4)],
+                    },
+                    {
+                        "exercise_template_id": "mock-russian-twist",
+                        "title": "Russian Twist (Weighted)",
+                        "sets": [{"type": "normal"} for _ in range(3)],
+                    },
+                ],
+            }
+        ]
+        goals = {
+            "Upper / Mid Back": 8,
+            "Lower Back": 4,
+            "Hamstrings": 8,
+            "Glutes": 6,
+            "Abs": 9,
+            "Obliques": 6,
+        }
+        res = analyze_workouts(workouts, weekly_goals=goals, current_time=self.now)
+        muscles = {m["name"]: m for m in res["muscles"]}
+
+        # RDL hits Hamstrings (4.0), Glutes (2.0), and Lower Back (2.0) without polluting Upper / Mid Back
+        self.assertEqual(muscles["Lower Back"]["sets_7d"], 2)
+        self.assertEqual(muscles["Lower Back"]["recovery_status"], "resting")
+        self.assertEqual(muscles["Upper / Mid Back"]["sets_7d"], 0)
+        self.assertEqual(muscles["Upper / Mid Back"]["recovery_status"], "fresh")
+
+        # Russian Twist hits Obliques (3.0) while leaving rectus Abs untouched and fresh
+        self.assertEqual(muscles["Obliques"]["sets_7d"], 3)
+        self.assertEqual(muscles["Obliques"]["recovery_status"], "resting")
+        self.assertEqual(muscles["Abs"]["sets_7d"], 0)
+        self.assertEqual(muscles["Abs"]["recovery_status"], "fresh")
+
 if __name__ == "__main__":
     unittest.main()

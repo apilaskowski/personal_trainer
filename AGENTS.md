@@ -55,9 +55,9 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 ### A. Independent Muscle Recovery Thresholds
 * Muscles recover on independent physiological timelines:
   * 🦵 **72 Hours**: Quads, Hamstrings
-  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
+  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
-  * ⚡ **24 Hours**: Shoulders, Abs / Core
+  * ⚡ **24 Hours**: Shoulders, Abs, Obliques
 * **Two-Axis Readiness & Volume Model (Decoupled Soreness vs. Quota):**
   * **Axis 1 — Pure Biological Soreness (`recovery_status`, never overwritten by weekly quota):**
     * 🟢 **`fresh`**: $\text{hours} \ge \text{threshold}$ (or untrained in window). Biologically 100% recovered.
