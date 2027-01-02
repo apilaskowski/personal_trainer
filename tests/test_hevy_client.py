@@ -20,22 +20,27 @@ from tests.mock_data import generate_mock_workouts
 
 class TestConfig(unittest.TestCase):
     def test_weekly_goals_exist(self):
-        self.assertIn("Chest", DEFAULT_WEEKLY_GOALS)
+        self.assertIn("Upper Chest", DEFAULT_WEEKLY_GOALS)
+        self.assertIn("Mid / Lower Chest", DEFAULT_WEEKLY_GOALS)
+        self.assertNotIn("Chest", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Lats", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Upper / Mid Back", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Lower Back", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Quads", DEFAULT_WEEKLY_GOALS)
         self.assertIn("Hamstrings", DEFAULT_WEEKLY_GOALS)
         self.assertNotIn("Abs / Core", DEFAULT_WEEKLY_GOALS)
+        self.assertEqual(DEFAULT_WEEKLY_GOALS["Upper Chest"], 6)
+        self.assertEqual(DEFAULT_WEEKLY_GOALS["Mid / Lower Chest"], 10)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Lower Back"], 4)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Quads"], 8)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Biceps"], 12)
-        self.assertEqual(DEFAULT_WEEKLY_GOALS["Chest"], 16)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Triceps"], 12)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Shoulders"], 16)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Abs"], 9)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Obliques"], 6)
         self.assertEqual(DEFAULT_WEEKLY_GOALS["Calves"], 3)
+        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Upper Chest"], 48.0)
+        self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Mid / Lower Chest"], 48.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Lower Back"], 48.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Quads"], 72.0)
         self.assertEqual(DEFAULT_RECOVERY_THRESHOLDS["Hamstrings"], 72.0)
@@ -72,7 +77,14 @@ class TestHevyClientAndTemplates(unittest.TestCase):
         """Verifies that templates in cache resolve directly with primary (1.0) and secondary (0.5) weights."""
         self.assertEqual(resolve_exercise_muscles("Wall Sit", template_id="mock-wall-sit"), {"Quads": 1.0})
         self.assertEqual(resolve_exercise_muscles("Barbell Squat", template_id="mock-squat"), {"Quads": 1.0, "Glutes": 0.5})
-        self.assertEqual(resolve_exercise_muscles("Flat Bench Press", template_id="mock-bench"), {"Chest": 1.0, "Triceps": 0.5})
+        self.assertEqual(
+            resolve_exercise_muscles("Flat Bench Press", template_id="mock-bench"),
+            {"Mid / Lower Chest": 1.0, "Triceps": 0.5},
+        )
+        self.assertEqual(
+            resolve_exercise_muscles("Incline Bench Press (Smith Machine)", template_id="mock-incline-bench"),
+            {"Upper Chest": 1.0, "Shoulders": 0.5, "Triceps": 0.5},
+        )
         self.assertEqual(
             resolve_exercise_muscles("Romanian Deadlift (Barbell)", template_id="mock-rdl"),
             {"Hamstrings": 1.0, "Glutes": 0.5, "Lower Back": 0.5},
@@ -110,6 +122,7 @@ class TestHevyClientAndTemplates(unittest.TestCase):
             "Side Bend (Weighted)",
             "Side Plank",
             "Cable Woodchopper",
+            "Cable Wood Chopper",
             "Oblique Crunch",
             "Pallof Press",
             "Custom Core Move [Obliques]",
@@ -133,6 +146,46 @@ class TestHevyClientAndTemplates(unittest.TestCase):
             refine_exercise_muscle_weights("Custom Lumbar Hold", {"Upper / Mid Back": 1.0}, overrides=overrides),
             {"Lower Back": 1.0},
         )
+
+    def test_refine_upper_chest_vs_mid_lower_chest(self):
+        """Verifies chest angle classification across incline/low-to-high vs. flat/mid/decline exercises."""
+        upper_chest_titles = [
+            "Incline Bench Press (Barbell)",
+            "Incline Bench Press (Smith Machine)",
+            "Incline Dumbbell Fly",
+            "Low-to-High Cable Fly",
+            "Low to High Cable Crossover",
+            "Decline Push Up",
+            "Feet-Elevated Push Ups",
+            "Custom Pec Press [Upper]",
+        ]
+        for title in upper_chest_titles:
+            self.assertEqual(
+                refine_exercise_muscle_weights(title, {"Chest": 1.0, "Triceps": 0.5}),
+                {"Upper Chest": 1.0, "Triceps": 0.5},
+                f"Expected Upper Chest for '{title}'",
+            )
+
+        mid_lower_chest_titles = [
+            "Bench Press (Barbell)",
+            "Cable Fly Crossovers (Malta - Middle)",
+            "Deep Explosive Push Ups",
+            "Floor Press (Dumbbell)",
+            "Push Up",
+            "Incline Push Up",
+            "Single-Arm Chest Fly (Machine)",
+            "Single-Arm Chest Fly (Machine) (Posnania)",
+            "Decline Bench Press (Barbell)",
+            "High-to-Low Cable Fly",
+            "Chest Dip",
+            "Custom Incline Machine [Mid]",
+        ]
+        for title in mid_lower_chest_titles:
+            self.assertEqual(
+                refine_exercise_muscle_weights(title, {"Chest": 1.0, "Triceps": 0.5}),
+                {"Mid / Lower Chest": 1.0, "Triceps": 0.5},
+                f"Expected Mid / Lower Chest for '{title}'",
+            )
 
     def test_resolve_exercise_muscles_by_title_fallback(self):
         """When template_id is missing, falls back to matching known titles in cache."""

@@ -18,6 +18,12 @@
     "secondary": ["Triceps"],
     "muscles": ["Chest", "Triceps"]
   },
+  "mock-incline-bench": {
+    "title": "Incline Bench Press (Smith Machine)",
+    "primary": "Chest",
+    "secondary": ["Shoulders", "Triceps"],
+    "muscles": ["Chest", "Shoulders", "Triceps"]
+  },
   "mock-pulldown": {
     "title": "Lat Pulldown",
     "primary": "Lats",

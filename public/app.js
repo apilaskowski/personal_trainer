@@ -293,8 +293,18 @@ function bindVisibilityRefresh() {
   });
 
   // Keep always-open desktop/tablet tabs advancing recovery clocks & window cutoffs live
+  // without detaching active modal triggers or dropping keyboard focus mid-interaction.
   setInterval(() => {
-    if (document.visibilityState === "visible" && appData) {
+    if (document.visibilityState !== "visible" || !appData || activeModalMuscle) return;
+    const activeEl = document.activeElement;
+    const hasInteractiveFocus = Boolean(
+      activeEl &&
+      activeEl !== document.body &&
+      activeEl !== document.documentElement &&
+      typeof activeEl.closest === "function" &&
+      activeEl.closest(".app-container")
+    );
+    if (!hasInteractiveFocus) {
       render();
     }
   }, 60000);
@@ -613,9 +623,6 @@ function getExercisesForWindow(muscle, selectedDays, nowMs = latestRenderNowMs, 
     if (!ex || typeof ex !== "object") return false;
     if (elapsedHours <= 0 && Array.isArray(ex.windows_days)) {
       return ex.windows_days.map(Number).includes(targetDay);
-    }
-    if (ex.start_time == null && ex.hours_ago == null) {
-      return true;
     }
     const hrs = getLiveItemHoursAgo(ex, nowMs, elapsedHours);
     return Number.isFinite(hrs) && hrs <= cutoffHours;

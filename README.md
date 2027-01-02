@@ -38,7 +38,7 @@ flowchart TD
 * **No rigid workout splits**: You train intuitively on energy levels, but each muscle group tracks its own independent recovery clock based on muscular size and fatigue profiles.
 * **Per-Muscle Recovery Thresholds**:
   * 🦵 **72 Hours**: Quads, Hamstrings
-  * ⏱️ **48 Hours**: Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
+  * ⏱️ **48 Hours**: Upper Chest, Mid / Lower Chest, Lats, Upper / Mid Back, Lower Back, Triceps, Glutes, Calves, Hip Adductors, Hip Abductors
   * 💪 **36 Hours**: Biceps
   * ⚡ **24 Hours**: Shoulders, Abs, Obliques
 * **Two-Axis Biological Soreness & Weekly Quota Model**:
@@ -50,7 +50,7 @@ flowchart TD
     * **Priority (`< 70%` of weekly target)**: Renders in **Deep Green** (`#16a34a`) when Fresh so high-need targets stand out immediately.
     * **Nearly Done (`70% – 99%` of weekly target)**: Renders in **Soft Mint** (`#86efac`) when Fresh.
     * **Goal Met (`100%+`, `deficit = 0`)**: Overlaid with a **diagonal white stripe hatch (`///`)** over *any* soreness color on the Body Map ("crossed off for the week", even right after a session when the muscle is still 🔴 Resting), paired with a dedicated Blue $\rightarrow$ Emerald volume progress bar on cards.
-* *Example scenario*: Smashing `16/16` Chest sets puts Chest into 🔴 **Resting + `///` Goal Met** (sore right now, weekly target crossed off), while untrained Glutes (`0/6`) glow solid 🟢 **Fresh (Deep Green)**.
+* *Example scenario*: Smashing `10/10` Mid / Lower Chest sets puts Mid / Lower Chest into 🔴 **Resting + `///` Goal Met** (sore right now, weekly target crossed off), while untrained Upper Chest (`0/6`) and Glutes (`0/6`) glow solid 🟢 **Fresh (Deep Green)**.
 
 ### 2. Primary & Secondary Muscle Set Weighting
 * Exercises fetched from Hevy's official database are anatomically weighted:
