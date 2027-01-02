@@ -247,13 +247,13 @@ class TestAnalyzer(unittest.TestCase):
         self.assertIn("Resting", muscles["Lats"]["rest_label"])
         self.assertNotIn("Lats", res["today_recommendation"]["focus_muscles"])
 
-        # Shoulders: 8/8 sets completed 72h ago (>=24h) -> quota_done=True AND recovery_status='fresh'
+        # Front Delts: 8/8 sets completed 72h ago (>=24h) -> quota_done=True AND recovery_status='fresh'
         self.assertTrue(muscles["Front Delts"]["quota_done"])
         self.assertEqual(muscles["Front Delts"]["volume_tier"], "done")
         self.assertEqual(muscles["Front Delts"]["recovery_status"], "fresh")
         self.assertNotIn("Front Delts", res["today_recommendation"]["focus_muscles"])
 
-        # Chest: 0/10 sets completed (deficit 10), rested -> quota_done=False, priority, fresh
+        # Mid / Lower Chest: 0/10 sets completed (deficit 10), rested -> quota_done=False, priority, fresh
         self.assertEqual(muscles["Mid / Lower Chest"]["deficit_7d"], 10)
         self.assertFalse(muscles["Mid / Lower Chest"]["quota_done"])
         self.assertEqual(muscles["Mid / Lower Chest"]["volume_tier"], "priority")

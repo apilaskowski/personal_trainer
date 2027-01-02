@@ -240,13 +240,37 @@ class TestHevyClientAndTemplates(unittest.TestCase):
             {"Upper Chest": 1.0, "Front Delts": 0.5, "Triceps": 0.5},
         )
 
-        # 2. Secondary Shoulders on back rowing -> Rear Delts (0.5x)
+        # 2. Secondary Shoulders on back rowing (including Hammer Strength Iso-Lateral machines) -> Rear Delts (0.5x)
+        for row_title in (
+            "Seated Row (Machine)",
+            "Iso-Lateral Row (Machine)",
+            "Iso-Lateral High Row (Machine)",
+            "Iso Lateral Low Row",
+        ):
+            self.assertEqual(
+                refine_exercise_muscle_weights(
+                    row_title,
+                    {"Upper / Mid Back": 1.0, "Shoulders": 0.5, "Biceps": 0.5},
+                ),
+                {"Upper / Mid Back": 1.0, "Rear Delts": 0.5, "Biceps": 0.5},
+                f"Expected Rear Delts secondary credit for '{row_title}'",
+            )
+
+        # Iso-Lateral chest/front movements must not misclassify "Iso-Lateral" as Side Delts
         self.assertEqual(
             refine_exercise_muscle_weights(
-                "Seated Row (Machine)",
-                {"Upper / Mid Back": 1.0, "Shoulders": 0.5, "Biceps": 0.5},
+                "Iso-Lateral Chest Fly (Machine)",
+                {"Chest": 1.0, "Shoulders": 0.5},
             ),
-            {"Upper / Mid Back": 1.0, "Rear Delts": 0.5, "Biceps": 0.5},
+            {"Mid / Lower Chest": 1.0, "Front Delts": 0.5},
+        )
+        self.assertEqual(
+            refine_exercise_muscle_weights("Iso-Lateral Front Raise", {"Shoulders": 1.0}),
+            {"Front Delts": 1.0},
+        )
+        self.assertEqual(
+            refine_exercise_muscle_weights("Iso-Lateral Lateral Raise (Machine)", {"Shoulders": 1.0}),
+            {"Side Delts": 1.0},
         )
 
         # 3. Overhead / shoulder presses -> Front Delts (1.0x) + Side Delts (0.5x)
@@ -254,6 +278,7 @@ class TestHevyClientAndTemplates(unittest.TestCase):
             "Overhead Press (Smith Machine)",
             "Seated Shoulder Press (Machine) (Posnania)",
             "Arnold Press (Dumbbell)",
+            "Iso-Lateral Shoulder Press (Machine)",
         ):
             self.assertEqual(
                 refine_exercise_muscle_weights(ohp_title, {"Shoulders": 1.0, "Triceps": 0.5}),
@@ -288,18 +313,31 @@ class TestHevyClientAndTemplates(unittest.TestCase):
             {"Front Delts": 0.5, "Side Delts": 0.5},
         )
 
-        # 7. Rear Delt isolations -> Rear Delts (1.0x)
+        # 7. Rear Delt isolations (including multi-modifier bent-over raises & equipment-qualified reverse flies) -> Rear Delts (1.0x)
         for rear_title in (
             "Rear Delt Reverse Fly (Machine)",
             "Rear Delt Reverse Fly (Machine) (Posnania)",
+            "Reverse Dumbbell Fly",
+            "Reverse Cable Fly",
+            "Reverse Cable Crossover",
+            "Reverse Single-Arm Cable Fly",
             "Face Pull (Cable)",
             "Bent-Over Lateral Raise",
+            "Bent-Over Dumbbell Lateral Raise",
+            "Bent Over Cable Lateral Raise",
+            "Bent-Over Single-Arm Dumbbell Lateral Raise",
             "Custom Fly [Rear]",
         ):
             self.assertEqual(
                 refine_exercise_muscle_weights(rear_title, {"Shoulders": 1.0, "Upper / Mid Back": 0.5}),
                 {"Rear Delts": 1.0, "Upper / Mid Back": 0.5},
                 f"Expected Rear Delts for '{rear_title}'",
+            )
+            # Also verify without Upper / Mid Back synergist so keyword match stands on its own
+            self.assertEqual(
+                refine_exercise_muscle_weights(rear_title, {"Shoulders": 1.0}),
+                {"Rear Delts": 1.0},
+                f"Expected Rear Delts without back synergist for '{rear_title}'",
             )
 
     def test_resolve_exercise_muscles_by_title_fallback(self):

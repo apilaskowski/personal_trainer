@@ -75,10 +75,10 @@ _REAR_DELT_TITLE_PATTERN = re.compile(
     r"\b("
     r"rear|"
     r"posterior\s+delts?|"
-    r"reverse\s+(?:fly(?:e?s)?|pec\s+deck|crossovers?)|"
+    r"reverse\s+(?:(?:dumbbell|cable|machine|band|banded|seated|standing|incline|single[\s-]+arm|one[\s-]+arm)\s+)*(?:fly(?:e?s)?|pec\s+deck|crossovers?)|"
     r"face\s*pulls?|"
     r"back\s+fly(?:e?s)?|"
-    r"bent[\s-]+over\s+(?:lateral\s+|dumbbell\s+|cable\s+)?raises?"
+    r"bent[\s-]+over\s+(?:(?:lateral|side|dumbbell|cable|machine|band|banded|seated|standing|incline|prone|single[\s-]+arm|one[\s-]+arm)\s+)*raises?"
     r")\b",
     re.IGNORECASE,
 )
@@ -98,7 +98,7 @@ _SHOULDER_PRESS_TITLE_PATTERN = re.compile(
 )
 _SIDE_DELT_TITLE_PATTERN = re.compile(
     r"\b("
-    r"lateral|"
+    r"(?<!iso-)(?<!iso )lateral|"
     r"side\s+(?:raises?|delts?|laterals?)|"
     r"medial\s+delts?|"
     r"upright\s+rows?|"
@@ -164,11 +164,15 @@ def _classify_shoulders_subregions(
     if re.search(r"\[(?:front|anterior)(?:\s+delts?)?\]", title_lower):
         return {"Front Delts": shoulder_weight}
 
+    # Collapse "Iso-Lateral" equipment qualifier so bare "lateral" only matches medial-delt movements
+    title_clean = re.sub(r"\biso[\s-]+lateral\b", "isolateral", title_lower)
+    half = round(shoulder_weight * 0.5, 2)
+
     # 2. Secondary shoulder engagement (e.g. 0.5x on chest presses vs. back rows)
     if shoulder_weight < 1.0:
-        if _REAR_DELT_TITLE_PATTERN.search(title_lower):
+        if _REAR_DELT_TITLE_PATTERN.search(title_clean):
             return {"Rear Delts": shoulder_weight}
-        if _SIDE_DELT_TITLE_PATTERN.search(title_lower) and not re.search(r"\bpress(?:es)?\b", title_lower):
+        if _SIDE_DELT_TITLE_PATTERN.search(title_clean) and not re.search(r"\bpress(?:es)?\b", title_clean):
             return {"Side Delts": shoulder_weight}
         pull_primaries = {"Upper / Mid Back", "Lats", "Lower Back"}
         has_pull_primary = any(
@@ -181,32 +185,31 @@ def _classify_shoulders_subregions(
         return {"Front Delts": shoulder_weight}
 
     # 3. Primary shoulder exercises (1.0x)
-    if _REAR_DELT_TITLE_PATTERN.search(title_lower):
+    if _REAR_DELT_TITLE_PATTERN.search(title_clean):
         return {"Rear Delts": shoulder_weight}
 
     # Combo anterior + lateral raises (e.g. "Front -> Lateral Raise", "Around the World")
     if (
-        (re.search(r"\bfront\b", title_lower) and _SIDE_DELT_TITLE_PATTERN.search(title_lower))
-        or re.search(r"\baround\s+the\s+worlds?\b", title_lower)
+        (re.search(r"\bfront\b", title_clean) and _SIDE_DELT_TITLE_PATTERN.search(title_clean))
+        or re.search(r"\baround\s+the\s+worlds?\b", title_clean)
     ):
-        half = round(shoulder_weight * 0.5, 2)
         return {"Front Delts": half, "Side Delts": half}
 
     # Overhead / shoulder presses hit Front Delts primarily + Side Delts secondarily
-    if _SHOULDER_PRESS_TITLE_PATTERN.search(title_lower):
-        return {"Front Delts": shoulder_weight, "Side Delts": 0.5}
+    if _SHOULDER_PRESS_TITLE_PATTERN.search(title_clean):
+        return {"Front Delts": shoulder_weight, "Side Delts": half}
 
-    if _SIDE_DELT_TITLE_PATTERN.search(title_lower):
+    if _SIDE_DELT_TITLE_PATTERN.search(title_clean):
         return {"Side Delts": shoulder_weight}
 
-    if _FRONT_DELT_TITLE_PATTERN.search(title_lower):
+    if _FRONT_DELT_TITLE_PATTERN.search(title_clean):
         return {"Front Delts": shoulder_weight}
 
     # Fallback using synergist muscles on custom templates without movement keywords
     if "Upper / Mid Back" in base_weights and "Triceps" not in base_weights:
         return {"Rear Delts": shoulder_weight}
     if "Triceps" in base_weights:
-        return {"Front Delts": shoulder_weight, "Side Delts": 0.5}
+        return {"Front Delts": shoulder_weight, "Side Delts": half}
 
     return {"Front Delts": shoulder_weight}
 

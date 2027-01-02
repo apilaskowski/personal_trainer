@@ -244,8 +244,8 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
                     }
                 ],
             },
-            # 12h ago: 4 sets Chest -> 7d total = 10 (quota_done=True, 12h < 24h -> resting!)
-            # Also 8 sets Overhead Press (Shoulders) -> 7d/6d/5d total = 8 (quota_done=True, 12h >= 12h -> recovering!)
+            # 12h ago: 4 sets Mid / Lower Chest -> 7d total = 10 (quota_done=True, 12h < 24h -> resting!)
+            # Also 8 sets Overhead Press (Front Delts) -> 7d/6d/5d total = 8 (quota_done=True, 12h >= 12h -> recovering!)
             {
                 "id": "w_chest_shoulders_recent",
                 "start_time": (now - timedelta(hours=12)).isoformat(),
