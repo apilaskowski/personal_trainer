@@ -28,6 +28,7 @@ class MuscleExerciseLog(TypedDict):
     exercise_title: str
     workout_id: str | None
     workout_title: str
+    start_time: str
     date: str
     hours_ago: float
     windows_days: list[int]
@@ -55,6 +56,7 @@ class MuscleStat(TypedDict):
 class WorkoutSummary(TypedDict):
     id: str | None
     title: str
+    start_time: str
     date: str
     hours_ago: float
     total_sets: int
@@ -67,6 +69,7 @@ class TodayRecommendation(TypedDict):
 
 class AnalysisResult(TypedDict):
     generated_at: str
+    generated_at_iso: str
     primary_window_days: int
     windows_days: list[int]
     today_recommendation: TodayRecommendation
@@ -186,6 +189,7 @@ def _process_workout_history(
         days_ago = hours_ago / 24.0
         w_id = w.get("id")
         w_title = w.get("title") or "Workout Session"
+        w_iso = w_time.isoformat()
         w_date = w_time.strftime("%Y-%m-%d %H:%M")
 
         workout_muscles_hit = set()
@@ -224,6 +228,7 @@ def _process_workout_history(
                             "exercise_title": title or "Exercise",
                             "workout_id": w_id,
                             "workout_title": w_title,
+                            "start_time": w_iso,
                             "date": w_date,
                             "hours_ago": round(hours_ago, 1),
                             "windows_days": eligible_windows,
@@ -235,6 +240,7 @@ def _process_workout_history(
         processed_workouts.append({
             "id": w_id,
             "title": w_title,
+            "start_time": w_iso,
             "date": w_date,
             "hours_ago": round(hours_ago, 1),
             "total_sets": total_working_sets,
@@ -403,6 +409,7 @@ def analyze_workouts(
 
     return {
         "generated_at": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "generated_at_iso": now.isoformat(),
         "primary_window_days": primary_window,
         "windows_days": tracked_windows,
         "today_recommendation": recommendation,

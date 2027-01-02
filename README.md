@@ -15,7 +15,7 @@ flowchart TD
     end
 
     subgraph CI["2. GitHub Actions Automation"]
-        B["Scheduled Cron (Hourly: 17 * * * * UTC)\n& On-Push Trigger"]
+        B["Manual Post-Workout Sync (workflow_dispatch)\n& On-Push Trigger"]
         C["Python Engine\n(HEVY_API_KEY)"]
         B --> C
         A --> C
@@ -90,7 +90,7 @@ flowchart TD
 
 ## 🌐 Live Web App & Mobile Access
 
-The dashboard is continuously updated by GitHub Actions:
+The dashboard syncs on demand via GitHub Actions (`Run workflow` after training) while recovery clocks and rolling windows advance live in your browser:
 
 👉 **[https://apilaskowski.github.io/personal_trainer/](https://apilaskowski.github.io/personal_trainer/)**
 
