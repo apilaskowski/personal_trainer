@@ -64,9 +64,9 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
     * 🟡 **`recovering`**: $\text{threshold}/2 \le \text{hours} < \text{threshold}$. Mid-recovery phase.
     * 🔴 **`resting`**: $\text{hours} < \text{threshold}/2$. Recently trained; break in progress.
   * **Axis 2 — Weekly Set Volume & Quota Tier (`quota_done`, `volume_tier`):**
-    * **`priority`** (`sets / target < 0.70`): Solid Deep Green (`#16a34a`) on Body Map when `fresh`.
-    * **`nearly_done`** (`0.70 <= sets / target < 1.0`): Solid Soft Mint (`#86efac`) on Body Map when `fresh`.
-    * **`done`** (`deficit == 0`, `quota_done = True`): Overlaid with a `45°` diagonal white stripe hatch (`///`) over *any* underlying soreness color on the Body Map, with calm Blue -> Emerald volume progress bars on cards.
+    * **`priority`** (`sets / target < 0.70`): Solid Deep Green (`#16a34a`) on both Body Map and progress bars when `fresh`.
+    * **`nearly_done`** (`0.70 <= sets / target < 1.0`): Solid Soft Mint (`#86efac`) on both Body Map and progress bars when `fresh` (crossing the subtle `70%` bar milestone tick).
+    * **`done`** (`deficit == 0`, `quota_done = True`): Overlaid with a `45°` diagonal white stripe hatch (`///`) over *any* underlying soreness color on both the Body Map and progress bars, paired with calm neutral slate styling on completed cards so resting/recovering completed muscles never read as fresh green.
 
 ### B. Exercise Set Weighting
 * **Primary Target Muscle:** Receives **1.0 set** credit.
