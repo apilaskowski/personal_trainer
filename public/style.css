@@ -219,6 +219,7 @@ body {
   background: #e2e8f0;
   border-radius: 8px;
   padding: 2px;
+  flex-shrink: 0;
 }
 
 .toggle-btn {
@@ -540,12 +541,69 @@ body {
 
 .body-map-stage {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  padding: 10px 8px 6px 8px;
+  overflow: hidden;
+}
+
+.body-map-track {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
+}
+
+.body-map-track::-webkit-scrollbar {
+  display: none;
+}
+
+.body-map-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 8px 4px 8px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.body-map-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 9px 0;
+}
+
+.body-map-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.body-map-dot.active {
+  width: 18px;
+  background: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body-map-dot {
+    transition: none;
+  }
 }
 
 .body-map-svg {

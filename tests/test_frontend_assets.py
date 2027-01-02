@@ -198,6 +198,47 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         # Visible focus rings on interactive elements
         self.assertIn("outline: 2px solid var(--primary);", css)
 
+    def test_body_map_mobile_swipe_carousel_markup_css_and_sync(self):
+        """Verifies Front/Back body map is rendered as a mobile scroll-snap carousel synced with toggles."""
+        html = self._read_public_file("index.html")
+        css = self._read_public_file("style.css")
+        app_js = self._read_public_file("app.js")
+
+        # Carousel track, both slides, and pagination dots in index.html
+        self.assertIn('id="body-map-track"', html)
+        self.assertIn('class="body-map-slide" data-view="front"', html)
+        self.assertIn('class="body-map-slide" data-view="back"', html)
+        self.assertIn('id="body-map-dots"', html)
+        self.assertIn('class="body-map-dot active" data-view="front"', html)
+        self.assertIn('class="body-map-dot" data-view="back"', html)
+
+        # Native touch scroll-snap CSS rules & scrollbar suppression
+        for rule_token in (
+            ".body-map-track",
+            "scroll-snap-type: x mandatory;",
+            "overscroll-behavior-x: contain;",
+            ".body-map-track::-webkit-scrollbar",
+            ".body-map-slide",
+            "scroll-snap-align: center;",
+            "scroll-snap-stop: always;",
+            ".body-map-dots",
+            ".body-map-dot.active",
+        ):
+            self.assertIn(rule_token, css)
+
+        # Bidirectional JS sync, off-screen slide accessibility, and mid-swipe live-refresh guard
+        for js_token in (
+            "function ensureBodyMapCarousel(",
+            "function bindBodyMapCarousel(",
+            "function scrollBodyTrackToView(",
+            "function syncBodySlideAccessibility(",
+            "function setBodyView(",
+            "isBodyTrackTouching",
+            "programmaticScrollTarget",
+            "lastBodyTrackWidth",
+        ):
+            self.assertIn(js_token, app_js)
+
     def test_analyzer_decouples_soreness_from_quota_across_7d_6d_5d_windows(self):
         """
         Ensures muscles with 7d quota_done=True preserve their true biological recovery_status
