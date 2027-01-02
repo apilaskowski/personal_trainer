@@ -69,8 +69,10 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         ):
             self.assertIn(selector, css)
 
-        # 70% milestone tick and diagonal hatch geometry on progress bars
+        # 70% milestone tick, right-aligned status labels, and diagonal hatch geometry on progress bars
         self.assertIn("left: 70%;", css)
+        sets_target_block = css[css.index(".sets-target {"):]
+        self.assertIn("text-align: right;", sets_target_block[:140])
         done_bar_block = css[css.index(".progress-bar-fill.quota-done"):]
         self.assertIn("repeating-linear-gradient(", done_bar_block[:220])
 

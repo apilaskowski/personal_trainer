@@ -412,6 +412,7 @@ body {
 .sets-target {
   font-weight: 500;
   color: var(--text-muted);
+  text-align: right;
 }
 
 .progress-bar-bg {
