@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,12 +54,12 @@
       </div>
     </section>
 
-    <!-- Interactive Body Readiness Map (Front / Back Toggle) -->
+    <!-- Interactive Body Readiness Map (Swipeable Front / Back Carousel + Toggle) -->
     <section class="card body-map-card" aria-label="Interactive Muscle Readiness Body Map">
       <div class="body-map-header">
         <div>
           <h4 class="body-map-title">Muscle Map</h4>
-          <p class="body-map-hint">Tap any muscle to see exercises done</p>
+          <p class="body-map-hint">Tap a muscle • Swipe Front ↔ Back</p>
         </div>
         <div class="toggle-group" id="body-view-toggles" role="group" aria-label="Body view">
           <button type="button" class="toggle-btn active" data-view="front" aria-pressed="true">Front</button>
@@ -68,7 +68,14 @@
       </div>
 
       <div class="body-map-stage" id="body-map-stage">
-        <!-- Rendered dynamically via body_map.js -->
+        <div class="body-map-track" id="body-map-track">
+          <div class="body-map-slide" data-view="front"></div>
+          <div class="body-map-slide" data-view="back"></div>
+        </div>
+        <div class="body-map-dots" id="body-map-dots" aria-hidden="true">
+          <span class="body-map-dot active" data-view="front"></span>
+          <span class="body-map-dot" data-view="back"></span>
+        </div>
       </div>
 
       <div class="body-map-legend" aria-label="Readiness and volume legend">
@@ -121,7 +128,7 @@
     </div>
   </div>
 
-  <script src="body_map.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="body_map.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

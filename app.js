@@ -1,6 +1,10 @@
 let appData = null;
 let currentWindow = null;
 let currentBodyView = "front";
+let programmaticScrollTarget = null;
+let programmaticScrollTimer = null;
+let isBodyTrackTouching = false;
+let lastBodyTrackWidth = 0;
 let activeModalMuscle = null;
 let lastModalTriggerEl = null;
 let latestEvaluatedMap = new Map();
@@ -183,6 +187,85 @@ async function fetchRemoteBuildId() {
   }
 }
 
+function clearProgrammaticScrollLock() {
+  programmaticScrollTarget = null;
+  if (programmaticScrollTimer) {
+    clearTimeout(programmaticScrollTimer);
+    programmaticScrollTimer = null;
+  }
+}
+
+function scrollBodyTrackToView(viewKey, smooth = true) {
+  const track = document.getElementById("body-map-track");
+  if (!track) return;
+  const width = track.clientWidth;
+  if (width <= 0) return;
+  lastBodyTrackWidth = width;
+  const targetLeft = viewKey === "back" ? width : 0;
+  if (Math.abs(track.scrollLeft - targetLeft) <= 1) {
+    clearProgrammaticScrollLock();
+    return;
+  }
+
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const useSmooth = Boolean(smooth && !prefersReducedMotion);
+
+  if (useSmooth) {
+    programmaticScrollTarget = viewKey;
+    if (programmaticScrollTimer) clearTimeout(programmaticScrollTimer);
+    programmaticScrollTimer = setTimeout(() => {
+      programmaticScrollTarget = null;
+      programmaticScrollTimer = null;
+    }, 450);
+  } else {
+    clearProgrammaticScrollLock();
+  }
+
+  if (typeof track.scrollTo === "function") {
+    try {
+      track.scrollTo({ left: targetLeft, behavior: useSmooth ? "smooth" : "auto" });
+      return;
+    } catch (_) {
+      // Fallback for environments without ScrollToOptions support
+    }
+  }
+  clearProgrammaticScrollLock();
+  track.scrollLeft = targetLeft;
+}
+
+function syncBodySlideAccessibility() {
+  const track = document.getElementById("body-map-track");
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll(".body-map-slide[data-view]"));
+  slides.forEach(slide => {
+    const isActive = slide.dataset.view === currentBodyView;
+    if (!isActive && document.activeElement && slide.contains(document.activeElement)) {
+      if (typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+    }
+    slide.setAttribute("aria-hidden", String(!isActive));
+    const groups = slide.querySelectorAll(".body-muscle-group");
+    groups.forEach(g => {
+      g.setAttribute("tabindex", isActive ? "0" : "-1");
+    });
+  });
+}
+
+function setBodyView(nextView, options = {}) {
+  const resolved = nextView === "back" ? "back" : "front";
+  const shouldScroll = options.scroll !== false;
+  const smooth = options.smooth !== false;
+  currentBodyView = resolved;
+  updateBodyViewButtons();
+  syncBodySlideAccessibility();
+  if (shouldScroll) {
+    scrollBodyTrackToView(resolved, smooth);
+  }
+}
+
 function bindBodyViewToggles() {
   const container = document.getElementById("body-view-toggles");
   if (!container || container._boundBodyToggles) return;
@@ -192,23 +275,134 @@ function bindBodyViewToggles() {
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
       const nextView = btn.dataset.view === "back" ? "back" : "front";
-      if (currentBodyView === nextView) return;
-      currentBodyView = nextView;
-      updateBodyViewButtons();
-      renderBodyMapSection();
+      setBodyView(nextView, { scroll: true, smooth: true });
     });
+  });
+
+  container.addEventListener("keydown", evt => {
+    if (evt.key === "ArrowLeft" || evt.key === "ArrowRight") {
+      evt.preventDefault();
+      const nextView = evt.key === "ArrowRight" ? "back" : "front";
+      setBodyView(nextView, { scroll: true, smooth: true });
+      const targetBtn = container.querySelector(`button.toggle-btn[data-view="${nextView}"]`);
+      if (targetBtn) targetBtn.focus();
+    }
   });
 }
 
 function updateBodyViewButtons() {
   const container = document.getElementById("body-view-toggles");
-  if (!container) return;
-  const buttons = Array.from(container.querySelectorAll("button.toggle-btn[data-view]"));
-  buttons.forEach(btn => {
-    const isActive = btn.dataset.view === currentBodyView;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
-  });
+  if (container) {
+    const buttons = Array.from(container.querySelectorAll("button.toggle-btn[data-view]"));
+    buttons.forEach(btn => {
+      const isActive = btn.dataset.view === currentBodyView;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  const dotsContainer = document.getElementById("body-map-dots");
+  if (dotsContainer) {
+    const dots = Array.from(dotsContainer.querySelectorAll(".body-map-dot[data-view]"));
+    dots.forEach(dot => {
+      dot.classList.toggle("active", dot.dataset.view === currentBodyView);
+    });
+  }
+}
+
+function bindBodyMapCarousel(stage, track) {
+  if (!track) return;
+
+  if (!track._boundBodyCarousel) {
+    track._boundBodyCarousel = true;
+
+    track.addEventListener("touchstart", () => {
+      isBodyTrackTouching = true;
+      clearProgrammaticScrollLock();
+    }, { passive: true });
+
+    const releaseTouch = evt => {
+      if (evt && evt.touches && evt.touches.length > 0) return;
+      isBodyTrackTouching = false;
+    };
+    track.addEventListener("touchend", releaseTouch, { passive: true });
+    track.addEventListener("touchcancel", releaseTouch, { passive: true });
+    track.addEventListener("pointerdown", clearProgrammaticScrollLock, { passive: true });
+    track.addEventListener("wheel", clearProgrammaticScrollLock, { passive: true });
+
+    track.addEventListener("scroll", () => {
+      const width = track.clientWidth;
+      if (width <= 0) return;
+      if (lastBodyTrackWidth > 0 && width !== lastBodyTrackWidth) {
+        lastBodyTrackWidth = width;
+        if (!isBodyTrackTouching) {
+          scrollBodyTrackToView(currentBodyView, false);
+        }
+        return;
+      }
+      lastBodyTrackWidth = width;
+      if (programmaticScrollTarget) {
+        const targetLeft = programmaticScrollTarget === "back" ? width : 0;
+        if (Math.abs(track.scrollLeft - targetLeft) <= 2) {
+          clearProgrammaticScrollLock();
+        }
+        return;
+      }
+      const nextView = track.scrollLeft >= width * 0.5 ? "back" : "front";
+      if (nextView !== currentBodyView) {
+        setBodyView(nextView, { scroll: false });
+      }
+    }, { passive: true });
+  }
+
+  if (stage) {
+    const dotsContainer = stage.querySelector("#body-map-dots");
+    if (dotsContainer && !dotsContainer._boundBodyDots) {
+      dotsContainer._boundBodyDots = true;
+      Array.from(dotsContainer.querySelectorAll(".body-map-dot[data-view]")).forEach(dot => {
+        dot.addEventListener("click", () => {
+          const nextView = dot.dataset.view === "back" ? "back" : "front";
+          setBodyView(nextView, { scroll: true, smooth: true });
+        });
+      });
+    }
+  }
+
+  if (!window._boundBodyTrackResize) {
+    window._boundBodyTrackResize = true;
+    window.addEventListener("resize", () => {
+      const activeTrack = document.getElementById("body-map-track");
+      const width = activeTrack ? activeTrack.clientWidth : 0;
+      if (width > 0 && width !== lastBodyTrackWidth) {
+        lastBodyTrackWidth = width;
+        if (!isBodyTrackTouching) {
+          scrollBodyTrackToView(currentBodyView, false);
+        }
+      }
+    });
+  }
+}
+
+function ensureBodyMapCarousel(stage) {
+  if (!stage) return null;
+  let track = stage.querySelector("#body-map-track");
+  if (!track) {
+    stage.innerHTML = `
+      <div class="body-map-track" id="body-map-track">
+        <div class="body-map-slide" data-view="front"></div>
+        <div class="body-map-slide" data-view="back"></div>
+      </div>
+      <div class="body-map-dots" id="body-map-dots" aria-hidden="true">
+        <span class="body-map-dot active" data-view="front"></span>
+        <span class="body-map-dot" data-view="back"></span>
+      </div>
+    `;
+    track = stage.querySelector("#body-map-track");
+  }
+  bindBodyMapCarousel(stage, track);
+  const frontSlide = track.querySelector('.body-map-slide[data-view="front"]');
+  const backSlide = track.querySelector('.body-map-slide[data-view="back"]');
+  return { track, frontSlide, backSlide };
 }
 
 function bindModalEvents() {
@@ -295,7 +489,7 @@ function bindVisibilityRefresh() {
   // Keep always-open desktop/tablet tabs advancing recovery clocks & window cutoffs live
   // without detaching active modal triggers or dropping active keyboard (:focus-visible) focus.
   setInterval(() => {
-    if (document.visibilityState !== "visible" || !appData || activeModalMuscle) return;
+    if (document.visibilityState !== "visible" || !appData || activeModalMuscle || isBodyTrackTouching) return;
     const activeEl = document.activeElement;
     let hasKeyboardFocus = false;
     if (
@@ -619,8 +813,17 @@ function sortEvaluatedMuscles(evaluatedList) {
 function renderBodyMapSection() {
   const stage = document.getElementById("body-map-stage");
   if (!stage || !window.BodyMap || typeof window.BodyMap.renderBodyMap !== "function") return;
+  const carousel = ensureBodyMapCarousel(stage);
+  if (!carousel || !carousel.frontSlide || !carousel.backSlide) return;
+
+  window.BodyMap.renderBodyMap(carousel.frontSlide, "front", latestEvaluatedMap, openMuscleModal);
+  window.BodyMap.renderBodyMap(carousel.backSlide, "back", latestEvaluatedMap, openMuscleModal);
+
   updateBodyViewButtons();
-  window.BodyMap.renderBodyMap(stage, currentBodyView, latestEvaluatedMap, openMuscleModal);
+  syncBodySlideAccessibility();
+  if (!programmaticScrollTarget && !isBodyTrackTouching) {
+    scrollBodyTrackToView(currentBodyView, false);
+  }
 }
 
 function getExercisesForWindow(muscle, selectedDays, nowMs = latestRenderNowMs, elapsedHours = latestElapsedHours) {
