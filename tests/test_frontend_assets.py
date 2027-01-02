@@ -275,6 +275,34 @@ class TestFrontendAssetsAndWindowContracts(unittest.TestCase):
         self.assertEqual(muscles["Chest"]["hours_since_last"], 12.0)
         self.assertGreaterEqual(muscles["Shoulders"]["sets_by_days"]["5"], 8)
 
+    def test_workflow_uses_manual_dispatch_without_scheduled_cron(self):
+        """Verifies sync-and-deploy.yml triggers on workflow_dispatch/push/PR without scheduled cron."""
+        wf_path = os.path.join(REPO_ROOT, ".github", "workflows", "sync-and-deploy.yml")
+        self.assertTrue(os.path.exists(wf_path), "Missing .github/workflows/sync-and-deploy.yml")
+        with open(wf_path, "r", encoding="utf-8") as f:
+            wf = f.read()
+
+        self.assertIn("workflow_dispatch:", wf)
+        self.assertIn("push:", wf)
+        self.assertIn("pull_request:", wf)
+        self.assertNotIn("schedule:", wf)
+        self.assertNotIn("cron:", wf)
+
+    def test_app_js_computes_live_elapsed_recovery_and_window_aging(self):
+        """Verifies app.js includes live client-side timestamp aging helpers between manual syncs."""
+        js = self._read_public_file("app.js")
+
+        for symbol in (
+            "function parseTimestampMs(",
+            "function getElapsedHoursSinceBuild(",
+            "function getLiveItemHoursAgo(",
+            "function getLiveMuscleHoursSinceLast(",
+            "function computeLiveRecommendation(",
+            "generated_at_iso",
+            "visibilitychange",
+        ):
+            self.assertIn(symbol, js)
+
 
 if __name__ == "__main__":
     unittest.main()

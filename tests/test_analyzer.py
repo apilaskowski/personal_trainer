@@ -717,5 +717,33 @@ class TestAnalyzer(unittest.TestCase):
         self.assertEqual(chest["recent_exercises"][0]["hours_ago"], 120.0)
         self.assertEqual(chest["recent_exercises"][0]["windows_days"], [7, 6])
 
+    def test_emits_iso_timestamps_for_live_client_clock_aging(self):
+        """Verifies generated_at_iso and start_time timestamps are emitted for live client-side aging."""
+        workout_dt = self.now - timedelta(hours=14)
+        workouts = [
+            {
+                "id": "w_live_ts",
+                "title": "Evening Push",
+                "start_time": workout_dt.isoformat(),
+                "exercises": [
+                    {
+                        "exercise_template_id": "mock-bench",
+                        "title": "Flat Bench Press",
+                        "sets": [{"type": "normal"} for _ in range(3)],
+                    }
+                ],
+            }
+        ]
+        res = analyze_workouts(workouts, weekly_goals={"Chest": 10}, current_time=self.now)
+
+        self.assertEqual(res["generated_at_iso"], self.now.isoformat())
+        self.assertEqual(len(res["recent_workouts"]), 1)
+        self.assertEqual(res["recent_workouts"][0]["start_time"], workout_dt.isoformat())
+
+        chest = res["muscles"][0]
+        self.assertEqual(chest["last_trained"], workout_dt.isoformat())
+        self.assertEqual(len(chest["recent_exercises"]), 1)
+        self.assertEqual(chest["recent_exercises"][0]["start_time"], workout_dt.isoformat())
+
 if __name__ == "__main__":
     unittest.main()

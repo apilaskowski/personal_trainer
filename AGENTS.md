@@ -19,7 +19,7 @@ This document provides system architecture, domain rules, and operating guidelin
 ```text
 personal_trainer/
 ├── .github/workflows/
-│   └── sync-and-deploy.yml    # CI/CD: Hourly cron sync & deployment to gh-pages
+│   └── sync-and-deploy.yml    # CI/CD: On-demand (workflow_dispatch) & on-push sync to gh-pages
 ├── public/                    # Static web app published to GitHub Pages
 │   ├── index.html             # High-contrast light theme dashboard markup
 │   ├── body_map.js            # Interactive Front & Back anatomical SVG muscle readiness map
@@ -87,7 +87,7 @@ When modifying or extending the Python engine (`src/`), adhere to these mathemat
 
 ## 4. CI/CD & Deployment Pipeline
 
-* **Schedule:** Runs every hour via GitHub Actions (`17 * * * *` UTC).
+* **On-Demand Sync:** Triggered manually after workouts via GitHub Actions `workflow_dispatch` ("Run workflow"). Between manual syncs, `public/app.js` advances recovery clocks, rolling `7d / 6d / 5d` set aging, and *"Today's Focus"* live in the browser from UTC timestamps.
 * **On Push:** Every commit to `main` executes unit tests and syncs the live site.
 * **Hevy Secret:** Requires `HEVY_API_KEY` stored in GitHub repository secrets. If run locally without `HEVY_API_KEY`, `build_site.py` falls back to `tests/mock_data.py` for testing.
 * **Publishing:** Uses `peaceiris/actions-gh-pages` to publish `./public` to the `gh-pages` branch.
